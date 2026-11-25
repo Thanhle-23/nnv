@@ -618,7 +618,7 @@ button { cursor: pointer; }
 .floating-back {
     position: fixed;
     z-index: 70;
-    top: 105px;
+    top: 10px;
     left: 15px;
     display: inline-flex;
     align-items: center;
@@ -626,10 +626,10 @@ button { cursor: pointer; }
     width: 46px;
     height: 46px;
     padding: 0;
-    border: 1px solid #d8ccbc;
+    border: 1px solid #862525;
     border-radius: 10px;
-    background: rgba(255, 252, 246, .97);
-    color: #573e32;
+    background: rgba(153, 28, 28, .97);
+    color: #f1eeec;
     box-shadow: 0 6px 20px rgba(57, 43, 30, .10);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -659,8 +659,8 @@ button { cursor: pointer; }
 }
 
 .floating-back:hover {
-    border-color: #573e32;
-    background: #573e32;
+    border-color: #8e2525;
+    background: #c03232;
     color: #ffffff;
 }
 
@@ -988,4 +988,162 @@ button { cursor: pointer; }
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
     }
+}
+
+
+/* =========================================================
+   7. BỔ SUNG THÔNG TIN NGHỆ NHÂN, MÔ TẢ BÀI PHỤ & 2 HỘP CỘT PHẢI
+========================================================= */
+
+.story-author-line {
+    margin: 0 0 8px;
+    color: #7c6758;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.story-sub-desc {
+    margin: 8px 0 0;
+    color: #635850;
+    font-size: 13px;
+    line-height: 1.62;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.story-more-author {
+    margin: 5px 0 0;
+    color: #7c6758;
+    font-size: 11.5px;
+    font-weight: 500;
+}
+
+/* Hộp Trích dẫn tâm huyết từ nghệ nhân */
+.story-quote-widget {
+    margin-top: 26px;
+    padding: 20px 22px;
+    border: 1px solid #e4d6c3;
+    border-left: 3px solid #c99b5b;
+    border-radius: 10px;
+    background: #f6efe3;
+}
+
+.story-quote-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.story-quote-head .story-kicker {
+    margin: 0;
+}
+
+.story-quote-next {
+    padding: 4px 10px;
+    border: 1px solid #d9c8b4;
+    border-radius: 999px;
+    background: #fffcf7;
+    color: #573e32;
+    font-size: 11px;
+    font-weight: 700;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.story-quote-next:hover {
+    border-color: #9c6e49;
+    background: #efe4d3;
+}
+
+.story-quote-text {
+    margin: 0 0 12px;
+    color: #382921;
+    font: italic 600 16.5px/1.55 "Playfair Display", Georgia, serif;
+}
+
+.story-quote-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.story-quote-author {
+    color: #6c594b;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.story-quote-link {
+    color: #a12228;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.story-quote-link:hover {
+    text-decoration: underline;
+}
+
+/* Hộp Kết nối nhanh từ câu chuyện đến trải nghiệm */
+.story-connect-widget {
+    margin-top: 18px;
+    padding: 20px 22px;
+    border: 1px solid #e4d8c8;
+    border-radius: 10px;
+    background: #fffcf7;
+}
+
+.story-connect-widget h3 {
+    margin: 0 0 8px;
+    color: #382921;
+    font: 600 19px/1.3 "Playfair Display", Georgia, serif;
+}
+
+.story-connect-widget > p:not(.story-kicker) {
+    margin: 0 0 14px;
+    color: #635850;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.story-connect-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.story-connect-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 14px;
+    border: 1px solid #cbb9a4;
+    border-radius: 9px;
+    background: #faf5ec;
+    color: #573e32;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.story-connect-btn:hover {
+    border-color: #573e32;
+    background: #efe4d4;
+}
+
+.story-connect-btn.is-primary {
+    border-color: #573e32;
+    background: #573e32;
+    color: #ffffff;
+}
+
+.story-connect-btn.is-primary:hover {
+    border-color: #382921;
+    background: #382921;
 }

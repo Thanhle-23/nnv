@@ -10,6 +10,7 @@ window.NepVietData = {
     province: 'Hà Nội',
 
     image: '../images/thuan.jpg',
+    video: '../images/hoa.mp4',
     productId: 1,
     youtubeUrl: 'https://www.youtube.com/embed/gXBVfkN9h9o?si=sd3w53_77BVYMTZT',
     album: [
@@ -39,7 +40,17 @@ window.NepVietData = {
 
     quote: null,
 
-    experience: 'Nguồn ghi nhận nghệ nhân có hoạt động truyền dạy nghề và giới thiệu các sản phẩm tơ tằm, tơ sen. Chưa xác minh chương trình trải nghiệm du lịch cố định dành cho khách tham quan.'
+    milestones: [
+      ['Truyền thống', 'Lớn lên trong gia đình nhiều đời ươm tơ, dệt lụa tại Phùng Xá.'],
+      ['2017', 'Nghiên cứu thành công việc kết hợp sợi tơ sen với tơ tằm truyền thống.'],
+      ['2018', 'Hoàn thiện tấm lụa dệt thủ công từ 100% sợi tơ rút từ cuống sen.'],
+      ['Truyền nghề', 'Mở rộng sản xuất và đào tạo nghề dệt lụa cho thế hệ trẻ địa phương.']
+    ],
+    qa: [
+      ['Điều khó nhất khi dệt lụa từ tơ sen là gì?', 'Cuống sen phải được xử lý và rút tơ ngay khi còn tươi; mỗi chiếc khăn cần hàng nghìn cuống sen và hơn một tháng lao động tỉ mỉ.'],
+      ['Du khách ghé xưởng sẽ được trải nghiệm gì?', 'Khách có thể quan sát quy trình ươm tơ, thử khứa cuống sen kéo sợi và tìm hiểu sự khác biệt giữa lụa tơ tằm với lụa tơ sen.']
+    ],
+    experience: 'Tại xưởng dệt Phùng Xá, du khách có thể tìm hiểu quy trình ươm tơ, rút sợi từ cuống sen tươi, quan sát nghệ nhân dệt lụa và đặt lịch trải nghiệm thực hành cùng gia đình nghệ nhân.'
   },
 
   {
@@ -50,6 +61,7 @@ window.NepVietData = {
     province: 'Hà Nội',
 
     image: '../images/phat.jpg',
+    video: '../images/video-nghe-nhan-2.mp4',
     productId: 2,
     youtubeUrl: 'https://www.youtube.com/embed/JWaSG_7hXeo?si=qCcwhPKQtbirW3Hi',
     album: [
@@ -79,6 +91,16 @@ window.NepVietData = {
 
     quote: 'Sơn mài là nghề chậm, nhịp sống bây giờ lại rất nhanh.',
 
+    milestones: [
+      ['Nền tảng', 'Sinh ra tại làng cổ Đường Lâm, theo học mỹ thuật và tìm hiểu nghề sơn mài.'],
+      ['Sáng tác', 'Kết hợp kỹ thuật sơn mài cổ truyền trên các chất liệu xứ Đoài như gỗ mít, đá ong.'],
+      ['Bộ sưu tập', 'Thực hiện chuỗi tác phẩm con giáp độc bản mang dấu ấn văn hóa dân gian.'],
+      ['Lan tỏa', 'Duy trì lớp thực hành sơn mài và tranh khắc gỗ đón học sinh, du khách.']
+    ],
+    qa: [
+      ['Vì sao nghệ nhân chọn chất liệu gỗ mít và đá ong?', 'Đó là những vật liệu gắn bó mật thiết với không gian làng cổ Đường Lâm, giúp mỗi tác phẩm sơn mài mang trọn hơi thở quê hương.'],
+      ['Người mới có thể tham gia trải nghiệm sơn mài không?', 'Có, xưởng tổ chức các buổi thực hành cơ bản kéo dài khoảng 2 giờ để khách tự tay trải nghiệm cẩn trứng, sơn màu hoặc in khắc gỗ.']
+    ],
     experience: 'Có các hoạt động trải nghiệm và lớp học sơn mài tại Đường Lâm và đình Hà Vĩ. Người tham gia có thể tìm hiểu quy trình, thực hành cẩn trứng, sơn màu và một số kỹ thuật sơn mài cơ bản.'
   },
 
@@ -90,6 +112,7 @@ window.NepVietData = {
     province: 'Bắc Ninh',
 
     image: '../images/oanh.jpg',
+    video: '../images/video-nghe-nhan-3.mp4',
     productId: 3,
     youtubeUrl: 'https://www.youtube.com/embed/x0Vc-Pe6U3c?si=EAKR_iDKhtVM9K4n',
     album: [
@@ -119,7 +142,17 @@ window.NepVietData = {
 
     quote: null,
 
-    experience: 'Có hoạt động giới thiệu nghề và sản phẩm tranh Đông Hồ. Lịch trải nghiệm cụ thể cần được kiểm tra lại từ cơ sở trước khi đưa thành chức năng đăng ký trên website.'
+    milestones: [
+      ['Gia truyền', 'Tiếp nối nghề làm tranh dân gian Đông Hồ qua nhiều thế hệ trong gia đình.'],
+      ['Giữ gốc', 'Duy trì trọn vẹn kỹ thuật khắc ván gỗ, quét giấy điệp và pha màu tự nhiên.'],
+      ['Bảo tồn', 'Gìn giữ hệ thống ván khắc và các đề tài tranh gắn với phong tục Kinh Bắc.'],
+      ['Giới thiệu', 'Mở không gian đón khách tham quan, tìm hiểu và trực tiếp trải nghiệm in tranh.']
+    ],
+    qa: [
+      ['Điểm nhận diện riêng của tranh Đông Hồ là gì?', 'Đó là nền giấy dó phủ bột vỏ điệp óng ánh kết hợp bảng màu chiết xuất hoàn toàn từ nguyên liệu tự nhiên như lá chàm, sỏi son, than tre.'],
+      ['Khách đến xưởng có thể tự in tranh không?', 'Du khách có thể quan sát trình tự in từng bản khắc gỗ và tự tay thực hành in một bức tranh mang về làm kỷ niệm.']
+    ],
+    experience: 'Gia đình nghệ nhân đón khách tìm hiểu lịch sử tranh dân gian Đông Hồ, xem bộ ván khắc gỗ, chất liệu giấy điệp màu tự nhiên và đặt lịch trải nghiệm in tranh thủ công tại cơ sở.'
   },
 
   {
@@ -130,6 +163,7 @@ window.NepVietData = {
     province: 'Đà Nẵng',
 
     image: '../images/huynhsuong.jpg',
+    video: '../images/video-nghe-nhan-4.mp4',
     productId: 4,
     youtubeUrl: 'https://www.youtube.com/embed/qNNP6K1b_Xg?si=TQuEwpPLAiwlWWeC',
     album: [
@@ -159,6 +193,16 @@ window.NepVietData = {
 
     quote: null,
 
+    milestones: [
+      ['Kế thừa', 'Sinh ra trong gia tộc mộc truyền thống lâu đời tại làng Kim Bồng, Hội An.'],
+      ['Hơn 40 năm', 'Bền bỉ gắn bó với nghề chạm khắc gỗ và trùng tu kiến trúc di sản phố cổ.'],
+      ['Mở lớp', 'Truyền nghề rộng rãi cho thanh niên trong vùng để giữ sức sống cho làng mộc.'],
+      ['Gắn kết', 'Đón du khách đến tham quan xưởng và thử thao tác đục chạm cơ bản.']
+    ],
+    qa: [
+      ['Điều cốt lõi của nghề mộc Kim Bồng là gì?', 'Người thợ phải hiểu thớ gỗ và giữ được cái hồn tinh xảo trong từng đường chạm nổi, chạm lọng mà vẫn mộc mạc, hài hòa.'],
+      ['Du khách ghé làng mộc có hoạt động gì thú vị?', 'Bạn có thể xem nghệ nhân thao tác trên phôi gỗ, nghe chuyện hơn 500 năm nghề làng và trực tiếp thử chạm hoa văn nhỏ.']
+    ],
     experience: 'Nguồn của Trung tâm Bảo tồn Di sản Văn hóa Thế giới Hội An ghi nhận Nghệ nhân Nhân dân Huỳnh Sướng hướng dẫn du khách trải nghiệm chạm trổ nghề mộc Kim Bồng.'
   },
 
@@ -170,6 +214,7 @@ window.NepVietData = {
     province: 'Huế',
 
     image: '../images/nguyenhoa.jpg',
+    video: '../images/hoa.mp4',
     productId: 5,
     youtubeUrl: 'https://www.youtube.com/embed/ZUBzHfzI6sk?si=evd5BYsW5ZnsxbKb',
     album: [
@@ -199,6 +244,16 @@ window.NepVietData = {
 
     quote: null,
 
+    milestones: [
+      ['Tuổi thơ', 'Làm quen với nghề chẻ tre, nhuộm giấy làm hoa từ khoảng năm 10 tuổi.'],
+      ['Hơn 40 năm', 'Cùng các thành viên trong gia đình gìn giữ nghề hoa giấy Thanh Tiên xứ Huế.'],
+      ['Phát triển', 'Sáng tạo thêm dòng hoa sen giấy thanh tao bên cạnh hoa thờ cúng truyền thống.'],
+      ['Trải nghiệm', 'Mở cửa cơ sở đón học sinh và du khách đến tìm hiểu, tự tay ghép hoa.']
+    ],
+    qa: [
+      ['Hoa giấy Thanh Tiên có ý nghĩa gì trong văn hóa Huế?', 'Không chỉ để trang trí, mỗi cành hoa giấy còn gắn với đời sống tín ngưỡng và gửi gắm mong ước bình an, thanh khiết của người Huế.'],
+      ['Mất bao lâu để khách tự làm một bông sen giấy?', 'Trong khoảng 60 đến 90 phút dưới sự hướng dẫn tại xưởng, du khách có thể tự gấp cánh, tạo gân và ghép hoàn chỉnh một cành sen giấy.']
+    ],
     experience: 'Cơ sở của nghệ nhân Nguyễn Hóa được ghi nhận là một trong những nơi tại Thanh Tiên vừa duy trì sản xuất vừa có hoạt động trải nghiệm làm hoa dành cho du khách.'
   },
 
@@ -210,6 +265,7 @@ window.NepVietData = {
     province: 'Khánh Hòa',
 
     image: '../images/tram.jpg',
+    video: '../images/video-nghe-nhan-6.mp4',
     productId: 6,
     youtubeUrl: 'https://www.youtube.com/embed/X69ThChAfJM?si=C_h3JF0QZdlxLMO1',
     album: [
@@ -239,6 +295,16 @@ window.NepVietData = {
 
     quote: null,
 
+    milestones: [
+      ['Ba thế hệ', 'Tiếp nối nghề chạm bạc truyền thống của đồng bào Chăm trong gia đình.'],
+      ['Gìn giữ', 'Duy trì bộ dụng cụ búa, đe, mũi chạm thủ công giữa làng cổ Bàu Trúc.'],
+      ['Thích ứng', 'Linh hoạt chế tác trên bạc, đồng và nhôm nhưng giữ nguyên hoa văn cổ truyền.'],
+      ['Tiếp nối', 'Truyền lại kỹ năng chạm kim hoàn cho con cháu và giới thiệu nghề với du khách.']
+    ],
+    qa: [
+      ['Sản phẩm tiêu biểu của gia đình là gì?', 'Các vật dụng nghi lễ và sinh hoạt văn hóa Chăm như khay trầu, cơi trầu với họa tiết rồng phượng, hoa lá chạm nổi thủ công.'],
+      ['Khách tham quan Bàu Trúc có thể ghé xem xưởng không?', 'Gia đình luôn sẵn lòng đón khách tìm hiểu quy trình gò dáng, chạm hoa văn và câu chuyện về nghề kim hoàn Chăm.']
+    ],
     experience: 'Gia đình nghệ nhân duy trì chế tác chạm bạc truyền thống tại làng Bàu Trúc và đón khách tìm hiểu quy trình gò, chạm hoa văn của người Chăm.'
   },
 
@@ -250,6 +316,7 @@ window.NepVietData = {
     province: 'An Giang',
 
     image: '../images/moha.jpg',
+    video: '../images/video-nghe-nhan-7.mp4',
     productId: 7,
     youtubeUrl: 'https://www.youtube.com/embed/xM0Ux4Iq-SE?si=xhVIrsZV6ng1ytY2',
     album: [
@@ -279,6 +346,16 @@ window.NepVietData = {
 
     quote: null,
 
+    milestones: [
+      ['Thế hệ thứ 3', 'Kế thừa nghề dệt thổ cẩm truyền thống của đồng bào Chăm tại Châu Phong.'],
+      ['Năm 2000', 'Cùng gia đình khôi phục khung cửi, tập hợp thợ dệt và đào tạo lớp trẻ.'],
+      ['Đổi mới', 'Phát triển thêm túi xách, khăn choàng, phụ kiện thổ cẩm bên cạnh xà rông cổ.'],
+      ['Du lịch', 'Xây dựng điểm dừng chân du lịch cộng đồng giới thiệu văn hóa làng Chăm.']
+    ],
+    qa: [
+      ['Hoa văn trên thổ cẩm Chăm Châu Phong có gì đặc biệt?', 'Các hoa văn hình học được dệt thủ công trực tiếp trên khung cửi gỗ với màu sắc hài hòa, đòi hỏi sự tính toán tỉ mỉ từng sợi chỉ.'],
+      ['Du khách đến cơ sở sẽ trải nghiệm những gì?', 'Khách được xem quy trình nhuộm – mắc sợi, thử đưa thoi dệt và khám phá không gian văn hóa, ẩm thực cộng đồng Chăm.']
+    ],
     experience: 'Cơ sở dệt của ông Mohamad đón khách tham quan. Du khách có thể tìm hiểu quy trình dệt, xem các hoa văn truyền thống, nghe giới thiệu về văn hóa Chăm và kết hợp khám phá các giá trị văn hóa của làng Châu Phong.'
   },
 
@@ -290,6 +367,7 @@ window.NepVietData = {
     province: 'Vĩnh Long',
 
     image: '../images/phen.jpg',
+    video: '../images/video-nghe-nhan-8.mp4',
     productId: 8,
     youtubeUrl: 'https://www.youtube.com/embed/9wfQlhxPfTQ?si=ksGOVfKb2zZUUBpb',
     album: [
@@ -319,6 +397,16 @@ window.NepVietData = {
 
     quote: null,
 
+    milestones: [
+      ['Khởi nguồn', 'Sớm gắn bó với hoa văn và kiến trúc qua những lần theo cha trùng tu chùa Khmer.'],
+      ['Từ năm 1990', 'Bắt đầu sưu tầm, phục chế hiện vật và chuyên tâm chế tác mão, mặt nạ Khmer.'],
+      ['Hơn 30 năm', 'Hoàn thiện hàng trăm mẫu mão, mặt nạ phục vụ sân khấu Rô băm, Dù kê và lễ hội.'],
+      ['Truyền lửa', 'Hướng dẫn thế hệ trẻ và giới thiệu nghệ thuật mặt nạ Khmer Nam Bộ tới du khách.']
+    ],
+    qa: [
+      ['Làm sao để một chiếc mặt nạ Khmer có thần thái?', 'Người thợ phải hiểu rõ tích truyện và tính cách nhân vật để tạo dáng khuôn, phối màu và vẽ ánh mắt cho đúng khí chất.'],
+      ['Khách tham quan xưởng sẽ thấy công đoạn nào?', 'Bạn sẽ được tìm hiểu cách đắp khuôn đất sét, bồi nhiều lớp giấy vải, phơi khô và thử tô họa tiết trên phôi mặt nạ.']
+    ],
     experience: 'Nghệ nhân có hoạt động giới thiệu quy trình tạo khuôn, bồi giấy và vẽ mặt nạ, mão cổ Khmer phục vụ du khách tìm hiểu văn hóa Khmer Nam Bộ.'
   },
 
@@ -330,6 +418,7 @@ window.NepVietData = {
     province: 'Hà Giang',
 
     image: '../images/mai.jpg',
+    video: '../images/video-nghe-nhan-9.mp4',
     productId: 9,
     youtubeUrl: 'https://www.youtube.com/embed/gU1bqRk-ohE?si=OMhWyhn4QVS-adih',
     album: [
@@ -359,6 +448,16 @@ window.NepVietData = {
 
     quote: 'Sợi lanh gắn với cả cuộc đời người phụ nữ Mông, giữ được nghề dệt lanh là giữ được hồn cốt của bản làng.',
 
+    milestones: [
+      ['Truyền thống', 'Được mẹ truyền dạy nghề trồng lanh, se sợi và vẽ sáp ong từ thuở nhỏ.'],
+      ['Năm 2001', 'Sáng lập Hợp tác xã Dệt lanh Lùng Tám, tập hợp phụ nữ Mông cùng giữ nghề.'],
+      ['Vươn xa', 'Đưa sản phẩm thổ cẩm lanh Hà Giang vượt hơn 40 công đoạn thủ công ra quốc tế.'],
+      ['Cộng đồng', 'Đào tạo thế hệ trẻ vùng cao và đón du khách trải nghiệm vẽ sáp ong, nhuộm chàm.']
+    ],
+    qa: [
+      ['Vì sao vải lanh Lùng Tám lại bền và đặc biệt?', 'Toàn bộ hơn 40 công đoạn từ tước vỏ lanh, giã sợi, nối tay, vẽ sáp ong đến nhuộm chàm và lăn đá đều làm hoàn toàn thủ công.'],
+      ['Trải nghiệm đáng thử nhất tại hợp tác xã là gì?', 'Du khách rất thích tự cầm bút đồng chấm sáp ong nóng vẽ hoa văn lên vải lanh trắng rồi xem cách nhuộm chàm tự nhiên.']
+    ],
     experience: 'Hợp tác xã Dệt lanh Lùng Tám của nghệ nhân Vàng Thị Mai đón du khách tham quan và trực tiếp trải nghiệm các công đoạn tước sợi, nối lanh, dệt vải, vẽ sáp ong và nhuộm chàm tự nhiên.'
   }
 
@@ -379,12 +478,12 @@ window.NepVietData = {
 
     album: [
       '../images/tosen.jpg',
-      '../images/thuan.jpg',
-      '../images/products/khan-to-sen/album-1.jpg',
-      '../images/products/khan-to-sen/album-2.jpg',
-      '../images/products/khan-to-sen/album-3.jpg'
+      '../images/tosen1.jpg',
+      '../images/tosen2.jpg',
+      '../images/tosen3.jpg',
+      '../images/tosen4.jpg'
     ],
-    video: '../images/video-san-pham-1.mp4',
+    video: '../images/hoa.mp4',
 
     description: 'Sản phẩm dệt thủ công từ những sợi tơ được rút trực tiếp từ cuống sen, gắn với quá trình nghiên cứu và sáng tạo của Nghệ nhân Ưu tú Phan Thị Thuận.',
 
@@ -392,25 +491,42 @@ window.NepVietData = {
 
     origin: 'Phùng Xá, Hà Nội',
 
+    price: '7.500.000 – 10.000.000 VNĐ / chiếc (tùy kích thước)',
+
     meaning: 'Kết hợp kỹ thuật dệt truyền thống với chất liệu tơ sen, qua đó tạo thêm một hướng phát triển mới cho nghề dệt Phùng Xá.',
 
     steps: [
       [
         'Chuẩn bị cuống sen',
-        'Cuống sen được thu gom, rửa sạch bùn, phân loại và chuẩn bị để rút tơ.'
+        'Cuống sen được thu gom, rửa sạch bùn, phân loại và chuẩn bị để rút tơ.',
+        '../images/senb1.jpg'
       ],
       [
         'Rút và se tơ',
-        'Người thợ khứa cuống sen, kéo những sợi tơ nhỏ ra rồi ve lại thành sợi.'
+        'Người thợ khứa cuống sen, kéo những sợi tơ nhỏ ra rồi ve lại thành sợi.',
+        '../images/senb2.jpg'
       ],
       [
         'Đưa tơ vào guồng',
-        'Sợi tơ sau khi rút được thu vào ống và guồng để chuẩn bị cho quá trình dệt.'
+        'Sợi tơ sau khi rút được thu vào ống và guồng để chuẩn bị cho quá trình dệt.',
+        '../images/senb3.jpg'
       ],
       [
         'Dệt thành khăn',
-        'Sợi tơ sen được đưa lên khung cửi và dệt thủ công thành sản phẩm.'
+        'Sợi tơ sen được đưa lên khung cửi và dệt thủ công thành sản phẩm.',
+        '../images/senb4.jpg'
       ]
+    ],
+    specs: {
+      dimensions: 'Khăn choàng tiêu chuẩn khoảng 25 × 170 cm hoặc 30 × 180 cm (có nhận dệt theo kích thước riêng).',
+      leadTime: 'Có sẵn số lượng giới hạn; đặt dệt mới cần khoảng 30 – 40 ngày (từ ~4.800 cuống sen tươi cho 1 chiếc khăn).',
+      packaging: 'Hộp quà cứng lót lụa, kèm thẻ giới thiệu nguồn gốc làng nghề Phùng Xá và nghệ nhân chế tác.',
+      note: 'Sợi tơ sen mộc tự nhiên có sắc ngà dịu và hương sen thoang thoảng; mỗi chiếc khăn mang sắc độ dệt tay riêng.'
+    },
+    care: [
+      'Giặt tay thật nhẹ bằng nước lạnh dưới 30°C cùng xà phòng trung tính, tuyệt đối không vắt xoắn hoặc giặt máy.',
+      'Phơi ngang trên bề mặt phẳng ở nơi thoáng gió, tránh ánh nắng gắt trực tiếp làm giòn sợi tơ.',
+      'Ủi ở chế độ lụa (nhiệt độ thấp) qua một lớp vải mỏng khi khăn còn hơi ẩm và bảo quản trong túi vải khô thoáng.'
     ],
     rating: '9,8',
     reviewLabel: 'Xuất sắc',
@@ -460,25 +576,42 @@ window.NepVietData = {
 
     origin: 'Đường Lâm, Hà Nội',
 
+    price: '3.500.000 – 15.000.000 VNĐ / tác phẩm độc bản',
+
     meaning: 'Hình tượng con trâu gắn với đời sống nông nghiệp Việt Nam và biểu trưng cho mong ước về sự no đủ, bền bỉ và bình an.',
 
     steps: [
       [
         'Tạo hình phần cốt',
-        'Vật liệu như gỗ hoặc đá ong được tạo thành hình dáng cơ bản của tác phẩm.'
+        'Vật liệu như gỗ hoặc đá ong được tạo thành hình dáng cơ bản của tác phẩm.',
+        '../images/products/tuong-trau-son-mai/step-1.jpg'
       ],
       [
         'Tạo các lớp sơn',
-        'Bề mặt được xử lý và thực hiện nhiều lớp sơn theo kỹ thuật sơn mài truyền thống.'
+        'Bề mặt được xử lý và thực hiện nhiều lớp sơn theo kỹ thuật sơn mài truyền thống.',
+        '../images/products/tuong-trau-son-mai/step-2.jpg'
       ],
       [
         'Trang trí',
-        'Tùy thiết kế, nghệ nhân có thể kết hợp vẽ, cẩn trứng, sơn màu hoặc dát vàng.'
+        'Tùy thiết kế, nghệ nhân có thể kết hợp vẽ, cẩn trứng, sơn màu hoặc dát vàng.',
+        '../images/products/tuong-trau-son-mai/step-3.jpg'
       ],
       [
         'Mài và hoàn thiện',
-        'Các lớp bề mặt được mài và xử lý nhiều lần để đạt hiệu quả thẩm mỹ mong muốn.'
+        'Các lớp bề mặt được mài và xử lý nhiều lần để đạt hiệu quả thẩm mỹ mong muốn.',
+        '../images/products/tuong-trau-son-mai/step-4.jpg'
       ]
+    ],
+    specs: {
+      dimensions: 'Cao 18 – 45 cm tùy dáng tượng (phiên bản để bàn hoặc trưng bày phòng khách).',
+      leadTime: 'Tác phẩm có sẵn tại xưởng Đường Lâm; đặt sáng tác độc bản hoặc thếp vàng theo yêu cầu cần 15 – 30 ngày.',
+      packaging: 'Hộp gỗ/hộp cứng lót mút định hình chống sốc, kèm phiếu xác nhận tác phẩm từ xưởng nghệ nhân.',
+      note: 'Mỗi tượng là phiên bản độc bản hoàn thiện thủ công; vân gỗ, vết cẩn vỏ trứng và sắc sơn mài không lặp lại hoàn toàn.'
+    },
+    care: [
+      'Lau sạch bụi định kỳ bằng khăn vải cotton mềm khô, tránh dùng hóa chất tẩy rửa hoặc cồn.',
+      'Đặt trưng bày nơi khô ráo, tránh ánh nắng gắt chiếu thẳng và nguồn nhiệt cao để bảo vệ lớp sơn ta.',
+      'Hạn chế va đập mạnh hoặc vật sắc nhọn làm trầy bề mặt sơn mài và lớp dát vàng.'
     ],
     rating: '9,9',
     reviewLabel: 'Xuất sắc',
@@ -510,11 +643,11 @@ window.NepVietData = {
     place: 'Thuận Thành, Bắc Ninh',
     material: 'Giấy dó, điệp, màu tự nhiên và ván khắc gỗ',
 
-    image: '../images/products/tranh-dong-ho/cover.webp',
+    image: '../images/dongho.jpg',
     artistId: 3,
 
     album: [
-      '../images/products/tranh-dong-ho/cover.webp',
+      '../images/dongho.jpg',
       '../images/oanh.jpg',
       '../images/products/tranh-dong-ho/album-1.jpg',
       '../images/products/tranh-dong-ho/album-2.jpg',
@@ -528,25 +661,42 @@ window.NepVietData = {
 
     origin: 'Làng Đông Hồ, Thuận Thành, Bắc Ninh',
 
+    price: '100.000 – 650.000 VNĐ / bức (tranh tờ điệp hoặc đóng khung)',
+
     meaning: 'Các đề tài tranh phản ánh đời sống, phong tục, tín ngưỡng và những ước vọng tốt lành như no đủ, tài lộc và bình an.',
 
     steps: [
       [
         'Vẽ mẫu',
-        'Nghệ nhân hình thành bố cục và nội dung của mẫu tranh.'
+        'Nghệ nhân hình thành bố cục và nội dung của mẫu tranh.',
+        '../images/products/tranh-dong-ho/step-1.jpg'
       ],
       [
         'Khắc ván',
-        'Mẫu được chuyển thành các bản khắc gỗ phục vụ quá trình in tranh.'
+        'Mẫu được chuyển thành các bản khắc gỗ phục vụ quá trình in tranh.',
+        '../images/products/tranh-dong-ho/step-2.jpg'
       ],
       [
         'Chuẩn bị giấy và màu',
-        'Giấy dó được xử lý với điệp; các màu truyền thống được chuẩn bị từ nguyên liệu tự nhiên.'
+        'Giấy dó được xử lý với điệp; các màu truyền thống được chuẩn bị từ nguyên liệu tự nhiên.',
+        '../images/products/tranh-dong-ho/step-3.jpg'
       ],
       [
         'In tranh',
-        'Các bản khắc được sử dụng lần lượt để in nét và các lớp màu lên giấy.'
+        'Các bản khắc được sử dụng lần lượt để in nét và các lớp màu lên giấy.',
+        '../images/products/tranh-dong-ho/step-4.jpg'
       ]
+    ],
+    specs: {
+      dimensions: 'Khổ truyền thống 26 × 37 cm hoặc 35 × 50 cm; có 2 phiên bản tờ giấy điệp rời hoặc đóng khung gỗ.',
+      leadTime: 'Có sẵn các mẫu tranh truyền thống tại xưởng Đông Hồ; đặt in số lượng lớn hoặc đóng khung theo yêu cầu cần 3 – 7 ngày.',
+      packaging: 'Ống giấy bảo vệ chống gập (với tranh tờ) hoặc hộp carton chống sốc (với tranh khung), kèm tờ giới thiệu ý nghĩa tranh.',
+      note: 'Màu in chiết xuất từ nguyên liệu tự nhiên trên giấy dó quét điệp thủ công nên bề mặt có độ lấp lánh mộc mạc đặc trưng.'
+    },
+    care: [
+      'Tránh để tranh tiếp xúc trực tiếp với nước, hơi ẩm tường hoặc ánh nắng mặt trời gay gắt.',
+      'Nên lồng khung kính hoặc bảo quản phẳng trong ống giấy khô ráo để giữ độ bền cho giấy dó.',
+      'Dùng chổi lông mềm phủi bụi nhẹ nhàng trên bề mặt khung, không lau ướt trực tiếp lên mặt giấy điệp.'
     ],
     rating: '9,7',
     reviewLabel: 'Xuất sắc',
@@ -578,7 +728,7 @@ window.NepVietData = {
     place: 'Kim Bồng, Hội An, Đà Nẵng',
     material: 'Gỗ',
 
-    image: '../images/products/coi-nguon-huynh-suong/cover.webp',
+    image: '../images/moc.jpg',
     artistId: 4,
 
     album: [
@@ -596,25 +746,42 @@ window.NepVietData = {
 
     origin: 'Làng mộc Kim Bồng, Hội An',
 
+    price: '2.500.000 – 12.000.000 VNĐ / tác phẩm (tùy kích thước và loại gỗ)',
+
     meaning: 'Gợi nhắc mối liên hệ giữa người thợ, nghề mộc và truyền thống được trao truyền qua nhiều thế hệ ở Kim Bồng.',
 
     steps: [
       [
         'Chuẩn bị gỗ',
-        'Lựa chọn và xử lý phần gỗ phù hợp với hình dáng dự kiến của sản phẩm.'
+        'Lựa chọn và xử lý phần gỗ phù hợp với hình dáng dự kiến của sản phẩm.',
+        '../images/products/coi-nguon-huynh-suong/step-1.jpg'
       ],
       [
         'Tạo phôi',
-        'Người thợ xác định bố cục và tạo hình cơ bản trước khi đi vào các chi tiết.'
+        'Người thợ xác định bố cục và tạo hình cơ bản trước khi đi vào các chi tiết.',
+        '../images/products/coi-nguon-huynh-suong/step-2.jpg'
       ],
       [
         'Đục và chạm',
-        'Các kỹ thuật như chạm chìm, chạm nổi hoặc chạm thủng có thể được sử dụng tùy thiết kế.'
+        'Các kỹ thuật như chạm chìm, chạm nổi hoặc chạm thủng có thể được sử dụng tùy thiết kế.',
+        '../images/products/coi-nguon-huynh-suong/step-3.jpg'
       ],
       [
         'Hoàn thiện',
-        'Bề mặt và các đường nét được chỉnh sửa để hoàn thiện sản phẩm mộc mỹ nghệ.'
+        'Bề mặt và các đường nét được chỉnh sửa để hoàn thiện sản phẩm mộc mỹ nghệ.',
+        '../images/products/coi-nguon-huynh-suong/step-4.jpg'
       ]
+    ],
+    specs: {
+      dimensions: 'Kích thước đa dạng từ 25 – 80 cm tùy bố cục tác phẩm (tượng trang trí hoặc phù điêu treo tường).',
+      leadTime: 'Một số mẫu có sẵn tại xưởng Kim Bồng; đặt chạm khắc theo mẫu hoặc loại gỗ riêng cần 14 – 30 ngày.',
+      packaging: 'Bọc xốp nhiều lớp trong thùng gỗ/carton gia cố, kèm thẻ thông tin làng mộc Kim Bồng – Hội An.',
+      note: 'Vân gỗ tự nhiên và nét đục tay tạo nên dấu ấn riêng biệt cho từng tác phẩm mỹ nghệ.'
+    },
+    care: [
+      'Đặt sản phẩm ở không gian thoáng mát, tránh nơi có độ ẩm quá cao hoặc thay đổi nhiệt độ đột ngột dễ gây nứt gỗ.',
+      'Lau bụi thường xuyên bằng khăn mềm khô hoặc chổi lông nhỏ ở các khe chạm lọng sâu.',
+      'Không dùng dung dịch tẩy rửa mạnh; có thể đánh sáp ong tự nhiên định kỳ để giữ độ bóng ấm của gỗ.'
     ],
     rating: '9,8',
     reviewLabel: 'Xuất sắc',
@@ -646,7 +813,7 @@ window.NepVietData = {
     place: 'Thanh Tiên, Huế',
     material: 'Tre, giấy màu và vật liệu kết dính',
 
-    image: '../images/products/hoa-sen-giay-thanh-tien/cover.webp',
+    image: '../images/hoagiay.jpg',
     artistId: 5,
 
     album: [
@@ -664,25 +831,42 @@ window.NepVietData = {
 
     origin: 'Làng hoa giấy Thanh Tiên, Huế',
 
+    price: '35.000 – 250.000 VNĐ / cành hoặc bó (tùy mẫu hoa)',
+
     meaning: 'Hoa sen giấy vừa có giá trị trang trí vừa gắn với đời sống tín ngưỡng và không gian văn hóa của người dân Huế.',
 
     steps: [
       [
         'Chuẩn bị tre',
-        'Tre được lựa chọn và chẻ thành những thanh nhỏ dùng làm cành và phần khung.'
+        'Tre được lựa chọn và chẻ thành những thanh nhỏ dùng làm cành và phần khung.',
+        '../images/products/hoa-sen-giay-thanh-tien/step-1.jpg'
       ],
       [
         'Chuẩn bị giấy',
-        'Giấy được nhuộm hoặc lựa chọn màu phù hợp với loại hoa cần tạo.'
+        'Giấy được nhuộm hoặc lựa chọn màu phù hợp với loại hoa cần tạo.',
+        '../images/products/hoa-sen-giay-thanh-tien/step-2.jpg'
       ],
       [
         'Tạo cánh hoa',
-        'Giấy được cắt hoặc đục thành những cánh hoa theo hình dáng mong muốn.'
+        'Giấy được cắt hoặc đục thành những cánh hoa theo hình dáng mong muốn.',
+        '../images/products/hoa-sen-giay-thanh-tien/step-3.jpg'
       ],
       [
         'Ghép và tạo hình',
-        'Các bộ phận được ghép lại để tạo thành bông hoa và hoàn thiện sản phẩm.'
+        'Các bộ phận được ghép lại để tạo thành bông hoa và hoàn thiện sản phẩm.',
+        '../images/products/hoa-sen-giay-thanh-tien/step-4.jpg'
       ]
+    ],
+    specs: {
+      dimensions: 'Cành đơn cao 35 – 55 cm hoặc bó 5 – 10 cành (hoa sen giấy, hoa ngũ sắc thờ cúng và hoa trang trí).',
+      leadTime: 'Có sẵn nhiều mẫu tại làng Thanh Tiên; đặt phối màu hoặc số lượng lớn phục vụ lễ hội/quà tặng cần 3 – 5 ngày.',
+      packaging: 'Hộp giấy cứng định hình giữ form cánh hoa khi vận chuyển xa, kèm thẻ giới thiệu nghề hoa giấy Thanh Tiên.',
+      note: 'Từng cánh hoa được cắt, tạo nếp và nhuộm màu thủ công trên giấy nên sắc độ có nét dịu nhẹ tự nhiên.'
+    },
+    care: [
+      'Đặt bình hoa ở nơi khô ráo, tuyệt đối tránh nước, hơi ẩm hoặc đặt sát cửa sổ mưa hắt.',
+      'Tránh ánh nắng chiếu trực tiếp trong thời gian dài để giữ màu nhuộm giấy bền đẹp.',
+      'Làm sạch bụi bằng cọ mềm hoặc máy thổi gió nhẹ, không bóp mạnh làm mất nếp gấp cánh sen.'
     ],
     rating: '9,7',
     reviewLabel: 'Xuất sắc',
@@ -732,25 +916,42 @@ window.NepVietData = {
 
     origin: 'Bàu Trúc, Ninh Phước, Khánh Hòa',
 
+    price: '850.000 – 4.500.000 VNĐ / bộ (tùy chất liệu đồng, nhôm hoặc bạc)',
+
     meaning: 'Khay trầu gắn với các nghi lễ và sinh hoạt văn hóa của cộng đồng Chăm, đồng thời lưu giữ hệ thống hoa văn truyền thống.',
 
     steps: [
       [
         'Chuẩn bị vật liệu',
-        'Tấm kim loại phù hợp được chuẩn bị làm phần thân của sản phẩm.'
+        'Tấm kim loại phù hợp được chuẩn bị làm phần thân của sản phẩm.',
+        '../images/products/khay-trau-cham/step-1.jpg'
       ],
       [
         'Gò tạo dáng',
-        'Người thợ sử dụng búa, đe và các trụ thép để gò kim loại thành hình.'
+        'Người thợ sử dụng búa, đe và các trụ thép để gò kim loại thành hình.',
+        '../images/products/khay-trau-cham/step-2.jpg'
       ],
       [
         'Chạm hoa văn',
-        'Các họa tiết như âm dương, rồng phượng và hoa lá cách điệu được chạm thủ công.'
+        'Các họa tiết như âm dương, rồng phượng và hoa lá cách điệu được chạm thủ công.',
+        '../images/products/khay-trau-cham/step-3.jpg'
       ],
       [
         'Hoàn thiện',
-        'Sản phẩm được chỉnh lại hình dáng, hoa văn và các chi tiết trước khi hoàn thành.'
+        'Sản phẩm được chỉnh lại hình dáng, hoa văn và các chi tiết trước khi hoàn thành.',
+        '../images/products/khay-trau-cham/step-4.jpg'
       ]
+    ],
+    specs: {
+      dimensions: 'Đường kính khay khoảng 20 – 28 cm (trọn bộ gồm khay và cơi/hộp nhỏ tùy chọn chất liệu đồng, nhôm hoặc bạc).',
+      leadTime: 'Có sẵn mẫu cơ bản tại Bàu Trúc; đặt gò chạm hoa văn theo yêu cầu hoặc chất liệu bạc ròng cần 10 – 20 ngày.',
+      packaging: 'Hộp quà lót vải nhung chống trầy xước, kèm thông tin nghề chạm bạc truyền thống Chăm.',
+      note: 'Hoa văn được gò và chạm nổi hoàn toàn bằng búa, đe thủ công nên đường nét mang chiều sâu riêng.'
+    },
+    care: [
+      'Lau khô ngay bằng khăn vải mềm sau khi sử dụng hoặc trưng bày để hạn chế xỉn màu bề mặt kim loại.',
+      'Tránh tiếp xúc với hóa chất có tính axit, nước muối hoặc chất tẩy rửa mạnh.',
+      'Bảo quản nơi khô thoáng; khi cần làm sáng lại có thể lau nhẹ bằng dung dịch đánh bóng kim loại dịu nhẹ.'
     ],
     rating: '9,6',
     reviewLabel: 'Xuất sắc',
@@ -795,25 +996,42 @@ window.NepVietData = {
 
     origin: 'Làng Chăm Châu Phong, An Giang',
 
+    price: '350.000 – 950.000 VNĐ / tấm (tùy hoa văn và chất sợi)',
+
     meaning: 'Sản phẩm gắn với trang phục và bản sắc văn hóa Chăm, đồng thời trở thành một trong những sản phẩm được giới thiệu đến du khách.',
 
     steps: [
       [
         'Chọn và nhuộm sợi',
-        'Sợi được lựa chọn, nhuộm màu rồi phơi khô trước khi đưa vào các công đoạn tiếp theo.'
+        'Sợi được lựa chọn, nhuộm màu rồi phơi khô trước khi đưa vào các công đoạn tiếp theo.',
+        '../images/products/xa-rong-cham/step-1.jpg'
       ],
       [
         'Suốt sợi',
-        'Sợi được đưa vào các ống nhỏ để thuận tiện cho việc mắc và dệt.'
+        'Sợi được đưa vào các ống nhỏ để thuận tiện cho việc mắc và dệt.',
+        '../images/products/xa-rong-cham/step-2.jpg'
       ],
       [
         'Mắc sợi lên khung',
-        'Sợi dọc được sắp xếp và đưa qua hệ thống go của khung dệt.'
+        'Sợi dọc được sắp xếp và đưa qua hệ thống go của khung dệt.',
+        '../images/products/xa-rong-cham/step-3.jpg'
       ],
       [
         'Dệt và tạo hoa văn',
-        'Người thợ điều khiển khung, phối hợp sợi và hoa văn để tạo thành sản phẩm hoàn chỉnh.'
+        'Người thợ điều khiển khung, phối hợp sợi và hoa văn để tạo thành sản phẩm hoàn chỉnh.',
+        '../images/products/xa-rong-cham/step-4.jpg'
       ]
+    ],
+    specs: {
+      dimensions: 'Tấm xà rông tiêu chuẩn khoảng 100 × 200 cm (có nhận dệt khăn choàng và vải khổ riêng theo đơn).',
+      leadTime: 'Có sẵn nhiều mẫu hoa văn tại cơ sở Châu Phong; đặt dệt màu hoặc họa tiết riêng cần 7 – 15 ngày.',
+      packaging: 'Gấp gọn trong túi vải/hộp quà văn hóa kèm thẻ giới thiệu ý nghĩa hoa văn thổ cẩm Chăm.',
+      note: 'Dệt thủ công trên khung cửi gỗ truyền thống nên mặt vải chắc tay, thoáng khí và có biên dệt đặc trưng.'
+    },
+    care: [
+      'Giặt tay nhẹ với nước lạnh và xà phòng dịu nhẹ; nên giặt riêng trong 1 – 2 lần đầu để ổn định màu sợi.',
+      'Không dùng thuốc tẩy mạnh và không vắt xoắn quá chặt để giữ phẳng các đường hoa văn dệt nổi.',
+      'Phơi nơi râm mát thoáng gió, ủi ở nhiệt độ trung bình mặt trái của vải.'
     ],
     rating: '9,8',
     reviewLabel: 'Xuất sắc',
@@ -858,29 +1076,47 @@ window.NepVietData = {
 
     origin: 'Văn hóa Khmer Nam Bộ',
 
+    price: '450.000 – 1.800.000 VNĐ / chiếc (tùy mẫu mặt nạ hoặc mão)',
+
     meaning: 'Mão và mặt nạ là dấu hiệu nhận diện nhân vật trong sân khấu truyền thống Khmer và mang nhiều ý nghĩa văn hóa, nghệ thuật và tâm linh.',
 
     steps: [
       [
         'Tạo khuôn',
-        'Khuôn cơ bản được tạo bằng đất sét theo hình dáng nhân vật.'
+        'Khuôn cơ bản được tạo bằng đất sét theo hình dáng nhân vật.',
+        '../images/products/mat-na-khmer/step-1.jpg'
       ],
       [
         'Bồi giấy hoặc vải',
-        'Nhiều lớp giấy hoặc vải được phủ lên khuôn để tạo độ cứng cho sản phẩm.'
+        'Nhiều lớp giấy hoặc vải được phủ lên khuôn để tạo độ cứng cho sản phẩm.',
+        '../images/products/mat-na-khmer/step-2.jpg'
       ],
       [
         'Phơi và tách khuôn',
-        'Khi lớp bồi khô, phần đất bên trong được lấy ra và phần vỏ được chỉnh sửa.'
+        'Khi lớp bồi khô, phần đất bên trong được lấy ra và phần vỏ được chỉnh sửa.',
+        '../images/products/mat-na-khmer/step-3.jpg'
       ],
       [
         'Sơn và tạo hoa văn',
-        'Bề mặt được sơn, vẽ và đắp hoa văn để thể hiện thần thái của nhân vật.'
+        'Bề mặt được sơn, vẽ và đắp hoa văn để thể hiện thần thái của nhân vật.',
+        '../images/products/mat-na-khmer/step-4.jpg'
       ],
       [
         'Trang trí hoàn thiện',
-        'Các chi tiết trang trí như kim sa, hạt cườm hoặc vật liệu phù hợp được bổ sung.'
+        'Các chi tiết trang trí như kim sa, hạt cườm hoặc vật liệu phù hợp được bổ sung.',
+        '../images/products/mat-na-khmer/step-5.jpg'
       ]
+    ],
+    specs: {
+      dimensions: 'Cỡ trưng bày (cao 25 – 38 cm) hoặc cỡ biểu diễn sân khấu tiêu chuẩn (mặt nạ Chằn, Khỉ Hanuman, mão cổ).',
+      leadTime: 'Có sẵn một số mẫu trưng bày tại xưởng Song Lộc; đặt chế tác mẫu nhân vật riêng cần 10 – 20 ngày.',
+      packaging: 'Đóng hộp chống sốc có đệm bảo vệ phần đỉnh mão và họa tiết nổi, kèm thẻ thuyết minh nhân vật Khmer.',
+      note: 'Mỗi chiếc mặt nạ được bồi nhiều lớp giấy/vải và vẽ tay hoàn toàn nên ánh mắt và thần thái mang dấu ấn riêng.'
+    },
+    care: [
+      'Trưng bày nơi khô ráo, tránh ẩm ướt làm mềm cốt giấy bồi hoặc bong lớp sơn trang trí.',
+      'Tránh ánh nắng trực tiếp và hạn chế chạm tay ướt lên vùng kim sa, hạt cườm đính nổi.',
+      'Dùng chổi lông mềm phủi bụi nhẹ nhàng theo chiều hoa văn.'
     ],
     rating: '9,7',
     reviewLabel: 'Xuất sắc',
@@ -925,29 +1161,47 @@ window.NepVietData = {
 
     origin: 'Làng nghề Lùng Tám, Quản Bạ, Hà Giang',
 
+    price: '450.000 – 2.200.000 VNĐ / sản phẩm hoặc tấm vải',
+
     meaning: 'Biểu trưng cho sự cần cù, khéo léo của người phụ nữ Mông và gắn bó mật thiết với đời sống văn hóa, tín ngưỡng nơi cao nguyên đá Hà Giang.',
 
     steps: [
       [
         'Tước vỏ và giã sợi lanh',
-        'Cây lanh sau khi thu hoạch được phơi khô, tước lấy vỏ rồi đem giã trong cối đá cho sợi mềm và tơi.'
+        'Cây lanh sau khi thu hoạch được phơi khô, tước lấy vỏ rồi đem giã trong cối đá cho sợi mềm và tơi.',
+        '../images/products/vai-lanh-lung-tam/step-1.jpg'
       ],
       [
         'Nối sợi và kéo guồng',
-        'Người phụ nữ Mông dùng đôi tay nối từng sợi lanh mảnh lại với nhau không để lộ mối gút, sau đó quay sợi vào guồng.'
+        'Người phụ nữ Mông dùng đôi tay nối từng sợi lanh mảnh lại với nhau không để lộ mối gút, sau đó quay sợi vào guồng.',
+        '../images/products/vai-lanh-lung-tam/step-2.jpg'
       ],
       [
         'Dệt vải và luộc trắng',
-        'Sợi lanh được mắc lên khung cửi gỗ để dệt thành tấm, rồi đem ngâm và luộc nhiều lần với nước tro bếp củi cho sợi vải trắng mềm.'
+        'Sợi lanh được mắc lên khung cửi gỗ để dệt thành tấm, rồi đem ngâm và luộc nhiều lần với nước tro bếp củi cho sợi vải trắng mềm.',
+        '../images/products/vai-lanh-lung-tam/step-3.jpg'
       ],
       [
         'Vẽ hoa văn bằng sáp ong',
-        'Nghệ nhân dùng bút đồng chấm sáp ong đun chảy để vẽ các họa tiết hình học, hoa văn truyền thống lên bề mặt tấm vải lanh.'
+        'Nghệ nhân dùng bút đồng chấm sáp ong đun chảy để vẽ các họa tiết hình học, hoa văn truyền thống lên bề mặt tấm vải lanh.',
+        '../images/products/vai-lanh-lung-tam/step-4.jpg'
       ],
       [
         'Nhuộm chàm và cán bóng trên đá',
-        'Vải được nhuộm chàm tự nhiên nhiều lần, nhúng nước sôi tách sáp ong để lộ hoa văn trắng xanh, sau đó lăn dưới phiến đá nặng cho mặt vải phẳng mịn.'
+        'Vải được nhuộm chàm tự nhiên nhiều lần, nhúng nước sôi tách sáp ong để lộ hoa văn trắng xanh, sau đó lăn dưới phiến đá nặng cho mặt vải phẳng mịn.',
+        '../images/products/vai-lanh-lung-tam/step-5.jpg'
       ]
+    ],
+    specs: {
+      dimensions: 'Khổ vải lanh thủ công rộng 35 – 40 cm (bán theo mét hoặc thành phẩm khăn choàng, túi, ví thổ cẩm).',
+      leadTime: 'Có sẵn nhiều mẫu tại HTX Lùng Tám; đặt dệt và vẽ sáp ong – nhuộm chàm theo yêu cầu cần 14 – 25 ngày.',
+      packaging: 'Đóng gói trong túi vải/hộp giấy kraft mộc kèm thẻ giới thiệu quy trình hơn 40 công đoạn lanh Lùng Tám.',
+      note: 'Vải nhuộm chàm tự nhiên càng dùng và giặt đúng cách càng mềm mại, hoa văn sáp ong có vết rạn nghệ thuật tự nhiên.'
+    },
+    care: [
+      'Giặt tay riêng bằng nước lạnh với xà phòng trung tính (vải nhuộm chàm tự nhiên có thể ra màu nhẹ ở những lần giặt đầu).',
+      'Không ngâm lâu trong nước tẩy và tránh phơi dưới nắng gắt trực tiếp.',
+      'Ủi ở nhiệt độ trung bình và bảo quản nơi khô thoáng để giữ độ bền dai tự nhiên của sợi lanh.'
     ],
     rating: '9,8',
     reviewLabel: 'Xuất sắc',
@@ -1092,7 +1346,7 @@ window.NepVietData = {
     artistId: 3,
 
     image: '../images/oanh.jpg',
-    inlineImage: '../images/products/tranh-dong-ho/cover.webp',
+    inlineImage: '../images/dongho.jpg',
 
     description:
       'Câu chuyện về nghề làm tranh dân gian Đông Hồ, kỹ thuật in tranh thủ công và nỗ lực trao truyền di sản của Nghệ nhân Ưu tú Nguyễn Thị Oanh.',
@@ -1439,7 +1693,7 @@ window.NepVietData = {
       {
         title: 'Phụ nữ Mông ổn định kinh tế, đưa sản phẩm dệt lanh Lùng Tám ra thế giới',
         publisher: 'Báo Dân trí',
-        url: 'https://dantri.com.vn/thoi-su/phu-nu-mong-on-dinh-kinh-te-dua-san-pham-det-lanh-lung-tam-ra-the-gioi-20231112085112278.htm'
+        url: 'https://dantri.com.vn/thoi-su/phu-nu-mong-on-dinh-te-dua-san-pham-det-lanh-lung-tam-ra-the-gioi-20231112085112278.htm'
       }
     ]
   }
@@ -1453,6 +1707,7 @@ window.NepVietData = {
     place: 'Phùng Xá, Mỹ Đức, Hà Nội',
     province: 'Hà Nội',
     duration: 'Theo chương trình tham quan',
+    price: '150.000 – 300.000 VNĐ / người (kèm thực hành rút tơ sen)',
     artistId: 1,
     image: '../images/tosen1.jpg',
     summary:
@@ -1466,6 +1721,19 @@ window.NepVietData = {
       'Quan sát các sản phẩm lụa tơ tằm và lụa tơ sen.',
       'Tìm hiểu quy trình tạo sợi từ tơ tằm và cuống sen.',
       'Trải nghiệm thao tác dệt lụa hoặc làm sợi tơ sen dưới sự hướng dẫn của người làm nghề.'
+    ],
+    bestTime: 'Đẹp nhất vào mùa sen nở từ tháng 5 đến tháng 9; nên ghé buổi sáng khi cuống sen vừa thu hoạch còn tươi để dễ rút tơ.',
+    includes: [
+      'Hướng dẫn trực tiếp tại xưởng dệt Phùng Xá về quy trình ươm tơ tằm và rút sợi tơ sen.',
+      'Cuống sen tươi và dụng cụ thực hành khứa cuống, kéo và se sợi tơ sen tại chỗ.',
+      'Tham quan không gian trưng bày khăn lụa tơ sen và thưởng trà sen làng nghề.',
+      'Chưa bao gồm phương tiện di chuyển đến Mỹ Đức và chi phí ăn uống cá nhân.'
+    ],
+    itinerary: [
+      ['Đón khách & chuyện nghề', 'Nghe giới thiệu lịch sử nghề trồng dâu, ươm tơ Phùng Xá và hành trình sáng tạo lụa tơ sen.'],
+      ['Quan sát xưởng dệt', 'Xem công đoạn xử lý cuống sen, quay guồng sợi và dệt tay trên khung cửi truyền thống.'],
+      ['Thực hành rút tơ sen', 'Trực tiếp thử khứa cuống sen tươi, kéo sợi tơ mảnh và ve thành sợi dưới sự hướng dẫn.'],
+      ['Tham quan & giao lưu', 'Ngắm sản phẩm hoàn thiện, trò chuyện cùng nghệ nhân và chụp ảnh lưu niệm tại làng nghề.']
     ],
     mapQuery: 'Phùng Xá, Mỹ Đức, Hà Nội',
     rating: '9,7',
@@ -1545,6 +1813,7 @@ window.NepVietData = {
     place: 'Làng cổ Đường Lâm, Sơn Tây, Hà Nội',
     province: 'Hà Nội',
     duration: 'Khoảng 2 giờ',
+    price: '200.000 – 350.000 VNĐ / người (đã gồm vật liệu & sản phẩm mang về)',
     artistId: 2,
     image: '../images/phat.jpg',
     summary:
@@ -1558,6 +1827,19 @@ window.NepVietData = {
       'Tìm hiểu nguyên lý của tranh in khắc gỗ và cách nghệ nhân ứng dụng sơn mài.',
       'Thực hành một sản phẩm tranh in đơn giản dưới sự hướng dẫn của nghệ nhân.',
       'Giữ sản phẩm đã thực hiện như một kỷ niệm sau buổi trải nghiệm.'
+    ],
+    bestTime: 'Phù hợp quanh năm; đẹp nhất vào mùa thu (tháng 9 – tháng 11) hoặc cuối tuần kết hợp dạo quanh làng cổ Đường Lâm.',
+    includes: [
+      'Hướng dẫn trực tiếp của nghệ nhân về mỹ thuật sơn mài và kỹ thuật in khắc gỗ.',
+      'Vật liệu thực hành (phôi, màu, giấy/vỏ trứng) và mang về tác phẩm nhỏ tự tay hoàn thiện.',
+      'Tham quan không gian trưng bày hơn nghìn mẫu tượng con giáp sơn mài xứ Đoài.',
+      'Chưa bao gồm vé vào cổng làng cổ Đường Lâm (nếu có) và chi phí di chuyển.'
+    ],
+    itinerary: [
+      ['Gặp gỡ tại xưởng cổ', 'Nghe chia sẻ về văn hóa xứ Đoài và nghệ thuật sơn mài trên gỗ mít, đá ong.'],
+      ['Tìm hiểu kỹ thuật', 'Quan sát nguyên lý khắc gỗ, cẩn vỏ trứng, thếp vàng và mài nước nhiều lớp.'],
+      ['Thực hành sáng tác', 'Tự tay in tranh khắc gỗ hoặc thử công đoạn trang trí cơ bản dưới sự kèm cặp.'],
+      ['Hoàn thiện & mang về', 'Chỉnh sửa sản phẩm cá nhân, nhận sản phẩm kỷ niệm và dạo chơi ngõ đá ong Đường Lâm.']
     ],
     mapQuery: 'Làng cổ Đường Lâm, Sơn Tây, Hà Nội',
     rating: '9,8',
@@ -1621,6 +1903,7 @@ window.NepVietData = {
     place: 'Đông Khê, Thuận Thành, Bắc Ninh',
     province: 'Bắc Ninh',
     duration: 'Theo lịch của cơ sở',
+    price: '80.000 – 150.000 VNĐ / người (kèm giấy điệp & tự in tranh mang về)',
     artistId: 3,
     image: '../images/oanh.jpg',
     summary:
@@ -1634,6 +1917,19 @@ window.NepVietData = {
       'Tìm hiểu giấy dó phủ điệp và các màu truyền thống có nguồn gốc tự nhiên.',
       'Quan sát ván khắc và trình tự in từng lớp màu.',
       'Trải nghiệm in một mẫu tranh dưới sự hướng dẫn của người làm nghề.'
+    ],
+    bestTime: 'Phù hợp quanh năm; nhộn nhịp và giàu không khí lễ hội nhất vào dịp cuối năm (tháng 11 – tháng 1 âm lịch).',
+    includes: [
+      'Thuyết minh về lịch sử dòng tranh Đông Hồ, hệ thống ván khắc cổ và bảng màu tự nhiên.',
+      'Giấy dó quét điệp, màu tự nhiên và sử dụng ván khắc gỗ để tự in tranh thực hành.',
+      'Mang về 1 – 2 bức tranh Đông Hồ do chính tay bạn in tại cơ sở.',
+      'Chưa bao gồm chi phí đóng khung gỗ theo yêu cầu và phương tiện di chuyển.'
+    ],
+    itinerary: [
+      ['Tìm hiểu di sản Kinh Bắc', 'Nghe nghệ nhân kể câu chuyện đằng sau các đề tài tranh dân gian quen thuộc.'],
+      ['Khám phá nguyên liệu', 'Xem giấy dó phủ bột vỏ điệp và cách pha màu từ lá chàm, hoa hòe, sỏi son, than tre.'],
+      ['Thực hành in ván gỗ', 'Trực tiếp lăn màu, đặt giấy và xoa xơ mướp in từng lớp màu hoàn chỉnh bức tranh.'],
+      ['Phơi tranh & lưu niệm', 'Chờ tranh khô mực, tìm hiểu cách bảo quản giấy điệp và mang tranh về làm quà.']
     ],
     mapQuery: 'Làng tranh Đông Hồ, Thuận Thành, Bắc Ninh',
     rating: '9,6',
@@ -1696,6 +1992,7 @@ window.NepVietData = {
     place: 'Làng mộc Kim Bồng, Hội An, Đà Nẵng',
     province: 'Đà Nẵng',
     duration: 'Khoảng 90 phút',
+    price: '100.000 – 200.000 VNĐ / người (đã gồm phôi gỗ thực hành chạm khắc)',
     artistId: 4,
     image: '../images/huynhsuong.jpg',
     summary:
@@ -1709,6 +2006,19 @@ window.NepVietData = {
       'Nghe câu chuyện về nghề mộc Kim Bồng gắn với kiến trúc phố cổ Hội An.',
       'Quan sát nghệ nhân thực hiện các nét chạm nổi, chạm lọng tinh xảo.',
       'Trải nghiệm tự tay chạm khắc hoa văn cơ bản trên phôi gỗ nhỏ dưới sự hướng dẫn.'
+    ],
+    bestTime: 'Đẹp nhất vào mùa khô (tháng 2 – tháng 8), thuận tiện kết hợp đạp xe từ phố cổ Hội An qua cầu Cẩm Kim.',
+    includes: [
+      'Tham quan xưởng mộc gia truyền hơn 500 năm tuổi tại làng Kim Bồng.',
+      'Phôi gỗ nhỏ, bộ đục cơ bản và hướng dẫn trực tiếp thao tác chạm trổ an toàn.',
+      'Mang về miếng gỗ khắc hoa văn lưu niệm do chính bạn thực hiện.',
+      'Chưa bao gồm chi phí thuê xe đạp/thuyền từ phố cổ Hội An và ăn uống.'
+    ],
+    itinerary: [
+      ['Đón khách bên sông Thu Bồn', 'Nghe giới thiệu về truyền thống mộc Kim Bồng gắn với kiến trúc phố cổ Hội An.'],
+      ['Xem nghệ nhân thao tác', 'Quan sát kỹ thuật chạm nổi, chạm lọng và cách sử dụng các loại mũi đục thủ công.'],
+      ['Thực hành cầm đục', 'Thử tạo nét chạm cơ bản trên phôi gỗ nhỏ dưới sự hướng dẫn sát sao tại xưởng.'],
+      ['Tham quan sản phẩm', 'Chiêm ngưỡng các tác phẩm mộc mỹ nghệ và kết hợp tham quan làng quê Cẩm Kim.']
     ],
     mapQuery: 'Làng mộc Kim Bồng, Cẩm Kim, Hội An',
     rating: '9,8',
@@ -1771,6 +2081,7 @@ window.NepVietData = {
     place: 'Làng Thanh Tiên, Phú Vinh, Huế',
     province: 'Huế',
     duration: 'Khoảng 90 phút',
+    price: '80.000 – 150.000 VNĐ / người (tự tay làm hoa sen giấy mang về)',
     artistId: 5,
     image: '../images/nguyenhoa.jpg',
     summary:
@@ -1784,6 +2095,19 @@ window.NepVietData = {
       'Quan sát quy trình chẻ tre, nhuộm màu giấy từ nguyên liệu tự nhiên và đục cánh hoa.',
       'Thực hành gấp nếp, tạo gân cánh hoa và ghép thành bông sen giấy hoàn chỉnh.',
       'Mang sản phẩm hoa sen giấy tự tay thực hiện về làm quà kỷ niệm.'
+    ],
+    bestTime: 'Phù hợp quanh năm; rực rỡ nhất từ tháng 11 đến giáp Tết Nguyên đán khi cả làng Thanh Tiên phơi hoa giấy.',
+    includes: [
+      'Tìm hiểu lịch sử hơn 300 năm làng hoa giấy Thanh Tiên và ý nghĩa tín ngưỡng xứ Huế.',
+      'Đầy đủ nguyên liệu tre vót, giấy màu, hồ dán và hướng dẫn làm 1 cành hoa sen giấy.',
+      'Mang về bông hoa sen giấy hoàn chỉnh làm quà lưu niệm.',
+      'Chưa bao gồm phương tiện di chuyển từ trung tâm TP. Huế và ăn uống.'
+    ],
+    itinerary: [
+      ['Chuyện nghề bên sông Hương', 'Nghe nghệ nhân chia sẻ nguồn gốc hoa giấy thờ cúng và triết lý văn hóa Huế.'],
+      ['Quan sát tạo nguyên liệu', 'Xem cách chẻ tre vót cành, nhuộm giấy màu và tạo khuôn cánh hoa.'],
+      ['Tự tay ghép sen giấy', 'Thực hành xếp nếp cánh hoa, uốn độ cong tự nhiên và ghép thành đoá sen hoàn chỉnh.'],
+      ['Chụp ảnh & kết nối', 'Chụp hình giữa không gian đầy sắc hoa và gợi ý ghé làng tranh Sình kế bên.']
     ],
     mapQuery: 'Làng hoa giấy Thanh Tiên, Phú Mậu, Huế',
     rating: '9,7',
@@ -1846,6 +2170,7 @@ window.NepVietData = {
     place: 'Bàu Trúc, Ninh Phước, Khánh Hòa',
     province: 'Khánh Hòa',
     duration: 'Khoảng 60 - 90 phút',
+    price: 'Miễn phí tham quan · 100.000 – 150.000 VNĐ / người (trải nghiệm gò chạm)',
     artistId: 6,
     image: '../images/tram.jpg',
     summary:
@@ -1859,6 +2184,19 @@ window.NepVietData = {
       'Quan sát bộ dụng cụ búa, đe, mũi chạm thủ công truyền qua ba thế hệ.',
       'Theo dõi nghệ nhân gò dáng và chạm khắc hoa văn rồng phượng, hoa lá trên khay trầu.',
       'Kết hợp khám phá không gian văn hóa Chăm tại làng cổ Bàu Trúc.'
+    ],
+    bestTime: 'Thuận lợi nhất từ tháng 1 đến tháng 8 (mùa nắng ráo), dễ kết hợp tham quan làng gốm Bàu Trúc và làng dệt Mỹ Nghiệp.',
+    includes: [
+      'Miễn phí tham quan, tìm hiểu nghề chạm bạc cổ truyền qua ba thế hệ của người Chăm.',
+      'Gói thực hành (tùy chọn) gồm phôi kim loại nhỏ và hướng dẫn thao tác gò, chạm hoa văn cơ bản.',
+      'Nghe giới thiệu về bộ dụng cụ kim hoàn cổ và ý nghĩa hoa văn nghi lễ Chăm.',
+      'Chưa bao gồm chi phí di chuyển và mua sắm sản phẩm thủ công tại cơ sở.'
+    ],
+    itinerary: [
+      ['Gặp gỡ gia đình nghệ nhân', 'Nghe câu chuyện ba thế hệ gìn giữ nghề chạm bạc giữa làng cổ Bàu Trúc.'],
+      ['Tìm hiểu bộ dụng cụ cổ', 'Quan sát búa, đe, trụ thép và các mũi chạm hoa văn rồng phượng, hoa lá Chăm.'],
+      ['Xem & thử gò chạm', 'Theo dõi nghệ nhân gò dáng khay trầu và thử thao tác chạm nét cơ bản.'],
+      ['Khám phá làng cổ Chăm', 'Chiêm ngưỡng vật dụng nghi lễ truyền thống và dạo quanh không gian làng Bàu Trúc.']
     ],
     mapQuery: 'Làng gốm Bàu Trúc, Ninh Phước, Ninh Thuận',
     rating: '9,6',
@@ -1912,6 +2250,7 @@ window.NepVietData = {
     place: 'Làng Chăm Châu Phong, Tân Châu, An Giang',
     province: 'An Giang',
     duration: 'Khoảng 90 phút',
+    price: 'Miễn phí tham quan · 100.000 – 200.000 VNĐ / người (dệt thử & mặc trang phục Chăm)',
     artistId: 7,
     image: '../images/moha.jpg',
     summary:
@@ -1925,6 +2264,19 @@ window.NepVietData = {
       'Quan sát các công đoạn suốt chỉ, mắc sợi dọc và tạo hoa văn hình học trên khung cửi.',
       'Thử thao tác đưa thoi dệt thổ cẩm dưới sự hướng dẫn của các thợ dệt trong làng.',
       'Khám phá kiến trúc nhà sàn, Thánh đường Hồi giáo và văn hóa ẩm thực làng Chăm Châu Phong.'
+    ],
+    bestTime: 'Quanh năm; đặc biệt thú vị vào mùa nước nổi miền Tây (tháng 8 – tháng 11) kết hợp đi đò từ Châu Đốc qua làng Chăm.',
+    includes: [
+      'Miễn phí tham quan cơ sở dệt thổ cẩm và nghe nghệ nhân giới thiệu văn hóa Chăm Châu Phong.',
+      'Gói trải nghiệm (tùy chọn) gồm hướng dẫn dệt thử trên khung cửi gỗ và mặc thử trang phục truyền thống Chăm.',
+      'Tư vấn kết nối tham quan Thánh đường Mubarak và thưởng thức ẩm thực làng Chăm.',
+      'Chưa bao gồm vé phà/đò Châu Giang và chi phí ăn uống đặc sản địa phương.'
+    ],
+    itinerary: [
+      ['Chào đón tại ấp Phũm Soài', 'Nghe nghệ nhân Mohamad kể hành trình khôi phục khung dệt thổ cẩm Chăm.'],
+      ['Xem kỹ thuật dệt hoa văn', 'Quan sát công đoạn nhuộm sợi, suốt chỉ, mắc khung và phối hoa văn hình học.'],
+      ['Thử đưa thoi dệt vải', 'Trực tiếp ngồi khung cửi gỗ thử dệt và chụp ảnh với trang phục thổ cẩm Chăm.'],
+      ['Khám phá cộng đồng', 'Tham quan kiến trúc nhà sàn, Thánh đường và thưởng thức bánh bò thốt nốt, tung lò mò.']
     ],
     mapQuery: 'Làng Chăm Châu Phong, Tân Châu, An Giang',
     rating: '9,8',
@@ -1979,6 +2331,7 @@ window.NepVietData = {
     place: 'Xã Song Lộc, Vĩnh Long',
     province: 'Vĩnh Long',
     duration: 'Khoảng 90 phút',
+    price: '100.000 – 180.000 VNĐ / người (kèm phôi mặt nạ & màu vẽ thực hành)',
     artistId: 8,
     image: '../images/phen.jpg',
     summary:
@@ -1992,6 +2345,19 @@ window.NepVietData = {
       'Quan sát quy trình tạo khuôn đất sét, bồi nhiều lớp giấy vải và chạm đắp hoa văn trên mão.',
       'Tìm hiểu quy tắc phối màu và vẽ ánh mắt thể hiện tính cách thiện – ác của từng nhân vật.',
       'Thử trải nghiệm tô màu hoa văn cơ bản lên phôi mặt nạ thủ công.'
+    ],
+    bestTime: 'Phù hợp quanh năm; sôi động nhất dịp lễ hội Ok Om Bok (rằm tháng 10 âm lịch) hoặc Tết Chôl Chnăm Thmây (tháng 4).',
+    includes: [
+      'Tham quan không gian trưng bày hàng trăm mẫu mão, mặt nạ và nhạc cụ Khmer Nam Bộ.',
+      'Phôi mặt nạ nhỏ, màu vẽ và hướng dẫn thực hành tô họa tiết nhân vật cơ bản.',
+      'Nghe nghệ nhân chia sẻ tích truyện sân khấu Rô băm, Dù kê và ý nghĩa từng nhân vật.',
+      'Chưa bao gồm chi phí di chuyển đến xã Song Lộc và ăn uống cá nhân.'
+    ],
+    itinerary: [
+      ['Tìm hiểu sân khấu Khmer', 'Nghe giới thiệu về nghệ thuật múa Chằn, Rô băm và bộ sưu tập hiện vật phục chế.'],
+      ['Quan sát tạo khuôn & bồi giấy', 'Xem cách đắp khuôn đất sét, bồi nhiều lớp giấy vải và tạo hình vương miện, mão cổ.'],
+      ['Thực hành tô vẽ họa tiết', 'Thử phối màu và vẽ đường nét đặc trưng trên phôi mặt nạ dưới sự hướng dẫn.'],
+      ['Giao lưu & gợi ý tuyến điểm', 'Chụp ảnh lưu niệm cùng nghệ nhân và kết hợp thăm Ao Bà Om, Chùa Âng gần đó.']
     ],
     mapQuery: 'Xã Song Lộc, Châu Thành, Trà Vinh',
     rating: '9,7',
@@ -2045,6 +2411,7 @@ window.NepVietData = {
     place: 'Xã Lùng Tám, Quản Bạ, Hà Giang',
     province: 'Hà Giang',
     duration: 'Khoảng 90 - 120 phút',
+    price: 'Miễn phí tham quan · 120.000 – 200.000 VNĐ / người (trải nghiệm vẽ sáp ong & nhuộm chàm)',
     artistId: 9,
     image: '../images/mai.jpg',
     summary:
@@ -2058,6 +2425,19 @@ window.NepVietData = {
       'Quan sát quy trình tước vỏ lanh, giã sợi, nối sợi thủ công và dệt vải trên khung cửi gỗ.',
       'Trải nghiệm cầm bút đồng chấm sáp ong đun nóng để vẽ họa tiết hình học lên tấm vải lanh trắng.',
       'Tìm hiểu kỹ thuật nhuộm chàm tự nhiên, luộc tách sáp ong và lăn đá cán bóng mặt vải.'
+    ],
+    bestTime: 'Đẹp nhất vào mùa xuân (tháng 2 – tháng 4) hoặc mùa hoa tam giác mạch (tháng 10 – tháng 12) trên cung đường Quản Bạ – Hà Giang.',
+    includes: [
+      'Miễn phí tham quan Hợp tác xã Dệt lanh Lùng Tám và quan sát hơn 40 công đoạn làm lanh.',
+      'Gói thực hành (tùy chọn) gồm mảnh vải lanh trắng, bút đồng, sáp ong nóng và nhuộm chàm.',
+      'Mang về mảnh vải vẽ hoa văn sáp ong do chính tay bạn sáng tạo.',
+      'Chưa bao gồm phương tiện di chuyển trên tuyến đèo Quản Bạ và ăn uống.'
+    ],
+    itinerary: [
+      ['Ghé thung lũng sông Miện', 'Nghe nghệ nhân Vàng Thị Mai kể câu chuyện cây lanh gắn với đời sống phụ nữ Mông.'],
+      ['Xem hơn 40 bước làm lanh', 'Quan sát tước vỏ lanh, giã sợi trong cối đá, nối sợi tay và dệt trên khung cửi gỗ.'],
+      ['Thực hành vẽ sáp ong', 'Cầm bút đồng chấm sáp ong đun chảy vẽ họa tiết hình học truyền thống lên vải lanh.'],
+      ['Nhuộm chàm & cán đá', 'Tìm hiểu quy trình nhuộm chàm tự nhiên, luộc tách sáp ong và xem sản phẩm thổ cẩm.']
     ],
     mapQuery: 'Hợp tác xã Dệt lanh Lùng Tám, Quản Bạ, Hà Giang',
     rating: '9,8',

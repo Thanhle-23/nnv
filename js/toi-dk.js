@@ -1,0 +1,1545 @@
+/* =========================================================
+   TOI-DK.JS — TRANG DU KHÁCH, XÁC THỰC 3 VAI TRÒ & HÀM DÙNG CHUNG
+   (Chỉ tải trên trang pages/toi.html)
+========================================================= */
+
+/* =========================================================
+   QUẢN LÝ TRANG NGƯỜI DÙNG DU KHÁCH (TABS + HỒ SƠ + BỘ SƯU TẬP + LỊCH SỬ + ĐÁNH GIÁ + CÀI ĐẶT + HỖ TRỢ)
+========================================================= */
+(() => {
+  'use strict';
+
+  const PROFILE_KEY = 'ngheNhanViet.userProfile';
+  const SETTINGS_KEY = 'ngheNhanViet.userSettings';
+  const FAV_ARTISTS_KEY = 'ngheNhanViet.favoriteArtists';
+  const FAV_PRODUCTS_KEY = 'ngheNhanViet.favoriteProducts';
+  const FAV_EXPS_KEY = 'ngheNhanViet.favoriteExperiences';
+  const ORDER_KEY = 'ngheNhanViet.productOrders';
+  const BOOKING_KEY = 'ngheNhanViet.experienceBookings';
+  const REPLY_KEY = 'ngheNhanViet.artisanReviewReplies';
+  const MODERATION_KEY = 'ngheNhanViet.reviewModeration';
+  const QUESTIONS_KEY = 'ngheNhanViet.savedQuestions';
+
+  function readJson(key, fallback) {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+      return parsed ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.warn('Không lưu được dữ liệu:', error);
+    }
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#039;');
+  }
+
+  function normalizeText(value) {
+    return String(value ?? '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/gi, 'd')
+      .toLowerCase()
+      .trim();
+  }
+
+  function formatDateTime(dateInput) {
+    const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+    if (Number.isNaN(d.getTime())) return String(dateInput || 'Vừa gửi');
+    const pad = n => String(n).padStart(2, '0');
+    return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function readProfile() {
+    const parsed = readJson(PROFILE_KEY, {});
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  }
+
+  function saveProfile(profileData) {
+    writeJson(PROFILE_KEY, profileData);
+  }
+
+  function collectUserReviews() {
+    const data = window.NepVietData || {};
+    const products = Array.isArray(data.products) ? data.products : [];
+    const experiences = Array.isArray(data.experiences) ? data.experiences : [];
+    const artists = Array.isArray(data.artists) ? data.artists : [];
+    const replies = readJson(REPLY_KEY, {});
+    const moderation = readJson(MODERATION_KEY, {});
+    const collected = [];
+
+    products.forEach(prod => {
+      const list = readJson(`ngheNhanViet.reviews.prod.${prod.id}`, []);
+      if (!Array.isArray(list)) return;
+      const artist = artists.find(a => Number(a.id) === Number(prod.artistId));
+      list.forEach((rev, idx) => {
+        const key = `up-${prod.id}-${idx}`;
+        if (moderation[key]?.deleted) return;
+        collected.push({
+          key,
+          kind: 'Sản phẩm thủ công',
+          title: prod.name,
+          url: `./chi-tiet-san-pham.html?id=${prod.id}#reviews`,
+          artistName: artist ? artist.name : '',
+          name: rev.name || 'Du khách',
+          score: Number(rev.score || 9).toFixed(1).replace('.', ','),
+          comment: rev.comment || '',
+          reply: replies[key] || ''
+        });
+      });
+    });
+
+    experiences.forEach(exp => {
+      const list = readJson(`ngheNhanViet.reviews.exp.${exp.id}`, []);
+      if (!Array.isArray(list)) return;
+      const artist = artists.find(a => Number(a.id) === Number(exp.artistId));
+      list.forEach((rev, idx) => {
+        const key = `ue-${exp.id}-${idx}`;
+        if (moderation[key]?.deleted) return;
+        collected.push({
+          key,
+          kind: 'Trải nghiệm làng nghề',
+          title: exp.shortTitle || exp.title,
+          url: `./chi-tiet-trai-nghiem.html?id=${exp.id}#reviews`,
+          artistName: artist ? artist.name : '',
+          name: rev.name || 'Du khách',
+          score: Number(rev.score || 9).toFixed(1).replace('.', ','),
+          comment: rev.comment || '',
+          reply: replies[key] || ''
+        });
+      });
+    });
+
+    return collected;
+  }
+
+  function setupMeDashboard() {
+    const tabButtons = Array.from(document.querySelectorAll('[data-me-tab]'));
+    const tabPanels = Array.from(document.querySelectorAll('[data-me-panel]'));
+    if (!tabButtons.length || !tabPanels.length) return;
+
+    function activateTab(tabName) {
+      tabButtons.forEach(btn => {
+        const isCurrent = btn.dataset.meTab === tabName;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-selected', String(isCurrent));
+      });
+
+      tabPanels.forEach(panel => {
+        const isCurrent = panel.dataset.mePanel === tabName;
+        panel.hidden = !isCurrent;
+        panel.classList.toggle('is-active', isCurrent);
+      });
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activateTab(btn.dataset.meTab);
+      });
+    });
+
+    document.querySelectorAll('[data-jump-me-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activateTab(btn.dataset.jumpMeTab);
+      });
+    });
+
+    // Hỗ trợ mở nhanh tab qua URL ?tab=history|collection|reviews|settings|support
+    const urlTab = new URLSearchParams(window.location.search).get('tab');
+    if (urlTab && tabButtons.some(b => b.dataset.meTab === urlTab)) {
+      activateTab(urlTab);
+    }
+
+    /* -------------------------------------------------------
+       1. HỒ SƠ & POPUP CHỈNH SỬA
+    ------------------------------------------------------- */
+    const fields = ['name', 'phone', 'address', 'email'];
+    const avatarImg = document.getElementById('profile-avatar-img');
+    const avatarPlaceholder = document.getElementById('profile-avatar-placeholder');
+    const avatarInput = document.getElementById('profile-avatar-input');
+    const avatarChangeBtn = document.getElementById('profile-avatar-change');
+    const avatarRemoveBtn = document.getElementById('profile-avatar-remove');
+    const saveAllBtn = document.getElementById('profile-save-all-btn');
+    const saveStatus = document.getElementById('profile-save-status');
+
+    const editModal = document.getElementById('profile-edit-modal');
+    const editForm = document.getElementById('profile-edit-form');
+    const modalTitle = document.getElementById('profile-modal-title');
+    const modalLabel = document.getElementById('profile-modal-label');
+    const modalInput = document.getElementById('profile-modal-input');
+
+    let currentProfile = readProfile();
+    let activeFieldKey = '';
+
+    function showSaveNotice(msg) {
+      if (!saveStatus) return;
+      saveStatus.textContent = msg;
+      clearTimeout(showSaveNotice._timer);
+      showSaveNotice._timer = setTimeout(() => {
+        saveStatus.textContent = '';
+      }, 3000);
+    }
+
+    function renderProfileUI() {
+      fields.forEach(key => {
+        const el = document.getElementById(`profile-val-${key}`);
+        if (!el) return;
+        const val = String(currentProfile[key] || '').trim();
+        el.textContent = val;
+        el.classList.toggle('is-empty', !val);
+      });
+
+      const hasAvatar = Boolean(currentProfile.avatar);
+      if (avatarImg) {
+        avatarImg.src = hasAvatar ? currentProfile.avatar : '';
+        avatarImg.hidden = !hasAvatar;
+      }
+      if (avatarPlaceholder) {
+        avatarPlaceholder.hidden = hasAvatar;
+      }
+    }
+
+    avatarChangeBtn?.addEventListener('click', () => {
+      avatarInput?.click();
+    });
+
+    avatarInput?.addEventListener('change', () => {
+      const file = avatarInput.files && avatarInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentProfile.avatar = String(reader.result || '');
+        saveProfile(currentProfile);
+        renderProfileUI();
+        showSaveNotice('Đã cập nhật ảnh hồ sơ.');
+      };
+      reader.readAsDataURL(file);
+      avatarInput.value = '';
+    });
+
+    avatarRemoveBtn?.addEventListener('click', () => {
+      delete currentProfile.avatar;
+      saveProfile(currentProfile);
+      renderProfileUI();
+      showSaveNotice('Đã xóa ảnh hồ sơ.');
+    });
+
+    function openProfileEditModal(button) {
+      if (!editModal || !modalInput) return;
+
+      activeFieldKey = button.dataset.profileEdit || '';
+      const titleText = button.dataset.profileTitle || 'Chỉnh sửa thông tin';
+      const labelText = button.dataset.profileLabel || 'Thông tin';
+      const placeholderText = button.dataset.profilePlaceholder || '';
+
+      if (modalTitle) modalTitle.textContent = titleText;
+      if (modalLabel) modalLabel.textContent = labelText;
+
+      modalInput.type = activeFieldKey === 'email' ? 'email' : 'text';
+      modalInput.placeholder = placeholderText;
+      modalInput.value = String(currentProfile[activeFieldKey] || '');
+
+      editModal.hidden = false;
+      editModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('profile-modal-open');
+
+      requestAnimationFrame(() => {
+        modalInput.focus();
+        modalInput.select();
+      });
+    }
+
+    function closeProfileEditModal() {
+      if (!editModal) return;
+      editModal.hidden = true;
+      editModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('profile-modal-open');
+      activeFieldKey = '';
+    }
+
+    document.querySelectorAll('[data-profile-edit]').forEach(button => {
+      button.addEventListener('click', () => openProfileEditModal(button));
+    });
+
+    editModal?.querySelectorAll('[data-profile-modal-close]').forEach(btn => {
+      btn.addEventListener('click', closeProfileEditModal);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && editModal && !editModal.hidden) {
+        closeProfileEditModal();
+      }
+    });
+
+    editForm?.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!activeFieldKey || !modalInput) return;
+
+      currentProfile[activeFieldKey] = modalInput.value.trim();
+      saveProfile(currentProfile);
+      renderProfileUI();
+      closeProfileEditModal();
+      showSaveNotice('Đã lưu thay đổi thông tin.');
+    });
+
+    saveAllBtn?.addEventListener('click', () => {
+      saveProfile(currentProfile);
+      showSaveNotice('Đã lưu hồ sơ của bạn.');
+    });
+
+    /* -------------------------------------------------------
+       2. THỐNG KÊ TỔNG QUAN & SỐ ĐẾM SIDEBAR / BỘ SƯU TẬP
+    ------------------------------------------------------- */
+    function updateTouristStats() {
+      const favArtists = readJson(FAV_ARTISTS_KEY, []);
+      const favProducts = readJson(FAV_PRODUCTS_KEY, []);
+      const favExps = readJson(FAV_EXPS_KEY, []);
+      const orders = readJson(ORDER_KEY, []);
+      const bookings = readJson(BOOKING_KEY, []);
+      const reviews = collectUserReviews();
+
+      const totalFavs = favArtists.length + favProducts.length + favExps.length;
+      const totalHistory = orders.length + bookings.length;
+      const repliedCount = reviews.filter(r => r.reply).length;
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(text);
+      };
+      const setBadge = (id, count) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = String(count);
+        el.hidden = count === 0;
+      };
+
+      setText('tourist-stat-bookings', bookings.length);
+      setText('tourist-stat-orders', orders.length);
+      setText('tourist-stat-favorites', totalFavs);
+      setText('tourist-stat-reviews', reviews.length);
+      setText('tourist-stat-reviews-sub', `${repliedCount} phản hồi từ nghệ nhân`);
+
+      setBadge('nav-count-collection', totalFavs);
+      setBadge('nav-count-history', totalHistory);
+      setBadge('nav-count-reviews', reviews.length);
+
+      setText('fav-artists-count', favArtists.length);
+      setText('fav-products-count', favProducts.length);
+      setText('fav-experiences-count', favExps.length);
+      setText('history-orders-count', orders.length);
+      setText('history-bookings-count', bookings.length);
+    }
+
+    /* -------------------------------------------------------
+       3. CHIA SẺ DANH SÁCH YÊU THÍCH
+    ------------------------------------------------------- */
+    const copyWishlistBtn = document.getElementById('btn-copy-wishlist');
+    const wishlistCopyMsg = document.getElementById('wishlist-copy-msg');
+
+    copyWishlistBtn?.addEventListener('click', async () => {
+      const data = window.NepVietData || {};
+      const favArtists = readJson(FAV_ARTISTS_KEY, [])
+        .map(id => (data.artists || []).find(a => Number(a.id) === Number(id)))
+        .filter(Boolean);
+      const favProducts = readJson(FAV_PRODUCTS_KEY, [])
+        .map(id => (data.products || []).find(p => Number(p.id) === Number(id)))
+        .filter(Boolean);
+      const favExps = readJson(FAV_EXPS_KEY, [])
+        .map(id => (data.experiences || []).find(e => Number(e.id) === Number(id)))
+        .filter(Boolean);
+
+      if (!favArtists.length && !favProducts.length && !favExps.length) {
+        if (wishlistCopyMsg) wishlistCopyMsg.textContent = 'Bộ sưu tập đang trống.';
+        setTimeout(() => { if (wishlistCopyMsg) wishlistCopyMsg.textContent = ''; }, 2500);
+        return;
+      }
+
+      const lines = ['BỘ SƯU TẬP YÊU THÍCH — NGHỆ NHÂN VIỆT'];
+      if (favArtists.length) {
+        lines.push('', 'Nghệ nhân:');
+        favArtists.forEach(a => lines.push(`- ${a.name} (${a.craft} · ${a.province})`));
+      }
+      if (favProducts.length) {
+        lines.push('', 'Sản phẩm thủ công:');
+        favProducts.forEach(p => lines.push(`- ${p.name} (${p.price || p.craft})`));
+      }
+      if (favExps.length) {
+        lines.push('', 'Trải nghiệm làng nghề:');
+        favExps.forEach(e => lines.push(`- ${e.shortTitle || e.title} (${e.place})`));
+      }
+
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        if (wishlistCopyMsg) wishlistCopyMsg.textContent = 'Đã sao chép danh sách!';
+      } catch {
+        if (wishlistCopyMsg) wishlistCopyMsg.textContent = 'Trình duyệt không hỗ trợ sao chép tự động.';
+      }
+      setTimeout(() => { if (wishlistCopyMsg) wishlistCopyMsg.textContent = ''; }, 3000);
+    });
+
+    /* -------------------------------------------------------
+       4. NÂNG CẤP & LỌC THẺ TRONG LỊCH SỬ ĐĂNG KÝ
+    ------------------------------------------------------- */
+    const historyFilterBtns = Array.from(document.querySelectorAll('[data-history-filter]'));
+    const historySearchInput = document.getElementById('tourist-history-search');
+    const historyFilterEmpty = document.getElementById('history-filter-empty');
+    let activeHistoryFilter = 'all';
+
+    function enhanceAndFilterHistory() {
+      const data = window.NepVietData || {};
+      const orders = readJson(ORDER_KEY, []);
+      const bookings = readJson(BOOKING_KEY, []);
+      const ordersMap = new Map(orders.map(o => [String(o.orderId), o]));
+      const bookingsMap = new Map(bookings.map(b => [String(b.bookingId), b]));
+
+      const myOrdersEl = document.getElementById('my-orders');
+      const myBookingsEl = document.getElementById('my-bookings');
+
+      if (myOrdersEl) {
+        myOrdersEl.querySelectorAll('.me-card').forEach(card => {
+          const removeBtn = card.querySelector('[data-remove-product-order]');
+          const orderId = removeBtn?.dataset.removeProductOrder || '';
+          const order = ordersMap.get(String(orderId));
+          const isApproved = order ? (order.status === 'confirmed' || order.status === 'crafting') : Boolean(card.querySelector('.booking-status.is-approved'));
+          card.dataset.histStatus = isApproved ? 'approved' : 'pending';
+
+          if (!card.dataset.enhanced && order) {
+            card.dataset.enhanced = '1';
+            const content = card.querySelector('.me-card-content');
+            const kicker = content?.querySelector('.card-kicker');
+            const shortCode = `#SP-${String(order.orderId).slice(-5).toUpperCase()}`;
+            if (kicker) {
+              const meta = document.createElement('div');
+              meta.className = 'history-card-meta-strip';
+              meta.innerHTML = `<span class="history-code-pill">${escapeHtml(shortCode)}</span>`;
+              content.insertBefore(meta, kicker);
+            }
+            const prod = (data.products || []).find(p => Number(p.id) === Number(order.productId));
+            const priceText = prod?.price || window.ToiApp?.DEFAULT_PRODUCT_PRICES?.[order.productId] || '';
+            const statusEl = content?.querySelector('.booking-status');
+            if (priceText && statusEl) {
+              const priceP = document.createElement('p');
+              priceP.className = 'history-price-line';
+              priceP.textContent = `Giá tham khảo: ${priceText}`;
+              content.insertBefore(priceP, statusEl);
+            }
+            const actions = content?.querySelector('.me-card-actions');
+            if (actions && order.productId) {
+              const revLink = document.createElement('a');
+              revLink.className = 'card-review-link';
+              revLink.href = `./chi-tiet-san-pham.html?id=${order.productId}#reviews`;
+              revLink.textContent = 'Viết đánh giá';
+              actions.insertBefore(revLink, removeBtn || null);
+            }
+          }
+        });
+      }
+
+      if (myBookingsEl) {
+        myBookingsEl.querySelectorAll('.me-card').forEach(card => {
+          const removeBtn = card.querySelector('[data-remove-experience-booking]');
+          const bookingId = removeBtn?.dataset.removeExperienceBooking || '';
+          const booking = bookingsMap.get(String(bookingId));
+          const isApproved = booking ? booking.status === 'approved' : Boolean(card.querySelector('.booking-status.is-approved'));
+          card.dataset.histStatus = isApproved ? 'approved' : 'pending';
+
+          if (!card.dataset.enhanced && booking) {
+            card.dataset.enhanced = '1';
+            const content = card.querySelector('.me-card-content');
+            const kicker = content?.querySelector('.card-kicker');
+            const shortCode = `#TN-${String(booking.bookingId).slice(-5).toUpperCase()}`;
+            if (kicker) {
+              const meta = document.createElement('div');
+              meta.className = 'history-card-meta-strip';
+              meta.innerHTML = `<span class="history-code-pill">${escapeHtml(shortCode)}</span>`;
+              content.insertBefore(meta, kicker);
+            }
+            const exp = (data.experiences || []).find(e => Number(e.id) === Number(booking.experienceId));
+            const priceText = exp?.price || window.ToiApp?.DEFAULT_EXP_PRICES?.[booking.experienceId] || '';
+            const statusEl = content?.querySelector('.booking-status');
+            if (priceText && statusEl) {
+              const priceP = document.createElement('p');
+              priceP.className = 'history-price-line';
+              priceP.textContent = `Chi phí: ${priceText}`;
+              content.insertBefore(priceP, statusEl);
+            }
+            const actions = content?.querySelector('.me-card-actions');
+            if (actions && booking.experienceId) {
+              const revLink = document.createElement('a');
+              revLink.className = 'card-review-link';
+              revLink.href = `./chi-tiet-trai-nghiem.html?id=${booking.experienceId}#reviews`;
+              revLink.textContent = 'Viết đánh giá';
+              actions.insertBefore(revLink, removeBtn || null);
+            }
+          }
+        });
+      }
+
+      // Áp dụng bộ lọc trạng thái & tìm kiếm
+      const keyword = normalizeText(historySearchInput?.value);
+      const isFiltering = activeHistoryFilter !== 'all' || Boolean(keyword);
+      let visibleOrders = 0;
+      let visibleBookings = 0;
+
+      [
+        { container: myOrdersEl, counter: v => { visibleOrders = v; } },
+        { container: myBookingsEl, counter: v => { visibleBookings = v; } }
+      ].forEach(({ container, counter }) => {
+        if (!container) return;
+        let count = 0;
+        container.querySelectorAll('.me-card').forEach(card => {
+          const matchStatus = activeHistoryFilter === 'all' || card.dataset.histStatus === activeHistoryFilter;
+          const matchText = !keyword || normalizeText(card.textContent).includes(keyword);
+          const show = matchStatus && matchText;
+          card.hidden = !show;
+          if (show) count += 1;
+        });
+        counter(count);
+      });
+
+      const totalRaw = orders.length + bookings.length;
+      if (historyFilterEmpty) {
+        historyFilterEmpty.hidden = !(isFiltering && totalRaw > 0 && (visibleOrders + visibleBookings === 0));
+      }
+    }
+
+    historyFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeHistoryFilter = btn.dataset.historyFilter || 'all';
+        historyFilterBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+        enhanceAndFilterHistory();
+      });
+    });
+
+    historySearchInput?.addEventListener('input', enhanceAndFilterHistory);
+
+    /* -------------------------------------------------------
+       5. TAB ĐÁNH GIÁ CỦA TÔI (ĐỒNG BỘ PHẢN HỒI NGHỆ NHÂN)
+    ------------------------------------------------------- */
+    function renderTouristReviews() {
+      const container = document.getElementById('tourist-my-reviews');
+      const emptyEl = document.getElementById('tourist-reviews-empty');
+      if (!container) return;
+
+      const reviews = collectUserReviews();
+      if (emptyEl) emptyEl.hidden = reviews.length > 0;
+      if (!reviews.length) {
+        container.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = reviews
+        .map(rev => `
+          <article class="tourist-review-card">
+            <div class="tourist-review-top">
+              <div class="tourist-review-title-wrap">
+                <span class="tourist-review-kind">${escapeHtml(rev.kind)}</span>
+                <a href="${escapeHtml(rev.url)}">${escapeHtml(rev.title)}</a>
+              </div>
+              <span class="tourist-review-score">${escapeHtml(rev.score)} / 10</span>
+            </div>
+            <p class="tourist-review-text">“${escapeHtml(rev.comment)}”</p>
+            <p class="tourist-review-author">Người gửi: ${escapeHtml(rev.name)}${rev.artistName ? ` · Xưởng nghệ nhân ${escapeHtml(rev.artistName)}` : ''}</p>
+            ${
+              rev.reply
+                ? `<div class="tourist-review-reply"><strong>Phản hồi từ nghệ nhân</strong>${escapeHtml(rev.reply)}</div>`
+                : `<span class="tourist-review-pending">Đang chờ nghệ nhân phản hồi</span>`
+            }
+          </article>
+        `)
+        .join('');
+    }
+
+    /* -------------------------------------------------------
+       6. CÀI ĐẶT (LƯU TRẠNG THÁI + SAO LƯU / XÓA DỮ LIỆU)
+    ------------------------------------------------------- */
+    const settingsStatus = document.getElementById('settings-save-status');
+    const savedSettings = readJson(SETTINGS_KEY, {});
+    document.querySelectorAll('[data-setting-key]').forEach(input => {
+      const key = input.dataset.settingKey;
+      if (typeof savedSettings[key] === 'boolean') {
+        input.checked = savedSettings[key];
+      }
+      input.addEventListener('change', () => {
+        const latest = readJson(SETTINGS_KEY, {});
+        latest[key] = input.checked;
+        writeJson(SETTINGS_KEY, latest);
+        if (settingsStatus) {
+          settingsStatus.textContent = 'Đã lưu tùy chọn cài đặt.';
+          setTimeout(() => { settingsStatus.textContent = ''; }, 2500);
+        }
+      });
+    });
+
+    document.getElementById('btn-export-tourist-data')?.addEventListener('click', () => {
+      const payload = {
+        exportedAt: formatDateTime(new Date()),
+        profile: readProfile(),
+        settings: readJson(SETTINGS_KEY, {}),
+        favorites: {
+          artists: readJson(FAV_ARTISTS_KEY, []),
+          products: readJson(FAV_PRODUCTS_KEY, []),
+          experiences: readJson(FAV_EXPS_KEY, [])
+        },
+        orders: readJson(ORDER_KEY, []),
+        bookings: readJson(BOOKING_KEY, []),
+        reviews: collectUserReviews()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nghe-nhan-viet-du-lieu-ca-nhan.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      if (settingsStatus) {
+        settingsStatus.textContent = 'Đã tải xuống tệp sao lưu dữ liệu cá nhân (.json).';
+        setTimeout(() => { settingsStatus.textContent = ''; }, 3500);
+      }
+    });
+
+    document.getElementById('btn-reset-tourist-data')?.addEventListener('click', () => {
+      const confirmed = window.confirm('Bạn có chắc muốn xóa hồ sơ, bộ sưu tập và lịch sử đăng ký của du khách trên trình duyệt này không?');
+      if (!confirmed) return;
+      [PROFILE_KEY, SETTINGS_KEY, FAV_ARTISTS_KEY, FAV_PRODUCTS_KEY, FAV_EXPS_KEY, ORDER_KEY, BOOKING_KEY].forEach(k => {
+        try { localStorage.removeItem(k); } catch {}
+      });
+      window.location.reload();
+    });
+
+    /* -------------------------------------------------------
+       7. TAB HỖ TRỢ (ĐỒNG BỘ CÂU HỎI VỚI QUẢN LÝ + HIỆN LỊCH SỬ GỬI)
+    ------------------------------------------------------- */
+    const supportForm = document.getElementById('me-support-form');
+    const supportMsg = document.getElementById('support-status-msg');
+    const supportHistoryBox = document.getElementById('tourist-support-history');
+    const supportHistoryList = document.getElementById('tourist-support-list');
+    const supportHistoryCount = document.getElementById('tourist-support-count');
+
+    function renderSupportHistory() {
+      if (!supportHistoryBox || !supportHistoryList) return;
+      const list = readJson(QUESTIONS_KEY, []);
+      const valid = Array.isArray(list) ? list.filter(q => q && (q.question || q.text)) : [];
+      supportHistoryBox.hidden = valid.length === 0;
+      if (supportHistoryCount) supportHistoryCount.textContent = `${valid.length} mục`;
+
+      supportHistoryList.innerHTML = valid
+        .map((q, idx) => `
+          <li class="support-history-item">
+            <div>
+              <div class="support-history-meta">
+                <span class="support-history-topic">${escapeHtml(q.topic || 'Hỗ trợ')}</span>
+                <span class="support-history-status">Đã tiếp nhận</span>
+                <span class="support-history-time">${escapeHtml(q.createdAt || 'Mới gửi')}</span>
+              </div>
+              <p>${escapeHtml(q.question || q.text || '')}</p>
+            </div>
+            <button type="button" class="remove-booking" data-remove-support-idx="${idx}">Xóa</button>
+          </li>
+        `)
+        .join('');
+    }
+
+    supportHistoryList?.addEventListener('click', event => {
+      const btn = event.target.closest('[data-remove-support-idx]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.removeSupportIdx);
+      const list = readJson(QUESTIONS_KEY, []);
+      if (!Array.isArray(list) || Number.isNaN(idx)) return;
+      list.splice(idx, 1);
+      writeJson(QUESTIONS_KEY, list);
+      renderSupportHistory();
+    });
+
+    supportForm?.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!supportForm.checkValidity()) {
+        supportForm.reportValidity();
+        return;
+      }
+
+      const formData = new FormData(supportForm);
+      const subject = String(formData.get('supportSubject') || '').trim();
+      const message = String(formData.get('supportMessage') || '').trim();
+      const profile = readProfile();
+
+      const list = readJson(QUESTIONS_KEY, []);
+      const next = Array.isArray(list) ? list : [];
+      next.unshift({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        topic: subject ? `Hỗ trợ · ${subject}` : 'Hỗ trợ',
+        sender: profile.name || 'Du khách',
+        question: message,
+        createdAt: formatDateTime(new Date())
+      });
+      writeJson(QUESTIONS_KEY, next.slice(0, 30));
+
+      supportForm.reset();
+      renderSupportHistory();
+      if (supportMsg) {
+        supportMsg.textContent = 'Đã gửi yêu cầu hỗ trợ và đồng bộ tới Ban Quản Lý!';
+        setTimeout(() => {
+          supportMsg.textContent = '';
+        }, 4000);
+      }
+    });
+
+    function refreshAllTouristViews() {
+      updateTouristStats();
+      enhanceAndFilterHistory();
+      renderTouristReviews();
+      renderSupportHistory();
+    }
+
+    [
+      'ngheNhanViet:favoritesChanged',
+      'ngheNhanViet:productFavoritesChanged',
+      'ngheNhanViet:experienceFavoritesChanged',
+      'ngheNhanViet:experienceBookingsChanged',
+      'ngheNhanViet:productOrdersChanged'
+    ].forEach(evtName => {
+      document.addEventListener(evtName, () => {
+        setTimeout(refreshAllTouristViews, 0);
+      });
+    });
+
+    renderProfileUI();
+    // Chạy sau 1 tick để luutam.js render xong các thẻ yêu thích/đơn hàng ban đầu
+    setTimeout(refreshAllTouristViews, 0);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupMeDashboard, { once: true });
+  } else {
+    setupMeDashboard();
+  }
+})();
+
+/* =========================================================
+   LÕI PHÂN QUYỀN 3 VAI TRÒ & KHÔNG GIAN CHUNG (window.ToiApp)
+========================================================= */
+(() => {
+  'use strict';
+
+  const SESSION_KEY = 'ngheNhanViet.authSession';
+  const ORDER_KEY = 'ngheNhanViet.productOrders';
+  const BOOKING_KEY = 'ngheNhanViet.experienceBookings';
+  const WORKSHOP_KEY = 'ngheNhanViet.artisanWorkshopSettings';
+  const ARTISAN_PROFILE_KEY = 'ngheNhanViet.artisanProfileOverrides';
+  const ARTISAN_PRODUCT_KEY = 'ngheNhanViet.artisanProductOverrides';
+  const ARTISAN_EXP_KEY = 'ngheNhanViet.artisanExperienceOverrides';
+  const REPLY_KEY = 'ngheNhanViet.artisanReviewReplies';
+  const MODERATION_KEY = 'ngheNhanViet.reviewModeration';
+  const QUESTIONS_KEY = 'ngheNhanViet.savedQuestions';
+  const USERS_KEY = 'ngheNhanViet.customAccounts';
+  const LOGS_KEY = 'ngheNhanViet.adminActivityLogs';
+  const PROFILE_KEY = 'ngheNhanViet.userProfile';
+
+  const DEFAULT_PRODUCT_PRICES = {
+    1: '7.500.000 – 10.000.000 VNĐ / chiếc (tùy kích thước)',
+    2: '3.500.000 – 15.000.000 VNĐ / tác phẩm độc bản',
+    3: '100.000 – 650.000 VNĐ / bức (tranh tờ điệp hoặc đóng khung)',
+    4: '2.500.000 – 12.000.000 VNĐ / tác phẩm (tùy kích thước và loại gỗ)',
+    5: '35.000 – 250.000 VNĐ / cành hoặc bó (tùy mẫu hoa)',
+    6: '850.000 – 4.500.000 VNĐ / bộ (tùy chất liệu đồng, nhôm hoặc bạc)',
+    7: '350.000 – 950.000 VNĐ / tấm (tùy hoa văn và chất sợi)',
+    8: '450.000 – 1.800.000 VNĐ / chiếc (tùy mẫu mặt nạ hoặc mão)',
+    9: '450.000 – 2.200.000 VNĐ / sản phẩm hoặc tấm vải'
+  };
+
+  const DEFAULT_EXP_PRICES = {
+    1: '150.000 – 300.000 VNĐ / người (kèm thực hành rút tơ sen)',
+    2: '200.000 – 350.000 VNĐ / người (đã gồm vật liệu & sản phẩm mang về)',
+    3: '80.000 – 150.000 VNĐ / người (kèm giấy điệp & tự in tranh mang về)',
+    4: '100.000 – 200.000 VNĐ / người (đã gồm phôi gỗ thực hành chạm khắc)',
+    5: '80.000 – 150.000 VNĐ / người (tự tay làm hoa sen giấy mang về)',
+    6: 'Miễn phí tham quan · 100.000 – 150.000 VNĐ / người (trải nghiệm gò chạm)',
+    7: 'Miễn phí tham quan · 100.000 – 200.000 VNĐ / người (dệt thử & mặc trang phục Chăm)',
+    8: '100.000 – 180.000 VNĐ / người (kèm phôi mặt nạ & màu vẽ thực hành)',
+    9: 'Miễn phí tham quan · 120.000 – 200.000 VNĐ / người (trải nghiệm vẽ sáp ong & nhuộm chàm)'
+  };
+
+  function getData() {
+    return window.NepVietData || {};
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#039;');
+  }
+
+  function readSession() {
+    try {
+      return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveSession(user) {
+    try {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+    } catch (error) {
+      console.warn('Không lưu được phiên đăng nhập mô phỏng:', error);
+    }
+  }
+
+  function clearSession() {
+    try {
+      localStorage.removeItem(SESSION_KEY);
+    } catch (error) {
+      console.warn(error);
+    }
+  }
+
+  function readJson(key, fallback) {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+      return parsed ?? fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function writeJson(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (error) {
+      console.warn(error);
+    }
+  }
+
+  function pushAdminLog(actionText) {
+    const logs = readJson(LOGS_KEY, []);
+    const now = new Date();
+    const timeStr = new Intl.DateTimeFormat('vi-VN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric'
+    }).format(now);
+    logs.unshift({ time: timeStr, text: actionText });
+    writeJson(LOGS_KEY, logs.slice(0, 40));
+  }
+
+  function getLocalStorageSizeText() {
+    try {
+      let totalChars = 0;
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i) || '';
+        const v = localStorage.getItem(k) || '';
+        totalChars += k.length + v.length;
+      }
+      const kb = ((totalChars * 2) / 1024).toFixed(1);
+      return `Đang dùng ~${kb} KB / 5.120 KB (${localStorage.length} khóa dữ liệu)`;
+    } catch (err) {
+      return 'LocalStorage hoạt động bình thường';
+    }
+  }
+
+  function applyArtisanOverridesToData() {
+    const data = getData();
+    const profMap = readJson(ARTISAN_PROFILE_KEY, {});
+    const prodMap = readJson(ARTISAN_PRODUCT_KEY, {});
+    const expMap = readJson(ARTISAN_EXP_KEY, {});
+
+    if (Array.isArray(data.artists)) {
+      data.artists.forEach(a => {
+        if (profMap[a.id]) {
+          Object.assign(a, profMap[a.id]);
+        }
+      });
+    }
+    if (Array.isArray(data.products)) {
+      data.products.forEach(p => {
+        if (!p.price && DEFAULT_PRODUCT_PRICES[p.id]) {
+          p.price = DEFAULT_PRODUCT_PRICES[p.id];
+        }
+        if (prodMap[p.id]) {
+          Object.assign(p, prodMap[p.id]);
+        }
+      });
+    }
+    if (Array.isArray(data.experiences)) {
+      data.experiences.forEach(e => {
+        if (!e.price && DEFAULT_EXP_PRICES[e.id]) {
+          e.price = DEFAULT_EXP_PRICES[e.id];
+        }
+        if (expMap[e.id]) {
+          Object.assign(e, expMap[e.id]);
+        }
+      });
+    }
+  }
+
+  applyArtisanOverridesToData();
+
+  const ToiApp = {
+    KEYS: {
+      SESSION_KEY,
+      ORDER_KEY,
+      BOOKING_KEY,
+      WORKSHOP_KEY,
+      ARTISAN_PROFILE_KEY,
+      ARTISAN_PRODUCT_KEY,
+      ARTISAN_EXP_KEY,
+      REPLY_KEY,
+      MODERATION_KEY,
+      QUESTIONS_KEY,
+      USERS_KEY,
+      LOGS_KEY,
+      PROFILE_KEY
+    },
+    DEFAULT_PRODUCT_PRICES,
+    DEFAULT_EXP_PRICES,
+    getData,
+    escapeHtml,
+    readSession,
+    saveSession,
+    clearSession,
+    readJson,
+    writeJson,
+    pushAdminLog,
+    getLocalStorageSizeText,
+    applyArtisanOverridesToData,
+    _ready: false,
+    _artisanInited: false,
+    _adminInited: false,
+    // Các hàm sẽ được nạp bởi toi-nn.js và toi-admin.js
+    initArtisan: null,
+    renderArtisanDashboard: null,
+    activateArtisanTab: null,
+    initAdmin: null,
+    renderAdminDashboard: null,
+    activateAdminTab: null,
+    closeAdminReportModal: () => {},
+    registerArtisan(fn) {
+      this.initArtisan = fn;
+      if (this._ready && !this._artisanInited) {
+        this._artisanInited = true;
+        fn();
+        this.renderSessionState?.();
+      }
+    },
+    registerAdmin(fn) {
+      this.initAdmin = fn;
+      if (this._ready && !this._adminInited) {
+        this._adminInited = true;
+        fn();
+        this.renderSessionState?.();
+      }
+    }
+  };
+
+  window.ToiApp = ToiApp;
+
+  function setupAuthAndRoleWorkspaces() {
+    const modal = document.getElementById('auth-modal');
+    if (!modal) return;
+
+    applyArtisanOverridesToData();
+
+    const data = getData();
+    const artists = Array.isArray(data.artists) ? data.artists : [];
+    const products = Array.isArray(data.products) ? data.products : [];
+    const experiences = Array.isArray(data.experiences) ? data.experiences : [];
+
+    const loginPanel = document.getElementById('auth-login-panel');
+    const registerPanel = document.getElementById('auth-register-panel');
+    const loginForm = document.getElementById('demo-login-form');
+    const registerForm = document.getElementById('demo-register-form');
+
+    const welcomeHeading = document.getElementById('me-welcome-title') || document.querySelector('.me-welcome-text h1');
+    const welcomeDesc = document.getElementById('me-welcome-desc') || document.querySelector('.me-welcome-text p');
+    const verifiedPill = document.getElementById('artisan-verified-pill');
+    const adminPill = document.getElementById('admin-verified-pill');
+    const authActions = document.querySelector('.me-auth-actions');
+
+    const touristDashboard = document.getElementById('tourist-dashboard');
+    const artisanDashboard = document.getElementById('artisan-dashboard');
+    const adminDashboard = document.getElementById('admin-dashboard');
+
+    const loginPickerWrap = document.getElementById('login-artisan-picker-wrap');
+    const registerPickerWrap = document.getElementById('register-artisan-picker-wrap');
+    const loginArtistSelect = document.getElementById('login-artist-select');
+    const registerArtistSelect = document.getElementById('register-artist-select');
+    const adminArtistFilter = document.getElementById('admin-artist-filter');
+    const loginEmailInput = document.getElementById('login-email-input');
+
+    const txSearchInput = document.getElementById('admin-tx-search');
+    const txStatusSelect = document.getElementById('admin-tx-status');
+    const userRoleFilter = document.getElementById('admin-user-role-filter');
+    const addUserForm = document.getElementById('admin-add-user-form');
+
+    const artisanOrderSearch = document.getElementById('artisan-order-search');
+    const artisanOrderStatusFilter = document.getElementById('artisan-order-status-filter');
+    const artisanBookingSearch = document.getElementById('artisan-booking-search');
+    const artisanBookingStatusFilter = document.getElementById('artisan-booking-status-filter');
+
+    const artistOptionsHtml = artists
+      .map(a => `<option value="${a.id}">${escapeHtml(a.name)} — ${escapeHtml(a.craft)} (${escapeHtml(a.province)})</option>`)
+      .join('');
+
+    if (loginArtistSelect) loginArtistSelect.innerHTML = artistOptionsHtml;
+    if (registerArtistSelect) registerArtistSelect.innerHTML = artistOptionsHtml;
+
+    function makeSlugEmail(nameStr) {
+      const slug = String(nameStr || 'user')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/gi, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '');
+      return `${slug}@nghenhanviet.vn`;
+    }
+
+    function autoFillDemoEmailByRole(role, artistId) {
+      if (!loginEmailInput) return;
+      if (role === 'admin') {
+        loginEmailInput.value = 'admin@nghenhanviet.vn';
+        return;
+      }
+      if (role === 'artisan') {
+        const artist = artists.find(a => Number(a.id) === Number(artistId)) || artists[0];
+        if (!artist) return;
+        loginEmailInput.value = makeSlugEmail(artist.name);
+      }
+    }
+
+    function bindRoleRadios(formEl, pickerWrap) {
+      if (!formEl) return;
+      const radios = Array.from(formEl.querySelectorAll('input[name="role"]'));
+      const labels = Array.from(formEl.querySelectorAll('.auth-role-option'));
+
+      radios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          const isArtisan = radio.value === 'artisan' && radio.checked;
+          labels.forEach(lbl => {
+            const inp = lbl.querySelector('input[name="role"]');
+            lbl.classList.toggle('is-selected', Boolean(inp && inp.checked));
+          });
+          if (pickerWrap) {
+            pickerWrap.hidden = !isArtisan;
+          }
+          if (formEl === loginForm && radio.checked) {
+            autoFillDemoEmailByRole(radio.value, loginArtistSelect?.value || 1);
+          }
+        });
+      });
+    }
+
+    bindRoleRadios(loginForm, loginPickerWrap);
+    bindRoleRadios(registerForm, registerPickerWrap);
+
+    loginArtistSelect?.addEventListener('change', () => {
+      autoFillDemoEmailByRole('artisan', loginArtistSelect.value);
+    });
+
+    function clearMessages() {
+      modal.querySelectorAll('.auth-message').forEach(msg => {
+        msg.textContent = '';
+        msg.classList.remove('error');
+      });
+    }
+
+    function switchPanel(mode) {
+      const isRegister = mode === 'register';
+      if (loginPanel) loginPanel.hidden = isRegister;
+      if (registerPanel) registerPanel.hidden = !isRegister;
+      clearMessages();
+
+      requestAnimationFrame(() => {
+        const activePanel = isRegister ? registerPanel : loginPanel;
+        activePanel?.querySelector('input:not([type="radio"])')?.focus();
+      });
+    }
+
+    function openModal(mode) {
+      switchPanel(mode || 'login');
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('auth-modal-open');
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('auth-modal-open');
+      clearMessages();
+    }
+
+    function getActiveArtisan(session) {
+      if (!artists.length) return null;
+      if (session?.artistId) {
+        const byId = artists.find(a => Number(a.id) === Number(session.artistId));
+        if (byId) return byId;
+      }
+      if (session?.name) {
+        const byName = artists.find(a => a.name.toLowerCase() === String(session.name).toLowerCase());
+        if (byName) return byName;
+      }
+      if (session?.email) {
+        const byEmail = artists.find(a => makeSlugEmail(a.name) === String(session.email).toLowerCase());
+        if (byEmail) return byEmail;
+      }
+      return artists[0];
+    }
+
+    function isBookingOfArtist(booking, artist) {
+      if (!booking || !artist) return false;
+      if (Number(booking.artistId) === Number(artist.id)) return true;
+      const exp = experiences.find(e => Number(e.id) === Number(booking.experienceId));
+      return Boolean(exp && Number(exp.artistId) === Number(artist.id));
+    }
+
+    function isOrderOfArtist(order, artist) {
+      if (!order || !artist) return false;
+      if (Number(order.artistId) === Number(artist.id)) return true;
+      if (Number(order.productId) === Number(artist.productId)) return true;
+      const prod = products.find(p => Number(p.id) === Number(order.productId));
+      return Boolean(prod && Number(prod.artistId) === Number(artist.id));
+    }
+
+    function resolveBookingArtist(booking) {
+      return (
+        artists.find(a => isBookingOfArtist(booking, a)) ||
+        artists.find(a => Number(a.id) === Number(booking?.artistId)) ||
+        null
+      );
+    }
+
+    function resolveOrderArtist(order) {
+      return (
+        artists.find(a => isOrderOfArtist(order, a)) ||
+        artists.find(a => Number(a.id) === Number(order?.artistId)) ||
+        null
+      );
+    }
+
+    function refreshRoleSelectCounts() {
+      const allBookings = readJson(BOOKING_KEY, []);
+      const allOrders = readJson(ORDER_KEY, []);
+
+      const optionsWithCounts = artists
+        .map(a => {
+          const bCount = allBookings.filter(b => isBookingOfArtist(b, a)).length;
+          const oCount = allOrders.filter(o => isOrderOfArtist(o, a)).length;
+          const total = bCount + oCount;
+          const suffix = total > 0 ? ` (${oCount} đơn · ${bCount} lịch)` : '';
+          return `<option value="${a.id}">${escapeHtml(a.name)} — ${escapeHtml(a.craft)}${escapeHtml(suffix)}</option>`;
+        })
+        .join('');
+
+      [loginArtistSelect, registerArtistSelect].forEach(sel => {
+        if (!sel) return;
+        const prev = sel.value || '1';
+        sel.innerHTML = optionsWithCounts;
+        sel.value = String(prev);
+      });
+
+      if (adminArtistFilter) {
+        const prevFilter = adminArtistFilter.value || 'all';
+        adminArtistFilter.innerHTML =
+          `<option value="all">Tất cả 9 xưởng nghệ nhân (Toàn hệ thống · ${allOrders.length} đơn · ${allBookings.length} lịch)</option>` +
+          optionsWithCounts;
+        adminArtistFilter.value = prevFilter;
+      }
+    }
+
+    function refreshActiveRoleDashboard() {
+      const session = readSession();
+      if (session?.role === 'admin') {
+        ToiApp.renderAdminDashboard?.();
+      } else if (session?.role === 'artisan') {
+        ToiApp.renderArtisanDashboard?.(session);
+      }
+    }
+
+    // Chia sẻ ngữ cảnh DOM & hàm tiện ích cho toi-artisan.js và toi-admin.js
+    Object.assign(ToiApp, {
+      data,
+      artists,
+      products,
+      experiences,
+      dom: {
+        modal,
+        touristDashboard,
+        artisanDashboard,
+        adminDashboard,
+        adminArtistFilter,
+        txSearchInput,
+        txStatusSelect,
+        userRoleFilter,
+        addUserForm,
+        artisanOrderSearch,
+        artisanOrderStatusFilter,
+        artisanBookingSearch,
+        artisanBookingStatusFilter
+      },
+      makeSlugEmail,
+      getActiveArtisan,
+      isBookingOfArtist,
+      isOrderOfArtist,
+      resolveBookingArtist,
+      resolveOrderArtist,
+      refreshRoleSelectCounts,
+      refreshActiveRoleDashboard,
+      openModal,
+      closeModal
+    });
+
+    /* =====================================================
+       3. ĐỒNG BỘ GIAO DIỆN THEO VAI TRÒ ĐĂNG NHẬP
+    ===================================================== */
+    function renderSessionState() {
+      const session = readSession();
+      if (!authActions) return;
+
+      const role = session?.role || 'tourist';
+      const isLogged = Boolean(session && (session.name || session.email));
+      const isArtisan = isLogged && role === 'artisan';
+      const isAdmin = isLogged && role === 'admin';
+
+      if (touristDashboard) touristDashboard.hidden = isArtisan || isAdmin;
+      if (artisanDashboard) artisanDashboard.hidden = !isArtisan;
+      if (adminDashboard) adminDashboard.hidden = !isAdmin;
+
+      if (verifiedPill) verifiedPill.hidden = !isArtisan;
+      if (adminPill) adminPill.hidden = !isAdmin;
+
+      if (isLogged) {
+        if (isAdmin) {
+          if (welcomeHeading) {
+            welcomeHeading.textContent = 'Ban Quản Lý · Nghệ nhân Việt';
+          }
+          if (welcomeDesc) {
+            welcomeDesc.hidden = false;
+            welcomeDesc.textContent = 'Không gian làm việc quản trị hệ thống: theo dõi số liệu, đơn đặt hàng, lịch trải nghiệm, tài khoản và dữ liệu 9 làng nghề.';
+          }
+          authActions.innerHTML = `
+            <button class="button button-dark" type="button" id="demo-logout-btn">
+              Đăng xuất
+            </button>
+          `;
+          ToiApp.renderAdminDashboard?.();
+        } else if (isArtisan) {
+          const artist = getActiveArtisan(session);
+          if (welcomeHeading) {
+            welcomeHeading.textContent = `Xin chào nghệ nhân ${artist ? artist.name : session.name}`;
+          }
+          if (welcomeDesc) {
+            welcomeDesc.textContent = `Không gian quản lý hồ sơ, sản phẩm thủ công và lịch đón khách trải nghiệm tại ${artist ? artist.place : 'làng nghề'}.`;
+          }
+          authActions.innerHTML = `
+            <button class="button button-dark" type="button" id="demo-logout-btn">
+              Đăng xuất
+            </button>
+          `;
+          ToiApp.renderArtisanDashboard?.(session);
+        } else {
+          const displayName = session.name || session.email.split('@')[0];
+          if (welcomeHeading) {
+            welcomeHeading.textContent = `Xin chào, ${displayName}`;
+          }
+          if (welcomeDesc) {
+            welcomeDesc.hidden = false;
+            welcomeDesc.textContent = 'Không gian lưu giữ bộ sưu tập yêu thích và lịch trình trải nghiệm làng nghề của bạn.';
+          }
+          authActions.innerHTML = `
+            <span class="me-status" style="margin-top:0; padding:8px 14px; font-size:12px;">
+              🧳 Du khách: ${escapeHtml(displayName)}
+            </span>
+            <button class="button button-dark" type="button" id="demo-logout-btn">
+              Đăng xuất
+            </button>
+          `;
+        }
+
+        document.getElementById('demo-logout-btn')?.addEventListener('click', () => {
+          clearSession();
+          window.location.reload();
+        });
+      } else {
+        if (welcomeHeading) {
+          welcomeHeading.textContent = 'Xin chào';
+        }
+        if (welcomeDesc) {
+          welcomeDesc.hidden = false;
+          welcomeDesc.textContent = 'Không gian lưu giữ bộ sưu tập yêu thích và lịch trình trải nghiệm làng nghề của bạn.';
+        }
+      }
+    }
+
+    ToiApp.renderSessionState = renderSessionState;
+
+    // Đánh dấu lõi đã sẵn sàng để toi-nn.js / toi-admin.js (chạy sau do defer) tự khởi tạo ngay
+    ToiApp._ready = true;
+    if (ToiApp.initArtisan && !ToiApp._artisanInited) {
+      ToiApp._artisanInited = true;
+      ToiApp.initArtisan();
+    }
+    if (ToiApp.initAdmin && !ToiApp._adminInited) {
+      ToiApp._adminInited = true;
+      ToiApp.initAdmin();
+    }
+
+    // Xử lý sự kiện chung: Mở/đóng Auth modal & Duyệt/Xóa đơn hàng, lịch hẹn (dùng cho cả Nghệ nhân & Admin)
+    document.addEventListener('click', event => {
+      const openBtn = event.target.closest('[data-auth-open]');
+      if (openBtn) {
+        event.preventDefault();
+        openModal(openBtn.dataset.authOpen);
+        return;
+      }
+
+      const switchBtn = event.target.closest('[data-auth-switch]');
+      if (switchBtn) {
+        event.preventDefault();
+        switchPanel(switchBtn.dataset.authSwitch);
+        return;
+      }
+
+      const closeBtn = event.target.closest('[data-auth-close]');
+      if (closeBtn) {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      const approveBookingBtn = event.target.closest('[data-artisan-approve-booking]');
+      if (approveBookingBtn) {
+        const id = approveBookingBtn.dataset.artisanApproveBooking;
+        const list = readJson(BOOKING_KEY, []).map(item =>
+          String(item.bookingId) === String(id)
+            ? { ...item, status: 'approved', statusLabel: '✓ Nghệ nhân đã duyệt lịch' }
+            : item
+        );
+        writeJson(BOOKING_KEY, list);
+        pushAdminLog(`Đã duyệt lịch hẹn trải nghiệm mã #${id}.`);
+        document.dispatchEvent(new CustomEvent('ngheNhanViet:experienceBookingsChanged'));
+        refreshActiveRoleDashboard();
+        return;
+      }
+
+      const deleteBookingBtn = event.target.closest('[data-artisan-delete-booking]');
+      if (deleteBookingBtn) {
+        const id = deleteBookingBtn.dataset.artisanDeleteBooking;
+        const list = readJson(BOOKING_KEY, []).filter(item => String(item.bookingId) !== String(id));
+        writeJson(BOOKING_KEY, list);
+        pushAdminLog(`Đã xóa lịch hẹn trải nghiệm mã #${id}.`);
+        document.dispatchEvent(new CustomEvent('ngheNhanViet:experienceBookingsChanged'));
+        refreshActiveRoleDashboard();
+        return;
+      }
+
+      const confirmOrderBtn = event.target.closest('[data-artisan-confirm-order]');
+      if (confirmOrderBtn) {
+        const id = confirmOrderBtn.dataset.artisanConfirmOrder;
+        const list = readJson(ORDER_KEY, []).map(item =>
+          String(item.orderId) === String(id)
+            ? { ...item, status: 'confirmed', statusLabel: '✓ Nghệ nhân đã xác nhận' }
+            : item
+        );
+        writeJson(ORDER_KEY, list);
+        pushAdminLog(`Đã xác nhận đơn đặt hàng mã #${id}.`);
+        document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
+        refreshActiveRoleDashboard();
+        return;
+      }
+
+      const craftOrderBtn = event.target.closest('[data-artisan-craft-order]');
+      if (craftOrderBtn) {
+        const id = craftOrderBtn.dataset.artisanCraftOrder;
+        const list = readJson(ORDER_KEY, []).map(item =>
+          String(item.orderId) === String(id)
+            ? { ...item, status: 'crafting', statusLabel: '🏺 Đang chế tác & đóng gói' }
+            : item
+        );
+        writeJson(ORDER_KEY, list);
+        pushAdminLog(`Chuyển đơn hàng mã #${id} sang trạng thái Đang chế tác.`);
+        document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
+        refreshActiveRoleDashboard();
+        return;
+      }
+
+      const deleteOrderBtn = event.target.closest('[data-artisan-delete-order]');
+      if (deleteOrderBtn) {
+        const id = deleteOrderBtn.dataset.artisanDeleteOrder;
+        const list = readJson(ORDER_KEY, []).filter(item => String(item.orderId) !== String(id));
+        writeJson(ORDER_KEY, list);
+        pushAdminLog(`Đã xóa đơn đặt sản phẩm mã #${id}.`);
+        document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
+        refreshActiveRoleDashboard();
+      }
+    });
+
+    document.addEventListener('submit', event => {
+      const replyForm = event.target.closest('.artisan-reply-form');
+      if (!replyForm) return;
+      event.preventDefault();
+      const key = replyForm.dataset.replyKey;
+      const input = replyForm.querySelector('input[name="replyText"]');
+      const text = String(input?.value || '').trim();
+      if (!key || !text) return;
+
+      const replies = readJson(REPLY_KEY, {});
+      replies[key] = text;
+      writeJson(REPLY_KEY, replies);
+      pushAdminLog('Đã cập nhật phản hồi cho bình luận đánh giá của du khách.');
+      refreshActiveRoleDashboard();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !modal.hidden) {
+        closeModal();
+      }
+    });
+
+    loginForm?.addEventListener('submit', event => {
+      event.preventDefault();
+      const formData = new FormData(loginForm);
+      const role = String(formData.get('role') || 'tourist');
+      const artistId = Number(formData.get('artistId') || 1);
+      const email = String(formData.get('email') || '').trim();
+      const password = String(formData.get('password') || '').trim();
+      const msg = loginForm.querySelector('.auth-message');
+
+      if (!email || !password) {
+        if (msg) {
+          msg.textContent = 'Vui lòng nhập đầy đủ email và mật khẩu.';
+          msg.classList.add('error');
+        }
+        return;
+      }
+
+      const selectedArtist = artists.find(a => Number(a.id) === artistId) || artists[0];
+      const displayName =
+        role === 'admin'
+          ? 'Quản trị viên'
+          : role === 'artisan' && selectedArtist
+          ? selectedArtist.name
+          : email.split('@')[0];
+
+      saveSession({
+        name: displayName,
+        email,
+        role,
+        artistId: role === 'artisan' ? (selectedArtist ? selectedArtist.id : 1) : null
+      });
+
+      // Không ghi log mỗi lần chuyển đổi đăng nhập để tránh làm loãng nhật ký nghiệp vụ
+
+      if (msg) {
+        msg.classList.remove('error');
+        msg.textContent =
+          role === 'admin'
+            ? 'Đăng nhập quyền Quản lý hệ thống thành công!'
+            : role === 'artisan'
+            ? `Đăng nhập thành công vào Xưởng nghề ${displayName}!`
+            : 'Đăng nhập tài khoản Du khách thành công!';
+      }
+
+      setTimeout(() => {
+        closeModal();
+        renderSessionState();
+      }, 350);
+    });
+
+    registerForm?.addEventListener('submit', event => {
+      event.preventDefault();
+      const formData = new FormData(registerForm);
+      const role = String(formData.get('role') || 'tourist');
+      const artistId = Number(formData.get('artistId') || 1);
+      const name = String(formData.get('name') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const phone = String(formData.get('phone') || '').trim();
+      const password = String(formData.get('password') || '');
+      const confirmPassword = String(formData.get('confirmPassword') || '');
+      const msg = registerForm.querySelector('.auth-message');
+
+      if (!name || !email || !password) {
+        if (msg) {
+          msg.textContent = 'Vui lòng điền đầy đủ các thông tin bắt buộc.';
+          msg.classList.add('error');
+        }
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        if (msg) {
+          msg.textContent = 'Mật khẩu nhập lại chưa khớp.';
+          msg.classList.add('error');
+        }
+        return;
+      }
+
+      const selectedArtist = artists.find(a => Number(a.id) === artistId) || artists[0];
+      const finalName =
+        role === 'admin'
+          ? name || 'Quản trị viên'
+          : role === 'artisan' && selectedArtist
+          ? selectedArtist.name
+          : name;
+
+      const customList = readJson(USERS_KEY, []);
+      customList.unshift({
+        name: finalName,
+        email,
+        phone,
+        role,
+        unit: 'Đăng ký qua biểu mẫu',
+        active: true
+      });
+      writeJson(USERS_KEY, customList);
+
+      saveSession({
+        name: finalName,
+        email,
+        role,
+        artistId: role === 'artisan' ? (selectedArtist ? selectedArtist.id : 1) : null
+      });
+
+      const roleVi = role === 'admin' ? 'Quản lý' : role === 'artisan' ? 'Nghệ nhân' : 'Du khách';
+      pushAdminLog(`Đăng ký tài khoản mới: ${finalName} (${email}) — Vai trò: ${roleVi}.`);
+
+      if (msg) {
+        msg.classList.remove('error');
+        msg.textContent = 'Đăng ký tài khoản thành công!';
+      }
+
+      setTimeout(() => {
+        registerForm.reset();
+        closeModal();
+        renderSessionState();
+      }, 350);
+    });
+
+    renderSessionState();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupAuthAndRoleWorkspaces, { once: true });
+  } else {
+    setupAuthAndRoleWorkspaces();
+  }
+})();

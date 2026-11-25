@@ -435,8 +435,8 @@ button { cursor: pointer; }
 }
 
 .floating-back.is-visible:hover {
-    border-color: #573e32;
-    background: #573e32;
+    border-color: #822121;
+    background: #841e1e;
     color: #ffffff;
     transform: translateX(-2px);
 }

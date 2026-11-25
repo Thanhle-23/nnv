@@ -96,7 +96,9 @@ onclick="if (history.length > 1) { history.back(); } else { window.location.href
 <div class="experience-panel-header">
 <div class="experience-panel-title-wrap">
 <h1 id="experience-page-title">Điểm đến trải nghiệm làng nghề</h1>
-
+<p class="experience-filter-status" id="experience-filter-status">
+Đang hiển thị: <strong>Tất cả địa điểm (9 trải nghiệm)</strong>
+</p>
 </div>
 
 <button
@@ -107,6 +109,31 @@ hidden
 >
 Xem tất cả (9)
 </button>
+</div>
+
+<!-- THANH TÌM KIẾM, SẮP XẾP & LỌC NHANH THEO 3 MIỀN -->
+<div class="experience-controls" aria-label="Tìm kiếm và lọc trải nghiệm">
+<div class="experience-controls-row">
+<input
+type="search"
+id="experience-search"
+class="experience-search-input"
+placeholder="Tìm làng nghề, hoạt động, nghệ nhân..."
+aria-label="Tìm kiếm trải nghiệm làng nghề"
+>
+<select id="experience-sort" class="experience-sort-select" aria-label="Sắp xếp trải nghiệm">
+<option value="default">Sắp xếp: Mặc định</option>
+<option value="rating-desc">Đánh giá cao nhất</option>
+<option value="price-asc">Chi phí thấp đến cao</option>
+</select>
+</div>
+
+<div class="experience-region-tabs" role="group" aria-label="Lọc theo vùng miền">
+<button type="button" class="region-tab-btn is-active" data-region="all">Tất cả (9)</button>
+<button type="button" class="region-tab-btn" data-region="bac">Miền Bắc (4)</button>
+<button type="button" class="region-tab-btn" data-region="trung">Miền Trung (3)</button>
+<button type="button" class="region-tab-btn" data-region="nam">Miền Nam (2)</button>
+</div>
 </div>
 
 <div class="content-grid" id="experience-grid"></div>
@@ -260,6 +287,18 @@ aria-label="Xem trải nghiệm tại Hà Giang"
 <span class="map-island-label map-hoang-sa" aria-hidden="true">QĐ. Hoàng Sa</span>
 <span class="map-island-label map-truong-sa" aria-hidden="true">QĐ. Trường Sa</span>
 
+</div>
+
+<!-- CHỌN NHANH 8 ĐỊA PHƯƠNG DƯỚI BẢN ĐỒ (HỖ TRỢ TỐT CẢ ĐIỆN THOẠI) -->
+<div class="map-quick-provinces" aria-label="Chọn nhanh theo địa phương">
+<button type="button" class="map-province-chip" data-province-chip="Hà Giang">Hà Giang</button>
+<button type="button" class="map-province-chip" data-province-chip="Hà Nội">Hà Nội</button>
+<button type="button" class="map-province-chip" data-province-chip="Bắc Ninh">Bắc Ninh</button>
+<button type="button" class="map-province-chip" data-province-chip="Huế">Huế</button>
+<button type="button" class="map-province-chip" data-province-chip="Đà Nẵng">Đà Nẵng</button>
+<button type="button" class="map-province-chip" data-province-chip="Khánh Hòa">Khánh Hòa</button>
+<button type="button" class="map-province-chip" data-province-chip="An Giang">An Giang</button>
+<button type="button" class="map-province-chip" data-province-chip="Vĩnh Long">Vĩnh Long</button>
 </div>
 
 </div>

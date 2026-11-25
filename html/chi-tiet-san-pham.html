@@ -82,7 +82,7 @@ Bỏ qua điều hướng
 </a>
 
 <!-- =====================================================
-     HEADER
+     HEADER TRONG SUỐT ĐÈ LÊN VIDEO HERO (GIỐNG TRANG CHỦ)
 ===================================================== -->
 
 <header
@@ -94,7 +94,7 @@ id="top"
 
 <a
 class="brand"
-href="./index.html"
+href="../index.html"
 aria-label="Nghệ nhân Việt - Trang chủ"
 >
 
@@ -301,6 +301,31 @@ if (history.length > 1) {
 <main id="main">
 
 <!-- =====================================================
+     HERO VIDEO FULL MÀN HÌNH (100VH) GIỐNG TRANG CHỦ
+     content-pages.js sẽ tự động gắn video của từng sản phẩm
+     cùng tên + mô tả ở góc trái phía dưới
+===================================================== -->
+
+<section
+class="product-hero"
+id="product-hero"
+aria-label="Video giới thiệu sản phẩm"
+>
+<video
+class="product-hero-video"
+id="product-hero-video"
+autoplay
+muted
+loop
+playsinline
+></video>
+
+<div class="product-hero-shade"></div>
+
+<div class="container product-hero-content" id="product-hero-content"></div>
+</section>
+
+<!-- =====================================================
      BREADCRUMB
 ===================================================== -->
 
@@ -309,7 +334,7 @@ class="breadcrumb container"
 aria-label="Đường dẫn trang"
 >
 
-<a href="./index.html">
+<a href="../index.html">
 Trang chủ
 </a>
 
@@ -332,7 +357,7 @@ Chi tiết sản phẩm
 </nav>
 
 <!-- =====================================================
-     CHI TIẾT SẢN PHẨM
+     PHẦN DƯỚI CHI TIẾT SẢN PHẨM (GIỮ NGUYÊN)
 ===================================================== -->
 
 <section
@@ -343,20 +368,54 @@ aria-label="Chi tiết sản phẩm"
 <div class="container">
 
 <!--
-content-pages.js sẽ tự động render cho từng sản phẩm (?id=1..10):
-1. Hàng 1: Ảnh chính (trái) + Tên & Nội dung mô tả (phải)
-2. Hàng 2: Thông tin chi tiết & Nút bấm (trái) + Album 5 ảnh có nút < > (phải)
-3. Hàng 3: Video của sản phẩm
+content-pages.js sẽ tự động render cho từng sản phẩm (?id=1..9):
+- Khung thông tin chi tiết & 3 nút bấm trên 1 hàng (trái) + Album 5 ảnh có nút < > (phải)
 -->
 <div class="product-detail"></div>
 
 <!-- =================================================
-     TẦNG 4: ĐÁNH GIÁ SẢN PHẨM
+     QUY TRÌNH CHẾ TÁC THỦ CÔNG
+================================================== -->
+<section
+class="product-process-section"
+id="product-process-section"
+aria-label="Quy trình chế tác thủ công"
+></section>
+
+<!-- =================================================
+     THÔNG TIN ĐẶT CHẾ TÁC & HƯỚNG DẪN BẢO QUẢN
+================================================== -->
+<section
+class="product-care-section"
+id="product-care-section"
+aria-label="Thông tin đặt hàng và hướng dẫn bảo quản"
+></section>
+
+<!-- =================================================
+     KẾT NỐI NGHỆ NHÂN & TRẢI NGHIỆM TẠI XƯỞNG
+================================================== -->
+<section
+class="product-artisan-connect"
+id="product-artisan-connect"
+aria-label="Nghệ nhân chế tác và trải nghiệm tại xưởng"
+></section>
+
+<!-- =================================================
+     ĐÁNH GIÁ SẢN PHẨM
 ================================================== -->
 <section
 class="product-reviews-section"
 id="product-reviews-section"
 aria-label="Đánh giá sản phẩm"
+></section>
+
+<!-- =================================================
+     SẢN PHẨM THỦ CÔNG KHÁC
+================================================== -->
+<section
+class="product-related-section"
+id="product-related-section"
+aria-label="Khám phá sản phẩm thủ công khác"
 ></section>
 
 <!-- =================================================
@@ -626,7 +685,7 @@ id="footer"
 
 <a
 class="brand brand-light"
-href="./index.html"
+href="../index.html"
 >
 
 <img
@@ -699,7 +758,7 @@ Thông tin
 Thông tin chi tiết
 </a>
 
-<a href="./index.html#about">
+<a href="../index.html#about">
 Giới thiệu
 </a>
 

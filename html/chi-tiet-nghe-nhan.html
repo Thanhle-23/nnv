@@ -21,10 +21,13 @@
 
 <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
 
+<!-- =====================================================
+     HEADER TRONG SUỐT ĐÈ LÊN VIDEO HERO (GIỐNG TRANG CHỦ)
+===================================================== -->
 <header class="site-header" id="top">
 <div class="container header-inner">
 
-<a class="brand" href="./index.html" aria-label="Nghệ nhân Việt - Trang chủ">
+<a class="brand" href="../index.html" aria-label="Nghệ nhân Việt - Trang chủ">
 <img class="brand-mark-image" src="../images/logo-nghe-nhan.jpg" alt="" aria-hidden="true">
 <span class="brand-copy">
 <strong>Nghệ nhân Việt</strong>
@@ -74,12 +77,35 @@ stroke-linecap="round"></path>
 class="floating-back"
 type="button"
 aria-label="Quay lại trang trước"
-onclick="if (history.length > 1) { history.back(); } else { window.location.href='./index.html'; }"
+onclick="if (history.length > 1) { history.back(); } else { window.location.href='./nghe-nhan.html'; }"
 >
 <span aria-hidden="true">←</span>
 </button>
 
 <main id="main">
+
+<!-- =====================================================
+     HERO VIDEO FULL MÀN HÌNH (100VH) GIỐNG TRANG CHỦ & SẢN PHẨM
+     Hiển thị video của nghệ nhân + Nghề/Địa phương, Tên, Mô tả ở góc dưới trái
+===================================================== -->
+<section
+class="artist-hero"
+id="artist-hero"
+aria-label="Video giới thiệu nghệ nhân"
+>
+<video
+class="artist-hero-video"
+id="artist-hero-video"
+autoplay
+muted
+loop
+playsinline
+></video>
+
+<div class="artist-hero-shade"></div>
+
+<div class="container artist-hero-content" id="artist-hero-content"></div>
+</section>
 
 <nav aria-label="Đường dẫn trang" class="breadcrumb container">
 <a href="../index.html">Trang chủ</a>
@@ -90,13 +116,16 @@ onclick="if (history.length > 1) { history.back(); } else { window.location.href
 </nav>
 
 <section aria-label="Hồ sơ nghệ nhân" class="section-pad">
-<!-- Tầng 1: Trang đầu giữ nguyên bố cục 2 cột -->
+<!-- Dải thông tin nhanh về xưởng nghệ nhân -->
+<div class="container artist-fact-strip" id="artist-fact-strip"></div>
+
+<!-- Hàng 1: Trái = Hành trình & Kỹ năng (.detail-content) | Phải = Album 5 ảnh kèm thumbnail + nút hành động (.detail-side) -->
 <div class="container detail-layout">
-<aside class="detail-side"></aside>
 <article class="detail-content"></article>
+<aside class="detail-side"></aside>
 </div>
 
-<!-- Tầng 2 & 3: Video YouTube + Album 5 ảnh (< >) & Khung Trải nghiệm (content-pages.js tự động render) -->
+<!-- Hàng 2 & 3: Video YouTube + Ảnh nghệ nhân (trái) & Trải nghiệm cùng nghệ nhân (phải) -->
 <div class="container artist-extra-sections" id="artist-extra-sections"></div>
 </section>
 
@@ -106,7 +135,7 @@ onclick="if (history.length > 1) { history.back(); } else { window.location.href
 <div class="container footer-main">
 
 <div class="footer-brand">
-<a class="brand brand-light" href="./index.html">
+<a class="brand brand-light" href="../index.html">
 <img alt="" aria-hidden="true" class="brand-mark-image" src="../images/logo-nghe-nhan.jpg">
 <span class="brand-copy">
 <strong>Nghệ nhân Việt</strong>
@@ -129,7 +158,7 @@ onclick="if (history.length > 1) { history.back(); } else { window.location.href
 <h3>Thông tin</h3>
 <a href="./trai-nghiem.html">Địa điểm trải nghiệm</a>
 <a href="./thong-tin-chi-tiet.html">Thông tin chi tiết</a>
-<a href="./index.html#about">Giới thiệu</a>
+<a href="../index.html#about">Giới thiệu</a>
 </div>
 
 <div class="footer-column footer-contact">

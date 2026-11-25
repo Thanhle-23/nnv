@@ -52,7 +52,7 @@ button, input, select { font: inherit; }
 button { cursor: pointer; }
 
 :where(a, button, input, select):focus-visible {
-    outline: 2px solid #c99b5b;
+    outline: 2px solid #e0dfde;
     outline-offset: 3px;
 }
 
@@ -94,7 +94,7 @@ button { cursor: pointer; }
 .site-header {
     position: relative;
     z-index: 50;
-    background: #faf7f1;
+    background: #ffffff;
 }
 
 .header-inner {
@@ -195,9 +195,9 @@ button { cursor: pointer; }
     height: 43px;
     margin: 0;
     overflow: hidden;
-    border: 1px solid #d7ccbd;
+    border: 1px solid #e0e0e0;
     border-radius: 10px;
-    background: #faf7f1;
+    background: #ffffff;
 }
 
 .header-search input {
@@ -220,13 +220,13 @@ button { cursor: pointer; }
     flex: 0 0 48px;
     border: 0;
     border-radius: 0;
-    background: #573e32;
+    background: #a52929;
     color: #ffffff;
     font-size: 28px;
     line-height: 1;
 }
 
-.header-search button:hover { background: #382921; }
+.header-search button:hover { background: #ee9090; }
 
 .header-account {
     display: flex;
@@ -456,8 +456,8 @@ button { cursor: pointer; }
 
 /* CỘT TRÁI: KHUNG BAO DANH SÁCH TRẢI NGHIỆM (NHƯ ẢNH DEMO) */
 .experience-list-panel {
-    background: #dce3e9;
-    border: 1px solid #cfd8e0;
+    background: #f3ebe0;
+    border: 1px solid #e3d6c4;
     border-radius: 26px;
     padding: 24px 22px;
     min-height: 760px;
@@ -557,7 +557,7 @@ button { cursor: pointer; }
 }
 
 .content-card:hover {
-    border-color: #7c4dff;
+    border-color: #b57c3a;
     transform: translateY(-2px);
     box-shadow: 0 12px 26px rgba(45, 35, 25, 0.12);
 }
@@ -1137,5 +1137,279 @@ button { cursor: pointer; }
     *, *::before, *::after {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
+    }
+}
+
+
+/* =========================================================
+   8. NÂNG CẤP TRANG TRẢI NGHIỆM (TÌM KIẾM, LỌC 3 MIỀN,
+      GIÁ & ĐÁNH GIÁ TRÊN THẺ, LIÊN KẾT BẢN ĐỒ & CẨM NANG)
+========================================================= */
+
+.experience-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.experience-controls-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+}
+
+.experience-search-input,
+.experience-sort-select {
+    height: 40px;
+    padding: 0 13px;
+    border: 1px solid #dccbb6;
+    border-radius: 10px;
+    background: #fffdf9;
+    color: #2d2824;
+    font-size: 13px;
+    outline: 0;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.experience-search-input:focus,
+.experience-sort-select:focus {
+    border-color: #9c6e49;
+    box-shadow: 0 0 0 2px rgba(156, 110, 73, 0.14);
+}
+
+.experience-region-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.region-tab-btn {
+    padding: 6px 13px;
+    border: 1px solid #dccbb6;
+    border-radius: 999px;
+    background: #fffcf7;
+    color: #573e32;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.region-tab-btn:hover {
+    border-color: #9c6e49;
+    background: #f7eedf;
+}
+
+.region-tab-btn.is-active {
+    border-color: #573e32;
+    background: #573e32;
+    color: #ffffff;
+}
+
+/* Thông tin Giá, Đánh giá & Trạng thái xưởng ngay trên từng thẻ */
+.exp-card-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.exp-card-top-meta .card-kicker {
+    margin: 0;
+}
+
+.exp-rating-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: #b57c3a;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.exp-card-footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    width: 100%;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eee2d3;
+}
+
+.exp-price-tag {
+    color: #8c2426;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.exp-status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid #c7dec9;
+    background: #eef7ef;
+    color: #266033;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.exp-status-pill.is-paused {
+    border-color: #e7cfa8;
+    background: #fdf4e4;
+    color: #8a5614;
+}
+
+/* Tương tác 2 chiều giữa Thẻ và Ghim bản đồ */
+.map-pin.is-dimmed {
+    opacity: 0.34;
+}
+
+.map-pin.is-hovered {
+    z-index: 16;
+    color: #a12228;
+    opacity: 1;
+    transform: translate(-50%, -98%) scale(1.24);
+}
+
+.map-pin.is-hovered .map-pin-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    background: #573e32;
+}
+
+/* Dải chip chọn nhanh 8 địa phương dưới bản đồ */
+.map-quick-provinces {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 14px;
+    max-width: 520px;
+}
+
+.map-province-chip {
+    padding: 5px 11px;
+    border: 1px solid #dfd0bc;
+    border-radius: 999px;
+    background: #fffcf7;
+    color: #573e32;
+    font-size: 11.5px;
+    font-weight: 600;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.map-province-chip:hover {
+    border-color: #a12228;
+    color: #a12228;
+}
+
+.map-province-chip.is-active {
+    border-color: #a12228;
+    background: #a12228;
+    color: #ffffff;
+}
+
+/* Khối Cẩm nang lưu ý khi tham gia trải nghiệm làng nghề */
+.experience-tips-section {
+    padding: 54px 0 82px;
+    border-top: 1px solid #e6dac8;
+    background: #f6efe4;
+}
+
+.experience-tips-head {
+    margin-bottom: 28px;
+}
+
+.experience-tips-kicker {
+    margin: 0 0 6px;
+    color: #9c6e49;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.experience-tips-head h2 {
+    margin: 0 0 8px;
+    color: #382921;
+    font: 600 clamp(24px, 2.4vw, 32px)/1.22 "Playfair Display", Georgia, serif;
+}
+
+.experience-tips-head p:last-child {
+    margin: 0;
+    color: #635850;
+    font-size: 14px;
+    max-width: 680px;
+}
+
+.experience-tips-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.experience-tip-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 20px;
+    border: 1px solid #e4d8c8;
+    border-radius: 14px;
+    background: #fffcf7;
+    box-shadow: 0 6px 18px rgba(45, 34, 24, 0.04);
+}
+
+.experience-tip-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #f3e7d6;
+    color: #8c4a32;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.experience-tip-card h3 {
+    margin: 0;
+    color: #382921;
+    font: 600 18px/1.3 "Playfair Display", Georgia, serif;
+}
+
+.experience-tip-card p {
+    margin: 0;
+    color: #5a5049;
+    font-size: 13.5px;
+    line-height: 1.68;
+}
+
+@media (max-width: 1080px) {
+    .experience-tips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .experience-controls-row {
+        grid-template-columns: 1fr;
+    }
+    .experience-tips-grid {
+        grid-template-columns: 1fr;
     }
 }

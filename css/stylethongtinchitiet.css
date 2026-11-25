@@ -438,7 +438,7 @@ button {
 }
 
 /* =========================================================
-   3. NÚT QUAY LẠI & BREADCRUMB
+   3. NÚT QUAY LẠI (ĐỒNG BỘ ĐỎ DI SẢN) & BREADCRUMB
 ========================================================= */
 .floating-back {
     position: fixed;
@@ -451,11 +451,11 @@ button {
     width: 46px;
     height: 46px;
     padding: 0;
-    border: 1px solid #d8ccbc;
+    border: 1px solid #a12228;
     border-radius: 10px;
-    background: rgba(255, 252, 246, 0.97);
-    color: #573e32;
-    box-shadow: 0 6px 20px rgba(57, 43, 30, 0.1);
+    background: rgba(153, 28, 28, 0.97);
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(153, 28, 28, 0.24);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -465,7 +465,7 @@ button {
         visibility 0.25s ease,
         transform 0.25s ease,
         background 0.2s ease,
-        color 0.2s ease;
+        border-color 0.2s ease;
 }
 
 .floating-back.is-visible {
@@ -476,8 +476,8 @@ button {
 }
 
 .floating-back:hover {
-    border-color: #573e32;
-    background: #573e32;
+    border-color: #7d161b;
+    background: #7d161b;
     color: #ffffff;
 }
 
@@ -502,7 +502,7 @@ button {
 }
 
 /* =========================================================
-   4. BỐ CỤC 2 CỘT: MENU TRÁI + KHUNG NỘI DUNG PHẢI (GIỐNG TRANG TÔI)
+   4. BỐ CỤC 2 CỘT: MENU TRÁI + KHUNG NỘI DUNG PHẢI
 ========================================================= */
 .info-page-main {
     padding-bottom: 88px;
@@ -608,231 +608,128 @@ button {
 /* =========================================================
    5. TAB 1: GIỚI THIỆU
 ========================================================= */
-.about-overview-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
-    align-items: start;
-    gap: clamp(28px, 3.5vw, 44px);
-}
-
-.about-overview-copy h1 {
-    margin: 0 0 18px;
-    color: #382921;
-    font: 600 clamp(30px, 3.2vw, 44px)/1.16 "Playfair Display", Georgia, serif;
-    letter-spacing: -0.6px;
-}
-
-.about-overview-copy h1 em {
-    color: #a12228;
-    font-weight: 500;
-}
-
-.about-lead {
-    margin: 0 0 14px;
-    color: #382921;
-    font-size: 15.5px;
-    line-height: 1.82;
-}
-
-.about-overview-copy > p:not(.eyebrow):not(.about-lead) {
-    margin: 0;
-    color: #6b6058;
-    font-size: 14.5px;
-    line-height: 1.88;
-}
-
-.project-meta-card {
-    padding: 24px 26px;
-    border: 1px solid #e6dacb;
-    border-radius: 14px;
-    background: #fdfbf8;
-}
-
-.project-meta-badge {
-    display: inline-block;
-    margin-bottom: 10px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #efe3d2;
-    color: #8c5e3c;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.9px;
-    text-transform: uppercase;
-}
-
-.project-meta-card h2 {
-    margin: 0 0 14px;
-    color: #382921;
-    font: 600 22px/1.3 "Playfair Display", Georgia, serif;
-}
-
-.project-meta-list {
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid #e6dacb;
-}
-
-.project-meta-list > div {
-    display: grid;
-    grid-template-columns: 118px minmax(0, 1fr);
-    gap: 12px;
-    padding: 11px 0;
-    border-bottom: 1px solid #ece2d6;
-}
-
-.project-meta-list dt {
-    color: #986b43;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-}
-
-.project-meta-list dd {
-    margin: 0;
-    color: #463a33;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.project-pillars-wrap {
-    margin-top: 40px;
-    padding-top: 34px;
+.about-block + .about-block-divider {
+    margin-top: 36px;
+    padding-top: 32px;
     border-top: 1px solid #f0ebe3;
 }
 
-.project-pillars-head {
-    margin-bottom: 22px;
-}
-
-.project-pillars-head h2 {
-    margin: 0;
+.about-block h1,
+.about-section-heading {
+    margin: 0 0 16px;
     color: #382921;
-    font: 600 clamp(24px, 2.5vw, 34px)/1.25 "Playfair Display", Georgia, serif;
+    font: 600 clamp(28px, 3vw, 40px)/1.18 "Playfair Display", Georgia, serif;
+    letter-spacing: -0.5px;
 }
 
-.project-pillars-head h2 em {
-    color: #ac723b;
+.about-block h1 em,
+.about-section-heading em {
+    color: #a12228;
     font-weight: 500;
 }
 
-.project-pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+.about-prose {
+    max-width: 880px;
 }
 
-.pillar-card {
-    display: flex;
-    flex-direction: column;
-    padding: 22px 24px;
-    border: 1px solid #e8dfd2;
-    border-radius: 14px;
-    background: #fdfbf8;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+.about-prose p {
+    margin: 0 0 16px;
+    color: #4f463f;
+    font-size: 15.2px;
+    line-height: 1.88;
 }
 
-.pillar-card:hover {
-    border-color: #c99b5b;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(56, 41, 33, 0.06);
+.about-prose p:last-child {
+    margin-bottom: 0;
 }
 
-.pillar-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    margin-bottom: 12px;
-    border: 1px solid #decbb5;
-    border-radius: 50%;
-    background: #f4eddf;
-    color: #a12228;
-    font: 600 13px/1 "Playfair Display", Georgia, serif;
-}
-
-.pillar-card h3 {
-    margin: 0 0 8px;
+.about-prose strong {
     color: #382921;
-    font: 600 19px/1.35 "Playfair Display", Georgia, serif;
+    font-weight: 600;
 }
 
-.pillar-card p {
-    margin: 0;
-    color: #6f6258;
-    font-size: 13.5px;
-    line-height: 1.75;
-}
-
-.pillar-card a {
-    color: #a12228;
-    font-weight: 700;
+.about-inline-link {
+    color: #9e2a2f;
+    font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 3px;
+    transition: color 0.2s ease;
 }
 
-.project-scope-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-top: 28px;
-    padding: 20px 24px;
-    border: 1px solid #dccbb6;
-    border-left: 4px solid #a12228;
-    border-radius: 12px;
-    background: #fffaf2;
+.about-inline-link:hover {
+    color: #573e32;
 }
 
-.project-scope-banner > div {
-    flex: 1 1 460px;
-    min-width: 0;
+/* 4 CON SỐ TỔNG QUAN */
+.about-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 24px;
 }
 
-.project-scope-banner strong {
+.about-stat-card {
+    padding: 18px 16px;
+    border: 1px solid #e7dacb;
+    border-radius: 14px;
+    background: #fdfbf8;
+    text-align: center;
+}
+
+.about-stat-card strong {
     display: block;
-    margin-bottom: 5px;
-    color: #573e32;
-    font-size: 14px;
+    color: #9e2a2f;
+    font: 600 28px/1.15 "Playfair Display", Georgia, serif;
+    letter-spacing: -0.5px;
 }
 
-.project-scope-banner p {
-    margin: 0;
-    color: #6f6258;
-    font-size: 13px;
-    line-height: 1.75;
+.about-stat-card span {
+    display: block;
+    margin-top: 6px;
+    color: #5e534a;
+    font-size: 12.5px;
+    font-weight: 600;
 }
 
-.project-scope-banner code {
-    padding: 2px 6px;
-    border-radius: 5px;
-    background: #efe3d2;
-    color: #573e32;
-    font-size: 12px;
+/* LỐI TẮT KHÁM PHÁ NHANH */
+.about-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
 }
 
-.scope-jump-link {
+.about-cta-btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    padding: 10px 18px;
-    border: 0;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid #d9cbb8;
     border-radius: 10px;
-    background: #573e32;
-    color: #ffffff;
-    font-size: 12.5px;
-    font-weight: 700;
-    white-space: nowrap;
-    transition: background 0.2s ease, transform 0.2s ease;
+    background: #fdfbf8;
+    color: #4b3a30;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
 }
 
-.scope-jump-link:hover {
-    background: #382921;
+.about-cta-btn:hover {
+    border-color: #9e2a2f;
+    color: #9e2a2f;
     transform: translateY(-1px);
+}
+
+.about-cta-btn.is-primary {
+    border-color: #573e32;
+    background: #573e32;
+    color: #ffffff;
+}
+
+.about-cta-btn.is-primary:hover {
+    border-color: #382921;
+    background: #382921;
+    color: #ffffff;
 }
 
 /* =========================================================
@@ -945,6 +842,51 @@ button {
 
 .guide-card li::marker {
     color: #9c6e49;
+}
+
+/* LƯU Ý THEO 4 CỘNG ĐỒNG DÂN TỘC */
+.community-notes-block {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid #f0ebe3;
+}
+
+.community-notes-head h3 {
+    margin: 0 0 18px;
+    color: #382921;
+    font: 600 24px/1.3 "Playfair Display", Georgia, serif;
+}
+
+.community-notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.community-note-card {
+    padding: 20px 22px;
+    border: 1px solid #eadfce;
+    border-radius: 14px;
+    background: #faf6ef;
+}
+
+.community-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #efe3d2;
+    color: #6b4328;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.community-note-card p {
+    margin: 0;
+    color: #5e534a;
+    font-size: 13.6px;
+    line-height: 1.75;
 }
 
 .guide-note {
@@ -1072,11 +1014,36 @@ button {
     font-size: 13px;
 }
 
-.faq-count {
+.faq-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     margin: 18px 0 6px;
+}
+
+.faq-count {
+    margin: 0;
     color: #94806c;
     font-size: 11.5px;
     font-weight: 600;
+}
+
+.faq-toggle-all {
+    padding: 4px 10px;
+    border: 1px solid #dfd2c0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #6b5343;
+    font-size: 11.5px;
+    font-weight: 600;
+    transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.faq-toggle-all:hover {
+    border-color: #a12228;
+    color: #a12228;
+    background: #fffaf5;
 }
 
 .faq-item {
@@ -1137,7 +1104,11 @@ button {
     line-height: 1.82;
 }
 
-.faq-answer a {
+.faq-answer a,
+.inline-tab-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: #a12228;
     font-weight: 600;
     text-decoration: underline;
@@ -1198,12 +1169,42 @@ button {
     line-height: 1.75;
 }
 
-.demo-disclosure code {
-    padding: 2px 5px;
-    border-radius: 4px;
-    background: #efe3d2;
-    color: #573e32;
+.quick-prompts {
+    margin-top: 22px;
+}
+
+.quick-prompts-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #7c6756;
     font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.quick-prompts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quick-prompt-chip {
+    padding: 9px 13px;
+    border: 1px solid #e4d7c5;
+    border-radius: 10px;
+    background: #fdfbf8;
+    color: #514237;
+    font-size: 12.8px;
+    font-weight: 500;
+    text-align: left;
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.quick-prompt-chip:hover {
+    border-color: #b98952;
+    background: #faf3e8;
+    color: #9e2a2f;
 }
 
 .question-card {
@@ -1212,6 +1213,12 @@ button {
     border: 1px solid #e6dacb;
     border-radius: 14px;
     background: #fdfbf8;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
 }
 
 .field {
@@ -1227,6 +1234,12 @@ button {
     font-weight: 700;
 }
 
+.field-optional {
+    color: #8c7b6d;
+    font-weight: 400;
+    font-size: 11.5px;
+}
+
 .field-heading {
     display: flex;
     align-items: baseline;
@@ -1239,6 +1252,7 @@ button {
     font-size: 11px;
 }
 
+.field input[type="text"],
 .field select,
 .field textarea {
     display: block;
@@ -1252,6 +1266,7 @@ button {
     line-height: 1.6;
 }
 
+.field input[type="text"],
 .field select {
     height: 46px;
 }
@@ -1261,12 +1276,14 @@ button {
     resize: vertical;
 }
 
+.field input[type="text"]:focus,
 .field select:focus,
 .field textarea:focus {
     border-color: #b48956;
     outline: 2px solid rgba(201, 155, 91, 0.2);
 }
 
+.field input[type="text"]::placeholder,
 .field textarea::placeholder {
     color: #988b7f;
 }
@@ -1340,7 +1357,7 @@ button {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .saved-heading h3 {
@@ -1352,6 +1369,7 @@ button {
 .saved-heading span {
     color: #908273;
     font-size: 12px;
+    font-weight: 600;
 }
 
 #saved-question-list {
@@ -1365,7 +1383,7 @@ button {
     align-items: flex-start;
     justify-content: space-between;
     gap: 18px;
-    padding: 12px 0;
+    padding: 14px 0;
     border-bottom: 1px solid #eee5d9;
 }
 
@@ -1373,21 +1391,45 @@ button {
     border-bottom: 0;
 }
 
+.saved-meta-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
 .saved-topic {
-    display: block;
-    margin-bottom: 3px;
-    color: #966844;
-    font-size: 10px;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #efe3d2;
+    color: #7d4f2a;
+    font-size: 10.5px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
+}
+
+.saved-status-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e6f2ea;
+    color: #266037;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.saved-time {
+    color: #8f7e6f;
+    font-size: 11px;
 }
 
 #saved-question-list p {
     margin: 0;
     overflow-wrap: anywhere;
-    color: #54473e;
-    font-size: 13px;
+    color: #493d35;
+    font-size: 13.5px;
     line-height: 1.65;
 }
 
@@ -1400,6 +1442,7 @@ button {
     color: #a12228;
     font-size: 11px;
     font-weight: 700;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .remove-question:hover {
@@ -1639,13 +1682,8 @@ button {
         display: none;
     }
 
-    .about-overview-grid,
     .question-layout {
         grid-template-columns: 1fr;
-    }
-
-    .project-pillars-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .footer-main {
@@ -1676,6 +1714,10 @@ button {
         flex: 1 1 calc(50% - 10px);
         min-height: 48px;
         font-size: 14.5px;
+    }
+
+    .about-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -1734,13 +1776,9 @@ button {
     }
 
     .guide-grid,
-    .project-pillars-grid {
+    .community-notes-grid,
+    .field-row {
         grid-template-columns: 1fr;
-    }
-
-    .project-meta-list > div {
-        grid-template-columns: 1fr;
-        gap: 4px;
     }
 
     .footer-main {

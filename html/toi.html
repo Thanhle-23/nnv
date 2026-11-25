@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Quản lý hồ sơ cá nhân, bộ sưu tập yêu thích, lịch sử đăng ký và không gian dành cho nghệ nhân trên Nghệ nhân Việt.">
+    <meta name="description" content="Quản lý hồ sơ cá nhân, bộ sưu tập yêu thích, lịch sử đăng ký, không gian dành cho nghệ nhân và quản trị hệ thống trên Nghệ nhân Việt.">
     <meta name="theme-color" content="#faf7f1">
     <title>Tôi | Nghệ nhân Việt</title>
 
@@ -15,6 +15,7 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="../css/styletoi.css">
+    <link rel="stylesheet" href="../css/style-workspace.css">
 
     <!-- JavaScript chung -->
     <script src="../js/script.js" defer></script>
@@ -25,8 +26,13 @@
     <!-- Dữ liệu -->
     <script src="../js/content-data.js" defer></script>
 
-    <!-- Lưu sản phẩm / trải nghiệm / nghệ nhân yêu thích & quản lý trang Tôi -->
+    <!-- Lưu trữ dùng chung toàn site (yêu thích, đơn hàng, lịch hẹn) -->
     <script src="../js/luutam.js" defer></script>
+
+    <!-- Các module chuyên biệt cho trang Tôi (Du khách / Nghệ nhân / Quản lý) -->
+    <script src="../js/toi-dk.js" defer></script>
+    <script src="../js/toi-nn.js" defer></script>
+    <script src="../js/toi-admin.js" defer></script>
 </head>
 
 <body>
@@ -118,6 +124,9 @@
                         <span class="artisan-verified-pill" id="artisan-verified-pill" hidden>
                             ✓ Nghệ nhân đã xác thực
                         </span>
+                        <span class="admin-verified-pill" id="admin-verified-pill" hidden>
+                            🛡️ Quản lý hệ thống
+                        </span>
                     </div>
                     <p id="me-welcome-desc">Không gian lưu giữ bộ sưu tập yêu thích và lịch trình trải nghiệm làng nghề của bạn.</p>
                 </div>
@@ -173,7 +182,8 @@
                         aria-controls="tab-panel-collection"
                         data-me-tab="collection"
                     >
-                        Bộ sưu tập
+                        <span>Bộ sưu tập</span>
+                        <span class="me-nav-count" id="nav-count-collection" hidden>0</span>
                     </button>
 
                     <button
@@ -184,7 +194,20 @@
                         aria-controls="tab-panel-history"
                         data-me-tab="history"
                     >
-                        Lịch sử đăng ký
+                        <span>Lịch sử đăng ký</span>
+                        <span class="me-nav-count" id="nav-count-history" hidden>0</span>
+                    </button>
+
+                    <button
+                        class="me-menu-btn"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="tab-panel-reviews"
+                        data-me-tab="reviews"
+                    >
+                        <span>Đánh giá của tôi</span>
+                        <span class="me-nav-count" id="nav-count-reviews" hidden>0</span>
                     </button>
 
                     <button
@@ -224,7 +247,30 @@
                     <div class="me-panel-card">
                         <div class="me-panel-head">
                             <h2>Hồ sơ của bạn</h2>
-                            <p>Quản lý thông tin liên hệ để thuận tiện khi đăng ký trải nghiệm làng nghề.</p>
+                            <p>Quản lý thông tin liên hệ để thuận tiện khi đăng ký trải nghiệm và đặt sản phẩm làng nghề.</p>
+                        </div>
+
+                        <div class="tourist-stats-grid" aria-label="Tổng quan hoạt động của bạn">
+                            <button type="button" class="tourist-stat-card" data-jump-me-tab="history">
+                                <span class="tourist-stat-label">Lịch trải nghiệm</span>
+                                <strong class="tourist-stat-value" id="tourist-stat-bookings">0</strong>
+                                <small>Đã đăng ký tại xưởng</small>
+                            </button>
+                            <button type="button" class="tourist-stat-card" data-jump-me-tab="history">
+                                <span class="tourist-stat-label">Đơn sản phẩm</span>
+                                <strong class="tourist-stat-value" id="tourist-stat-orders">0</strong>
+                                <small>Sản phẩm thủ công</small>
+                            </button>
+                            <button type="button" class="tourist-stat-card" data-jump-me-tab="collection">
+                                <span class="tourist-stat-label">Mục yêu thích</span>
+                                <strong class="tourist-stat-value" id="tourist-stat-favorites">0</strong>
+                                <small>Nghệ nhân · SP · Tour</small>
+                            </button>
+                            <button type="button" class="tourist-stat-card" data-jump-me-tab="reviews">
+                                <span class="tourist-stat-label">Đánh giá đã gửi</span>
+                                <strong class="tourist-stat-value" id="tourist-stat-reviews">0</strong>
+                                <small id="tourist-stat-reviews-sub">0 phản hồi từ nghệ nhân</small>
+                            </button>
                         </div>
 
                         <h3 class="profile-sub-heading">Tài khoản của bạn</h3>
@@ -352,9 +398,17 @@
                     hidden
                 >
                     <div class="me-panel-card">
-                        <div class="me-panel-head">
-                            <h2 id="fav-collection-title">Bộ sưu tập yêu thích</h2>
-                            <p>Những nghệ nhân, sản phẩm thủ công và hoạt động trải nghiệm bạn đã đánh dấu yêu thích.</p>
+                        <div class="me-panel-head me-panel-head-row">
+                            <div>
+                                <h2 id="fav-collection-title">Bộ sưu tập yêu thích</h2>
+                                <p>Những nghệ nhân, sản phẩm thủ công và hoạt động trải nghiệm bạn đã đánh dấu yêu thích.</p>
+                            </div>
+                            <div class="me-panel-head-actions">
+                                <button type="button" class="profile-edit-btn" id="btn-copy-wishlist">
+                                    Sao chép danh sách
+                                </button>
+                                <span class="me-inline-feedback" id="wishlist-copy-msg" aria-live="polite"></span>
+                            </div>
                         </div>
 
                         <div class="me-group-box">
@@ -362,7 +416,7 @@
                             <!-- 1.1. NGHỆ NHÂN YÊU THÍCH -->
                             <div class="me-sub-block">
                                 <div class="me-sub-header">
-                                    <h3>Nghệ nhân</h3>
+                                    <h3>Nghệ nhân <span class="me-sub-count" id="fav-artists-count">0</span></h3>
                                     <a href="./nghe-nhan.html" class="text-link">
                                         Khám phá nghệ nhân <span>→</span>
                                     </a>
@@ -389,7 +443,7 @@
                             <!-- 1.2. SẢN PHẨM YÊU THÍCH -->
                             <div class="me-sub-block">
                                 <div class="me-sub-header">
-                                    <h3>Sản phẩm</h3>
+                                    <h3>Sản phẩm <span class="me-sub-count" id="fav-products-count">0</span></h3>
                                     <a href="./san-pham.html" class="text-link">
                                         Khám phá sản phẩm <span>→</span>
                                     </a>
@@ -416,7 +470,7 @@
                             <!-- 1.3. TRẢI NGHIỆM YÊU THÍCH -->
                             <div class="me-sub-block">
                                 <div class="me-sub-header">
-                                    <h3>Trải nghiệm</h3>
+                                    <h3>Trải nghiệm <span class="me-sub-count" id="fav-experiences-count">0</span></h3>
                                     <a href="./trai-nghiem.html" class="text-link">
                                         Khám phá trải nghiệm <span>→</span>
                                     </a>
@@ -455,15 +509,30 @@
                     <div class="me-panel-card">
                         <div class="me-panel-head">
                             <h2 id="history-collection-title">Lịch sử đăng ký</h2>
-                            <p>Theo dõi các sản phẩm thủ công đã đặt trước và lịch hẹn trải nghiệm cùng nghệ nhân.</p>
+                            <p>Theo dõi mã đơn, trạng thái xác nhận từ nghệ nhân cho các sản phẩm đã đặt và lịch hẹn trải nghiệm.</p>
                         </div>
+
+                        <div class="history-toolbar" aria-label="Lọc lịch sử đăng ký">
+                            <div class="history-filter-pills" role="group" aria-label="Lọc theo trạng thái">
+                                <button type="button" class="history-pill is-active" data-history-filter="all">Tất cả</button>
+                                <button type="button" class="history-pill" data-history-filter="pending">Chờ xác nhận</button>
+                                <button type="button" class="history-pill" data-history-filter="approved">Đã xác nhận</button>
+                            </div>
+                            <div class="history-search-box">
+                                <input type="search" id="tourist-history-search" placeholder="Tìm tên sản phẩm, trải nghiệm, nghệ nhân...">
+                            </div>
+                        </div>
+
+                        <p class="history-filter-empty" id="history-filter-empty" hidden>
+                            Không có đơn hàng hoặc lịch trải nghiệm nào khớp bộ lọc hiện tại.
+                        </p>
 
                         <div class="me-group-box">
 
                             <!-- 2.1. SẢN PHẨM ĐÃ ĐẶT / ĐĂNG KÝ -->
-                            <div class="me-sub-block">
+                            <div class="me-sub-block" id="history-orders-block">
                                 <div class="me-sub-header">
-                                    <h3>Sản phẩm</h3>
+                                    <h3>Sản phẩm <span class="me-sub-count" id="history-orders-count">0</span></h3>
                                     <a href="./san-pham.html" class="text-link">
                                         Khám phá thêm <span>→</span>
                                     </a>
@@ -489,9 +558,9 @@
                             </div>
 
                             <!-- 2.2. TRẢI NGHIỆM ĐÃ ĐĂNG KÝ -->
-                            <div class="me-sub-block">
+                            <div class="me-sub-block" id="history-bookings-block">
                                 <div class="me-sub-header">
-                                    <h3>Trải nghiệm</h3>
+                                    <h3>Trải nghiệm <span class="me-sub-count" id="history-bookings-count">0</span></h3>
                                     <a href="./trai-nghiem.html" class="text-link">
                                         Xem trải nghiệm <span>→</span>
                                     </a>
@@ -520,6 +589,39 @@
                     </div>
                 </section>
 
+                <!-- TAB 3.5: ĐÁNH GIÁ CỦA TÔI -->
+                <section
+                    class="me-tab-panel"
+                    id="tab-panel-reviews"
+                    role="tabpanel"
+                    data-me-panel="reviews"
+                    hidden
+                >
+                    <div class="me-panel-card">
+                        <div class="me-panel-head">
+                            <h2>Đánh giá của tôi</h2>
+                            <p>Xem lại các nhận xét bạn đã gửi cho sản phẩm thủ công, chuyến trải nghiệm và theo dõi phản hồi từ nghệ nhân.</p>
+                        </div>
+
+                        <div class="tourist-reviews-list" id="tourist-my-reviews"></div>
+
+                        <div class="me-empty" id="tourist-reviews-empty" hidden>
+                            <div class="me-empty-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path d="M12 3.5 14.6 8.8l5.9.9-4.3 4.2 1 5.8L12 16.9l-5.2 2.8 1-5.8-4.3-4.2 5.9-.9L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                                </svg>
+                            </div>
+                            <div class="me-empty-text">
+                                <h4>Bạn chưa gửi đánh giá nào</h4>
+                                <p>Sau khi tìm hiểu sản phẩm hoặc tham gia trải nghiệm, bạn có thể để lại điểm và cảm nhận tại trang chi tiết để nghệ nhân phản hồi.</p>
+                            </div>
+                            <a class="button button-dark" href="./trai-nghiem.html">
+                                Khám phá trải nghiệm <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- TAB 4: CÀI ĐẶT CƠ BẢN -->
                 <section
                     class="me-tab-panel"
@@ -538,22 +640,11 @@
 
                             <div class="settings-item">
                                 <div class="settings-item-info">
-                                    <h3>Ngôn ngữ hiển thị</h3>
-                                    <p>Ngôn ngữ mặc định cho nội dung câu chuyện di sản và thông tin làng nghề.</p>
-                                </div>
-                                <select class="settings-select" aria-label="Chọn ngôn ngữ hiển thị">
-                                    <option value="vi" selected>Tiếng Việt (Mặc định)</option>
-                                    <option value="en">English (Minh họa)</option>
-                                </select>
-                            </div>
-
-                            <div class="settings-item">
-                                <div class="settings-item-info">
                                     <h3>Thông báo hoạt động trải nghiệm mới</h3>
-                                    <p>Nhận thông tin khi có lịch workshop hoặc hoạt động giao lưu mới cùng nghệ nhân.</p>
+                                    <p>Nhận thông tin khi có lịch giao lưu hoặc hoạt động trải nghiệm mới cùng nghệ nhân.</p>
                                 </div>
                                 <label class="settings-switch">
-                                    <input type="checkbox" checked>
+                                    <input type="checkbox" data-setting-key="notifyNewExp" checked>
                                     <span class="settings-slider"></span>
                                 </label>
                             </div>
@@ -564,7 +655,7 @@
                                     <p>Hiển thị lời nhắc trước ngày tham gia hoạt động tại các làng nghề đã đăng ký.</p>
                                 </div>
                                 <label class="settings-switch">
-                                    <input type="checkbox" checked>
+                                    <input type="checkbox" data-setting-key="remindBooking" checked>
                                     <span class="settings-slider"></span>
                                 </label>
                             </div>
@@ -572,10 +663,10 @@
                             <div class="settings-item">
                                 <div class="settings-item-info">
                                     <h3>Tự động điền thông tin hồ sơ khi đăng ký</h3>
-                                    <p>Sử dụng Tên, Số điện thoại và Email trong mục Hồ sơ để điền nhanh biểu mẫu trải nghiệm.</p>
+                                    <p>Sử dụng Tên, Số điện thoại và Email trong mục Hồ sơ để điền nhanh biểu mẫu trải nghiệm và mua hàng.</p>
                                 </div>
                                 <label class="settings-switch">
-                                    <input type="checkbox" checked>
+                                    <input type="checkbox" data-setting-key="autoFillProfile" checked>
                                     <span class="settings-slider"></span>
                                 </label>
                             </div>
@@ -586,12 +677,28 @@
                                     <p>Bật hiệu ứng chuyển trang và chuyển cảnh nhẹ nhàng khi khám phá nội dung.</p>
                                 </div>
                                 <label class="settings-switch">
-                                    <input type="checkbox" checked>
+                                    <input type="checkbox" data-setting-key="smoothMotion" checked>
                                     <span class="settings-slider"></span>
                                 </label>
                             </div>
 
                         </div>
+
+                        <div class="settings-data-box">
+                            <div class="settings-data-info">
+                                <h3>Quản lý dữ liệu cá nhân</h3>
+                                <p>Hồ sơ, bộ sưu tập và lịch sử đăng ký được lưu trên trình duyệt này. Bạn có thể tải bản sao lưu hoặc xóa sạch dữ liệu du khách bất cứ lúc nào.</p>
+                            </div>
+                            <div class="settings-data-actions">
+                                <button type="button" class="profile-edit-btn" id="btn-export-tourist-data">
+                                    Sao lưu dữ liệu (.json)
+                                </button>
+                                <button type="button" class="remove-booking" id="btn-reset-tourist-data">
+                                    Xóa dữ liệu du khách
+                                </button>
+                            </div>
+                        </div>
+                        <p class="profile-save-status" id="settings-save-status" aria-live="polite" style="margin-top: 12px;"></p>
                     </div>
                 </section>
 
@@ -611,13 +718,27 @@
 
                         <div class="support-contact-box">
                             <div class="support-email-badge">
-                                <span class="support-email-icon" aria-hidden="true">✉</span>
+                                <span class="support-email-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"></rect>
+                                        <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </span>
                                 <div>
                                     <span>Email hỗ trợ chính thức</span>
                                     <a href="mailto:hello@nghenhanviet.example">hello@nghenhanviet.example</a>
                                 </div>
                             </div>
-                            <span class="support-unit-note">Đơn vị thực hiện: Đại học Trà Vinh · Trà Vinh, Việt Nam</span>
+                            
+                        </div>
+
+                        <div class="support-quick-links" aria-label="Tra cứu nhanh trước khi gửi yêu cầu">
+                            <a class="support-quick-link" href="./thong-tin-chi-tiet.html?tab=faq">
+                                Xem Câu hỏi thường gặp (FAQ) <span aria-hidden="true">→</span>
+                            </a>
+                            <a class="support-quick-link" href="./thong-tin-chi-tiet.html?tab=notes">
+                                Đọc Lưu ý văn hóa làng nghề <span aria-hidden="true">→</span>
+                            </a>
                         </div>
 
                         <form class="support-form" id="me-support-form">
@@ -648,6 +769,14 @@
                                 </button>
                             </div>
                         </form>
+
+                        <div class="support-history-box" id="tourist-support-history" hidden>
+                            <div class="support-history-head">
+                                <h3>Yêu cầu &amp; câu hỏi bạn đã gửi</h3>
+                                <span id="tourist-support-count">0 mục</span>
+                            </div>
+                            <ul class="support-history-list" id="tourist-support-list"></ul>
+                        </div>
                     </div>
                 </section>
 
@@ -658,230 +787,1060 @@
 
     <!-- =================================================
          GIAO DIỆN 2: KHÔNG GIAN QUẢN LÝ CỦA NGHỆ NHÂN (#artisan-dashboard)
+         (THIẾT KẾ THEO MẪU TỔNG QUAN CÓ ẢNH ĐẠI DIỆN TRÒN + XEM SẴN DỮ LIỆU TỪ CONTENT-DATA + NÚT SỬA)
     ================================================== -->
     <section class="me-dashboard-section artisan-dashboard-section" id="artisan-dashboard" hidden aria-label="Không gian quản lý dành cho Nghệ nhân">
-        <div class="container me-dashboard-layout">
+        <div class="container admin-work-layout">
 
-            <!-- CỘT TRÁI: MENU NGHỆ NHÂN -->
-            <aside class="me-sidebar" aria-label="Danh mục quản lý của nghệ nhân">
-                <div class="artisan-Filter-card" id="artisan-current-card"></div>
-
-                <nav class="me-sidebar-nav" role="tablist" aria-orientation="vertical">
+            <!-- CỘT TRÁI: MENU 6 MỤC TỐI GIẢN (KHÔNG CÓ HỘP TIÊU ĐỀ THỪA) -->
+            <aside class="admin-work-sidebar artisan-clean-sidebar" aria-label="Danh mục quản lý của nghệ nhân">
+                <nav class="admin-work-nav" role="tablist" aria-orientation="vertical">
                     <button
-                        class="me-menu-btn is-active"
+                        class="admin-nav-btn is-active"
                         type="button"
                         role="tab"
                         aria-selected="true"
                         data-artisan-tab="overview"
                     >
-                        Tổng quan &amp; Lịch hẹn
+                        1. Tổng quan
                     </button>
 
                     <button
-                        class="me-menu-btn"
+                        class="admin-nav-btn"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-artisan-tab="profile"
+                    >
+                        2. Quản lý hồ sơ nghệ nhân
+                    </button>
+
+                    <button
+                        class="admin-nav-btn"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-artisan-tab="products"
+                    >
+                        3. Quản lý sản phẩm &amp; nghề
+                    </button>
+
+                    <button
+                        class="admin-nav-btn"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-artisan-tab="experiences"
+                    >
+                        4. Quản lý hoạt động trải nghiệm
+                    </button>
+
+                    <button
+                        class="admin-nav-btn"
                         type="button"
                         role="tab"
                         aria-selected="false"
                         data-artisan-tab="orders"
                     >
-                        Đơn đặt sản phẩm
+                        5. Xem DS sản phẩm đăng ký mua
                     </button>
 
                     <button
-                        class="me-menu-btn"
+                        class="admin-nav-btn"
                         type="button"
                         role="tab"
                         aria-selected="false"
-                        data-artisan-tab="workshop"
+                        data-artisan-tab="bookings"
                     >
-                        Xưởng nghề &amp; Đón khách
+                        6. Xem DS đăng ký trải nghiệm
                     </button>
 
                     <button
-                        class="me-menu-btn"
+                        class="admin-nav-btn"
                         type="button"
                         role="tab"
                         aria-selected="false"
                         data-artisan-tab="reviews"
                     >
-                        Đánh giá từ du khách
+                        7. Bình luận và đánh giá
+                    </button>
+
+                    <button
+                        class="admin-nav-btn"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-artisan-tab="report"
+                    >
+                        8. Xuất báo cáo
                     </button>
                 </nav>
             </aside>
 
-            <!-- CỘT PHẢI: NỘI DUNG QUẢN LÝ CỦA NGHỆ NHÂN -->
-            <div class="me-content-area">
+            <!-- CỘT PHẢI: KHUNG NỘI DUNG CỦA NGHỆ NHÂN (ĐÃ BỎ THANH TOOLBAR THỪA Ở TRÊN) -->
+            <div class="admin-work-main">
 
-                <!-- TAB NGHỆ NHÂN 1: TỔNG QUAN & LỊCH HẸN TRẢI NGHIỆM -->
+                <!-- ==========================================
+                     MỤC 1: TỔNG QUAN (BỐ CỤC 3 TẦNG THẺ CÔNG VIỆC — KHÔNG DÙNG BẢNG TRÙNG LẶP)
+                =========================================== -->
                 <section class="me-tab-panel is-active" data-artisan-panel="overview">
-                    <div class="me-panel-card">
-                        <div class="me-panel-head artisan-panel-head-flex">
+                    <div class="admin-panel-box artisan-overview-shell">
+
+                        <!-- TẦNG 1: NHẬN DIỆN XƯỞNG NGHỆ NHÂN & CÔNG TẮC ĐỔI NHANH TRẠNG THÁI ĐÓN KHÁCH -->
+                        <div class="artisan-overview-hero" id="artisan-overview-hero"></div>
+
+                        <!-- TẦNG 2: 4 THẺ CHỈ SỐ KHÁCH ĐĂNG KÝ, BÌNH LUẬN CHỜ TRẢ LỜI & ĐIỂM UY TÍN -->
+                        <div class="artisan-kpi-cards-grid" id="artisan-rating-alert-strip"></div>
+
+                        <!-- TẦNG 3: THẺ VIỆC CẦN XỬ LÝ HÔM NAY & TRẠNG THÁI GIAN HÀNG CỦA XƯỞNG -->
+                        <div class="artisan-overview-bottom-section" id="artisan-overview-work-cards"></div>
+
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     MỤC 2: QUẢN LÝ HỒ SƠ NGHỆ NHÂN (HIỂN THỊ SẴN TỪ CONTENT-DATA + BẤM NÚT SỬA ĐỂ SỬA)
+                =========================================== -->
+                <section class="me-tab-panel" data-artisan-panel="profile" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
                             <div>
-                                <h2>Bảng điều khiển xưởng nghề</h2>
-                                <p>Theo dõi nhanh các yêu cầu đặt lịch tham quan, trải nghiệm và đơn đặt hàng thủ công từ du khách.</p>
+                                <h2>2. Quản lý hồ sơ nghệ nhân</h2>
+                                <p>Thông tin hồ sơ đang hiển thị trên hệ thống (lấy trực tiếp từ dữ liệu gốc). Nhấn nút <strong>“Chỉnh sửa hồ sơ”</strong> khi bạn muốn cập nhật.</p>
                             </div>
-                            <label class="artisan-scope-toggle">
-                                <input type="checkbox" id="artisan-show-all-toggle" checked>
-                                <span>Hiển thị tất cả đơn &amp; lịch hẹn trên hệ thống</span>
-                            </label>
+                            <button type="button" class="admin-btn admin-btn-primary" id="btn-toggle-edit-profile">
+                                ✎ Chỉnh sửa hồ sơ
+                            </button>
                         </div>
 
-                        <!-- 4 THẺ THỐNG KÊ NHANH -->
-                        <div class="artisan-stats-grid">
-                            <article class="artisan-stat-card">
-                                <span class="artisan-stat-label">Lịch hẹn trải nghiệm</span>
-                                <strong class="artisan-stat-value" id="artisan-stat-bookings">0</strong>
-                                <small id="artisan-stat-bookings-sub">0 lịch chờ duyệt</small>
-                            </article>
+                        <p class="admin-save-msg" id="art-prof-save-msg" aria-live="polite" hidden></p>
 
-                            <article class="artisan-stat-card">
-                                <span class="artisan-stat-label">Đơn đặt sản phẩm</span>
-                                <strong class="artisan-stat-value" id="artisan-stat-orders">0</strong>
-                                <small id="artisan-stat-orders-sub">0 đơn chờ xác nhận</small>
-                            </article>
+                        <!-- CHẾ ĐỘ XEM SẴN (READ-ONLY) -->
+                        <div id="artisan-profile-ReadView"></div>
 
-                            <article class="artisan-stat-card">
-                                <span class="artisan-stat-label">Điểm đánh giá xưởng</span>
-                                <strong class="artisan-stat-value" id="artisan-stat-rating">9,8</strong>
-                                <small id="artisan-stat-reviews-sub">Xuất sắc · Tin cậy</small>
-                            </article>
-
-                            <article class="artisan-stat-card">
-                                <span class="artisan-stat-label">Trạng thái đón khách</span>
-                                <strong class="artisan-stat-value artisan-stat-status-text" id="artisan-stat-open">Đang mở cửa</strong>
-                                <small id="artisan-stat-hours-sub">08:00 – 17:00 hằng ngày</small>
-                            </article>
-                        </div>
-
-                        <!-- DANH SÁCH LỊCH HẸN TRẢI NGHIỆM KHÁCH ĐẶT -->
-                        <div class="me-sub-block" style="margin-top: 28px;">
-                            <div class="me-sub-header">
-                                <h3>Yêu cầu đặt lịch trải nghiệm từ du khách</h3>
-                                <a href="./trai-nghiem.html" class="text-link">Xem trang Trải nghiệm <span>→</span></a>
-                            </div>
-
-                            <div class="me-list" id="artisan-bookings-list"></div>
-
-                            <div class="me-empty" id="artisan-bookings-empty" hidden>
-                                <div class="me-empty-icon" aria-hidden="true">📅</div>
-                                <div class="me-empty-text">
-                                    <h4>Chưa có lịch hẹn trải nghiệm mới</h4>
-                                    <p>Khi du khách gửi biểu mẫu “Đăng ký trải nghiệm”, thông tin người đặt và ngày tham gia sẽ hiện tại đây để nghệ nhân duyệt.</p>
+                        <!-- POPUP CHỈNH SỬA HỒ SƠ NGHỆ NHÂN (CHỈ HIỆN KHI BẤM NÚT CHỈNH SỬA) -->
+                        <div class="artisan-edit-modal" id="artisan-profile-modal" hidden aria-hidden="true">
+                            <div class="artisan-edit-backdrop" data-artisan-modal-close="profile"></div>
+                            <div class="artisan-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="artisan-profile-modal-title">
+                                <div class="artisan-edit-dialog-head">
+                                    <div>
+                                        <h3 id="artisan-profile-modal-title">Chỉnh sửa thông tin hồ sơ nghệ nhân</h3>
+                                        <span>Cập nhật thông tin giới thiệu, kỹ năng và lịch mở cửa xưởng</span>
+                                    </div>
+                                    <button type="button" class="artisan-modal-close-x" data-artisan-modal-close="profile" aria-label="Đóng">×</button>
                                 </div>
-                                <a class="button button-dark" href="./trai-nghiem.html">
-                                    Thử đặt lịch trải nghiệm <span aria-hidden="true">↗</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                                <form class="admin-work-form" id="artisan-profile-form">
 
-                <!-- TAB NGHỆ NHÂN 2: ĐƠN ĐẶT SẢN PHẨM -->
-                <section class="me-tab-panel" data-artisan-panel="orders" hidden>
-                    <div class="me-panel-card">
-                        <div class="me-panel-head">
-                            <h2>Quản lý đơn đặt mua sản phẩm</h2>
-                            <p>Tiếp nhận yêu cầu đặt mua sản phẩm thủ công chính gốc trực tiếp từ du khách không qua trung gian.</p>
-                        </div>
-
-                        <div class="me-list" id="artisan-orders-list"></div>
-
-                        <div class="me-empty" id="artisan-orders-empty" hidden>
-                            <div class="me-empty-icon" aria-hidden="true">🏺</div>
-                            <div class="me-empty-text">
-                                <h4>Chưa có đơn đặt mua sản phẩm nào</h4>
-                                <p>Khi du khách nhấn “Đăng ký mua hàng” ở trang Chi tiết sản phẩm, đơn hàng sẽ được chuyển thẳng về đây để nghệ nhân xác nhận.</p>
-                            </div>
-                            <a class="button button-dark" href="./san-pham.html">
-                                Xem danh mục sản phẩm <span aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- TAB NGHỆ NHÂN 3: XƯỞNG NGHỀ & ĐÓN KHÁCH -->
-                <section class="me-tab-panel" data-artisan-panel="workshop" hidden>
-                    <div class="me-panel-card">
-                        <div class="me-panel-head">
-                            <h2>Thông tin xưởng nghề &amp; Lịch đón khách</h2>
-                            <p>Cập nhật trạng thái hoạt động thực tế của xưởng để du khách chủ động sắp xếp lịch trình tham quan.</p>
-                        </div>
-
-                        <form class="support-form" id="artisan-workshop-form">
-                            <div class="artisan-form-grid">
-                                <label class="support-field">
-                                    <span>Nghệ nhân / Cơ sở đang quản lý</span>
-                                    <select id="artisan-select-switcher" class="settings-select" style="width:100%; height:44px;"></select>
+                            <div class="admin-form-grid-2">
+                                <label class="admin-field">
+                                    <span>Họ và tên nghệ nhân</span>
+                                    <input type="text" name="name" id="art-prof-name" class="admin-input" required>
                                 </label>
 
-                                <label class="support-field">
+                                <label class="admin-field">
+                                    <span>Danh hiệu &amp; Số năm gắn bó (Phụ đề)</span>
+                                    <input type="text" name="subtitle" id="art-prof-subtitle" class="admin-input" required>
+                                </label>
+
+                                <label class="admin-field">
+                                    <span>Nghề thủ công truyền thống</span>
+                                    <input type="text" name="craft" id="art-prof-craft" class="admin-input" required>
+                                </label>
+
+                                <label class="admin-field">
+                                    <span>Làng nghề / Địa phương</span>
+                                    <input type="text" name="place" id="art-prof-place" class="admin-input" required>
+                                </label>
+
+                                <label class="admin-field">
                                     <span>Trạng thái đón khách tại xưởng</span>
-                                    <select name="openStatus" id="workshop-open-status" class="settings-select" style="width:100%; height:44px;">
+                                    <select name="openStatus" id="workshop-open-status" class="admin-select">
                                         <option value="Đang mở cửa đón khách">Đang mở cửa đón khách</option>
                                         <option value="Chỉ nhận đoàn đặt lịch trước">Chỉ nhận đoàn đặt lịch trước</option>
                                         <option value="Đang bận mùa vụ / Tạm ngưng đón đoàn">Đang bận mùa vụ / Tạm ngưng đón đoàn</option>
                                     </select>
                                 </label>
 
-                                <label class="support-field">
-                                    <span>Khung giờ đón khách trong ngày</span>
-                                    <input
-                                        type="text"
-                                        name="openHours"
-                                        id="workshop-open-hours"
-                                        value="08:00 – 17:00 (Thứ 2 – Chủ nhật)"
-                                        required
-                                    >
-                                </label>
-
-                                <label class="support-field">
-                                    <span>Số lượng khách tối đa / lượt workshop</span>
-                                    <input
-                                        type="text"
-                                        name="maxGuests"
-                                        id="workshop-max-guests"
-                                        value="Tối đa 15 khách / lượt"
-                                        required
-                                    >
+                                <label class="admin-field">
+                                    <span>Khung giờ mở cửa hằng ngày</span>
+                                    <input type="text" name="openHours" id="workshop-open-hours" class="admin-input" required>
                                 </label>
                             </div>
 
-                            <label class="support-field">
-                                <span>Thông báo / Lưu ý văn hóa gửi tới du khách khi ghé xưởng</span>
-                                <textarea
-                                    name="visitorNote"
-                                    id="workshop-visitor-note"
-                                    rows="4"
-                                    placeholder="Ví dụ: Du khách vui lòng đặt lịch trước 1 ngày để xưởng chuẩn bị nguyên liệu đất sét, giấy dó hoặc khung dệt..."
-                                ></textarea>
+                            <label class="admin-field">
+                                <span>Mô tả ngắn giới thiệu nghệ nhân</span>
+                                <textarea name="description" id="art-prof-desc" rows="2" class="admin-textarea" required></textarea>
                             </label>
 
-                            <div class="support-form-footer">
-                                <p class="support-status-msg" id="workshop-save-msg" aria-live="polite"></p>
-                                <button type="submit" class="button button-dark">
-                                    Lưu thiết lập xưởng nghề
-                                </button>
-                            </div>
-                        </form>
+                            <label class="admin-field">
+                                <span>Hành trình theo nghề &amp; truyền dạy</span>
+                                <textarea name="journey" id="art-prof-journey" rows="4" class="admin-textarea" required></textarea>
+                            </label>
 
-                        <div class="me-sub-block" style="margin-top: 28px;">
-                            <div class="me-sub-header">
-                                <h3>Sản phẩm &amp; Hoạt động đang giới thiệu trên nền tảng</h3>
+                            <label class="admin-field">
+                                <span>Kỹ năng &amp; kinh nghiệm nghề (Mỗi dòng 1 kỹ năng)</span>
+                                <textarea name="skills" id="art-prof-skills" rows="4" class="admin-textarea" required></textarea>
+                            </label>
+
+                            <div class="admin-form-grid-2">
+                                <label class="admin-field">
+                                    <span>Câu nói tâm huyết (Trích dẫn)</span>
+                                    <input type="text" name="quote" id="art-prof-quote" class="admin-input" placeholder="Nhập câu nói tâm đắc về nghề...">
+                                </label>
+
+                                <label class="admin-field">
+                                    <span>Quy mô đón khách tối đa / lượt</span>
+                                    <input type="text" name="maxGuests" id="workshop-max-guests" class="admin-input" required>
+                                </label>
                             </div>
-                            <div class="me-list" id="artisan-own-items"></div>
+
+                            <label class="admin-field">
+                                <span>Hoạt động đón khách &amp; Lưu ý tại xưởng</span>
+                                <textarea name="visitorNote" id="workshop-visitor-note" rows="2" class="admin-textarea"></textarea>
+                            </label>
+
+                                    <div class="admin-form-actions">
+                                        <button type="button" class="admin-btn admin-btn-outline" id="btn-cancel-edit-profile" data-artisan-modal-close="profile">Hủy</button>
+                                        <button type="submit" class="admin-btn admin-btn-primary">Lưu thay đổi hồ sơ</button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- TAB NGHỆ NHÂN 4: ĐÁNH GIÁ TỪ DU KHÁCH -->
-                <section class="me-tab-panel" data-artisan-panel="reviews" hidden>
-                    <div class="me-panel-card">
-                        <div class="me-panel-head">
-                            <h2>Đánh giá &amp; Phản hồi từ du khách</h2>
-                            <p>Lắng nghe cảm nhận của du khách về sản phẩm thủ công và buổi trải nghiệm tại làng nghề.</p>
+                <!-- ==========================================
+                     MỤC 3: QUẢN LÝ SẢN PHẨM VÀ NGHỀ TRUYỀN THỐNG (HIỂN THỊ SẴN + BẤM NÚT SỬA)
+                =========================================== -->
+                <section class="me-tab-panel" data-artisan-panel="products" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>3. Quản lý sản phẩm và nghề truyền thống</h2>
+                                <p>Thông tin chi tiết về sản phẩm thủ công, chất liệu, giá thành và các bước chế tác của xưởng. Nhấn <strong>“Chỉnh sửa sản phẩm”</strong> để cập nhật.</p>
+                            </div>
+                            <button type="button" class="admin-btn admin-btn-primary" id="btn-toggle-edit-product">
+                                ✎ Chỉnh sửa sản phẩm
+                            </button>
                         </div>
 
-                        <div class="artisan-reviews-stack" id="artisan-reviews-list"></div>
+                        <p class="admin-save-msg" id="art-prod-save-msg" aria-live="polite" hidden></p>
+
+                        <!-- CHẾ ĐỘ XEM SẴN DỮ LIỆU SẢN PHẨM TỪ CONTENT-DATA -->
+                        <div id="artisan-product-ReadView"></div>
+
+                        <!-- POPUP CHỈNH SỬA SẢN PHẨM (CHỈ HIỆN KHI BẤM NÚT CHỈNH SỬA) -->
+                        <div class="artisan-edit-modal" id="artisan-product-modal" hidden aria-hidden="true">
+                            <div class="artisan-edit-backdrop" data-artisan-modal-close="product"></div>
+                            <div class="artisan-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="artisan-product-modal-title">
+                                <div class="artisan-edit-dialog-head">
+                                    <div>
+                                        <h3 id="artisan-product-modal-title">Chỉnh sửa sản phẩm &amp; nghề truyền thống</h3>
+                                        <span>Cập nhật giá thành, chất liệu hoặc nội dung giới thiệu sản phẩm</span>
+                                    </div>
+                                    <button type="button" class="artisan-modal-close-x" data-artisan-modal-close="product" aria-label="Đóng">×</button>
+                                </div>
+                                <form class="admin-work-form" id="artisan-product-form">
+
+                            <div class="admin-form-grid-2">
+                                <label class="admin-field">
+                                    <span>Tên sản phẩm thủ công</span>
+                                    <input type="text" name="name" id="art-prod-name" class="admin-input" required>
+                                </label>
+
+                                <label class="admin-field">
+                                    <span>Tên nghề truyền thống</span>
+                                    <input type="text" name="craft" id="art-prod-craft" class="admin-input" required>
+                                </label>
+
+                                <label class="admin-field">
+                                    <span>Chất liệu chế tác</span>
+                                    <input type="text" name="material" id="art-prod-material" class="admin-input" required>
+                                </label>
+
+                                <label class="admin-field">
+                                    <span>Giá thành niêm yết (VNĐ)</span>
+                                    <input type="text" name="price" id="art-prod-price" class="admin-input" required>
+                                </label>
+
+                                <label class="admin-field">
+                                    <span>Nguồn gốc xuất xứ</span>
+                                    <input type="text" name="origin" id="art-prod-origin" class="admin-input" required>
+                                </label>
+
+                                <label class="admin-field">
+                                    <span>Tình trạng cung ứng</span>
+                                    <select name="stockStatus" id="art-prod-status" class="admin-select">
+                                        <option value="Có sẵn tại xưởng & Nhận đặt chế tác">Có sẵn tại xưởng &amp; Nhận đặt chế tác</option>
+                                        <option value="Hàng thủ công đặt trước (Chế tác theo yêu cầu)">Hàng thủ công đặt trước (Chế tác theo yêu cầu)</option>
+                                        <option value="Tạm hết phôi / Đang trong mùa vụ nguyên liệu">Tạm hết phôi / Đang trong mùa vụ nguyên liệu</option>
+                                    </select>
+                                </label>
+                            </div>
+
+                            <label class="admin-field">
+                                <span>Mô tả chi tiết sản phẩm</span>
+                                <textarea name="detail" id="art-prod-detail" rows="3" class="admin-textarea" required></textarea>
+                            </label>
+
+                            <label class="admin-field">
+                                <span>Ý nghĩa văn hóa của sản phẩm &amp; nghề</span>
+                                <textarea name="meaning" id="art-prod-meaning" rows="2" class="admin-textarea" required></textarea>
+                            </label>
+
+                                    <div class="admin-form-actions">
+                                        <button type="button" class="admin-btn admin-btn-outline" id="btn-cancel-edit-product" data-artisan-modal-close="product">Hủy</button>
+                                        <button type="submit" class="admin-btn admin-btn-primary">Lưu thay đổi sản phẩm</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     MỤC 4: QUẢN LÝ HOẠT ĐỘNG TRẢI NGHIỆM (HIỂN THỊ SẴN + BẤM NÚT SỬA)
+                =========================================== -->
+                <section class="me-tab-panel" data-artisan-panel="experiences" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>4. Quản lý hoạt động trải nghiệm làng nghề</h2>
+                                <p>Nội dung chương trình trải nghiệm đang giới thiệu tới du khách. Nhấn <strong>“Chỉnh sửa trải nghiệm”</strong> khi cần thay đổi.</p>
+                            </div>
+                            <button type="button" class="admin-btn admin-btn-primary" id="btn-toggle-edit-experience">
+                                ✎ Chỉnh sửa trải nghiệm
+                            </button>
+                        </div>
+
+                        <p class="admin-save-msg" id="art-exp-save-msg" aria-live="polite" hidden></p>
+
+                        <!-- CHẾ ĐỘ XEM SẴN DỮ LIỆU TRẢI NGHIỆM TỪ CONTENT-DATA -->
+                        <div id="artisan-experience-ReadView"></div>
+
+                        <!-- POPUP CHỈNH SỬA TRẢI NGHIỆM (CHỈ HIỆN KHI BẤM NÚT CHỈNH SỬA) -->
+                        <div class="artisan-edit-modal" id="artisan-experience-modal" hidden aria-hidden="true">
+                            <div class="artisan-edit-backdrop" data-artisan-modal-close="experience"></div>
+                            <div class="artisan-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="artisan-experience-modal-title">
+                                <div class="artisan-edit-dialog-head">
+                                    <div>
+                                        <h3 id="artisan-experience-modal-title">Chỉnh sửa hoạt động trải nghiệm làng nghề</h3>
+                                        <span>Cập nhật thời lượng, chi phí và danh sách hoạt động thực hành</span>
+                                    </div>
+                                    <button type="button" class="artisan-modal-close-x" data-artisan-modal-close="experience" aria-label="Đóng">×</button>
+                                </div>
+                                <form class="admin-work-form" id="artisan-experience-form">
+
+                            <div class="admin-form-grid-2">
+                                <label class="admin-field">
+                                    <span>Tên chương trình trải nghiệm</span>
+                                    <input type="text" name="title" id="art-exp-title" class="admin-input" required>
+                                </label>
+
+                                <label class="admin-field">
+                                    <span>Thời lượng tham gia</span>
+                                    <input type="text" name="duration" id="art-exp-duration" class="admin-input" required>
+                                </label>
+
+                                <label class="admin-field">
+                                    <span>Chi phí / Giá trải nghiệm</span>
+                                    <input type="text" name="price" id="art-exp-price" class="admin-input" required>
+                                </label>
+
+                                <label class="admin-field">
+                                    <span>Địa điểm tổ chức</span>
+                                    <input type="text" name="place" id="art-exp-place" class="admin-input" required>
+                                </label>
+                            </div>
+
+                            <label class="admin-field">
+                                <span>Tóm tắt nội dung trải nghiệm</span>
+                                <textarea name="summary" id="art-exp-summary" rows="2" class="admin-textarea" required></textarea>
+                            </label>
+
+                            <label class="admin-field">
+                                <span>Giới thiệu chi tiết khi đón đoàn</span>
+                                <textarea name="intro" id="art-exp-intro" rows="2" class="admin-textarea" required></textarea>
+                            </label>
+
+                            <label class="admin-field">
+                                <span>Các hoạt động thực hành chính (Mỗi dòng 1 hoạt động)</span>
+                                <textarea name="activities" id="art-exp-activities" rows="4" class="admin-textarea" required></textarea>
+                            </label>
+
+                                    <div class="admin-form-actions">
+                                        <button type="button" class="admin-btn admin-btn-outline" id="btn-cancel-edit-experience" data-artisan-modal-close="experience">Hủy</button>
+                                        <button type="submit" class="admin-btn admin-btn-primary">Lưu thay đổi trải nghiệm</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     MỤC 5: XEM DANH SÁCH SẢN PHẨM ĐĂNG KÝ MUA (NÚT THAO TÁC TRÊN 1 HÀNG NGANG GỌN ĐẸP)
+                =========================================== -->
+                <section class="me-tab-panel" data-artisan-panel="orders" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>5. Danh sách sản phẩm khách đăng ký mua</h2>
+                                <p>Tiếp nhận thông tin khách đặt hàng, xác nhận đơn hoặc chuyển sang trạng thái đang chế tác.</p>
+                            </div>
+                            <div class="admin-filter-inline">
+                                <input type="search" id="artisan-order-search" class="admin-input" placeholder="Tìm tên khách, SĐT, địa chỉ...">
+                                <select id="artisan-order-status-filter" class="admin-select">
+                                    <option value="all">Tất cả trạng thái</option>
+                                    <option value="pending">Chờ xác nhận</option>
+                                    <option value="approved">Đã xác nhận / Đang chế tác</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="admin-sub-box">
+                            <div class="admin-table-wrap">
+                                <table class="admin-table admin-table-orders">
+                                    <thead>
+                                        <tr>
+                                            <th>Khách đặt mua &amp; Liên hệ</th>
+                                            <th>Sản phẩm</th>
+                                            <th>Số lượng &amp; Đơn giá</th>
+                                            <th>Địa chỉ nhận hàng</th>
+                                            <th>Ghi chú</th>
+                                            <th>Trạng thái</th>
+                                            <th class="col-actions">Thao tác xử lý</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="artisan-orders-list"></tbody>
+                                </table>
+                            </div>
+                            <div class="admin-empty-row" id="artisan-orders-empty" hidden>
+                                Chưa có đơn đặt mua sản phẩm nào tại xưởng của bạn.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     MỤC 6: XEM DANH SÁCH ĐĂNG KÝ TRẢI NGHIỆM (NÚT THAO TÁC TRÊN 1 HÀNG NGANG GỌN ĐẸP)
+                =========================================== -->
+                <section class="me-tab-panel" data-artisan-panel="bookings" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>6. Danh sách đăng ký trải nghiệm làng nghề</h2>
+                                <p>Theo dõi ngày hẹn, số lượng người tham gia và duyệt lịch đón đoàn tại xưởng của bạn.</p>
+                            </div>
+                            <div class="admin-filter-inline">
+                                <input type="search" id="artisan-booking-search" class="admin-input" placeholder="Tìm tên đoàn, SĐT, ngày...">
+                                <select id="artisan-booking-status-filter" class="admin-select">
+                                    <option value="all">Tất cả trạng thái</option>
+                                    <option value="pending">Chờ duyệt lịch</option>
+                                    <option value="approved">Đã duyệt lịch</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="admin-sub-box">
+                            <div class="admin-table-wrap">
+                                <table class="admin-table admin-table-bookings">
+                                    <thead>
+                                        <tr>
+                                            <th>Người đăng ký &amp; Liên hệ</th>
+                                            <th>Chương trình trải nghiệm</th>
+                                            <th>Ngày tham gia</th>
+                                            <th>Quy mô đoàn</th>
+                                            <th>Ghi chú</th>
+                                            <th>Trạng thái</th>
+                                            <th class="col-actions">Thao tác xử lý</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="artisan-bookings-list"></tbody>
+                                </table>
+                            </div>
+                            <div class="admin-empty-row" id="artisan-bookings-empty" hidden>
+                                Chưa có lịch đăng ký trải nghiệm nào tại xưởng của bạn.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     MỤC 7: BÌNH LUẬN VÀ ĐÁNH GIÁ (CHIA 2 BẢNG CUỘN RIÊNG + LỌC NHANH + MẪU CÂU TRẢ LỜI NHANH)
+                =========================================== -->
+                <section class="me-tab-panel" data-artisan-panel="reviews" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>7. Bình luận và đánh giá từ du khách</h2>
+                                <p>Theo dõi nhận xét của du khách theo từng nhóm sản phẩm và chuyến trải nghiệm, lọc nhanh bình luận chưa trả lời hoặc chọn mẫu lời cảm ơn nhanh.</p>
+                            </div>
+                            <div class="admin-filter-inline">
+                                <input type="search" id="artisan-review-search" class="admin-input" placeholder="Tìm tên du khách, nội dung...">
+                                <select id="artisan-review-filter" class="admin-select">
+                                    <option value="all">Tất cả bình luận</option>
+                                    <option value="unreplied">Chưa phản hồi</option>
+                                    <option value="replied">Đã phản hồi</option>
+                                </select>
+                                <span class="admin-badge is-ok" id="artisan-overview-review-badge">0 bình luận</span>
+                            </div>
+                        </div>
+
+                        <!-- 7.1. ĐÁNH GIÁ VỀ SẢN PHẨM THỦ CÔNG -->
+                        <div class="admin-sub-box">
+                            <div class="admin-sub-head">
+                                <h3>Đánh giá về sản phẩm thủ công của xưởng</h3>
+                                <span id="artisan-prod-reviews-badge">0 đánh giá</span>
+                            </div>
+                            <div class="admin-table-wrap admin-table-scroll">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Du khách</th>
+                                            <th>Sản phẩm</th>
+                                            <th>Điểm</th>
+                                            <th>Nội dung bình luận &amp; Phản hồi đã gửi</th>
+                                            <th>Gửi / Cập nhật phản hồi của nghệ nhân</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="artisan-product-reviews-list"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 7.2. ĐÁNH GIÁ VỀ HOẠT ĐỘNG TRẢI NGHIỆM LÀNG NGHỀ -->
+                        <div class="admin-sub-box" style="margin-top: 18px;">
+                            <div class="admin-sub-head">
+                                <h3>Đánh giá về hoạt động trải nghiệm tại xưởng</h3>
+                                <span id="artisan-exp-reviews-badge">0 đánh giá</span>
+                            </div>
+                            <div class="admin-table-wrap admin-table-scroll">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Du khách</th>
+                                            <th>Chuyến trải nghiệm</th>
+                                            <th>Điểm</th>
+                                            <th>Nội dung bình luận &amp; Phản hồi đã gửi</th>
+                                            <th>Gửi / Cập nhật phản hồi của nghệ nhân</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="artisan-experience-reviews-list"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     MỤC 8: XUẤT BÁO CÁO (HIỂN THỊ SẴN THỐNG KÊ SẢN PHẨM & TRẢI NGHIỆM + NÚT XUẤT BÁO CÁO Ở CUỐI)
+                =========================================== -->
+                <section class="me-tab-panel" data-artisan-panel="report" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>8. Báo cáo thống kê sản phẩm &amp; hoạt động trải nghiệm</h2>
+                                <p id="artisan-report-subtitle">Số liệu thống kê tự động của xưởng nghệ nhân</p>
+                            </div>
+                            <span class="admin-status-tag is-online">● Đã cập nhật số liệu mới nhất</span>
+                        </div>
+
+                        <!-- 4 THẺ THỐNG KÊ NHANH CỦA XƯỞNG -->
+                        <div class="admin-report-summary-grid" id="artisan-report-summary-cards"></div>
+
+                        <!-- BẢNG THỐNG KÊ CHI TIẾT SẢN PHẨM & CHUYẾN TRẢI NGHIỆM CỦA NGHỆ NHÂN -->
+                        <div class="admin-sub-box" style="margin-top: 18px;">
+                            <div class="admin-sub-head">
+                                <h3>Bảng tổng hợp kết quả hoạt động của xưởng</h3>
+                                <span>Sản phẩm thủ công · Chuyến trải nghiệm · Đánh giá</span>
+                            </div>
+                            <div class="admin-table-wrap">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Hạng mục của xưởng</th>
+                                            <th>Tên gọi &amp; Giá niêm yết</th>
+                                            <th>Lượt đăng ký / Đặt mua</th>
+                                            <th>Đã xác nhận / Đã duyệt</th>
+                                            <th>Đang chờ xử lý</th>
+                                            <th>Điểm đánh giá</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="artisan-report-breakdown-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- BẢN VĂN BẢN BÁO CÁO TỔNG HỢP HIỂN THỊ SẴN -->
+                        <div class="admin-field" style="margin-top: 18px;">
+                            <div class="admin-report-label-row">
+                                <span>Nội dung văn bản báo cáo tổng hợp của xưởng (có thể ghi chú thêm trước khi xuất):</span>
+                                <span class="admin-report-copy-status" id="artisan-report-status" aria-live="polite"></span>
+                            </div>
+                            <textarea id="artisan-report-textarea" class="admin-textarea admin-report-textarea" rows="13"></textarea>
+                        </div>
+
+                        <!-- NÚT XUẤT BÁO CÁO Ở CUỐI TRANG -->
+                        <div class="admin-form-actions artisan-report-footer">
+                            <span class="admin-cell-sub">Báo cáo được xuất dưới dạng văn bản thuần (<code>.txt</code>) hoặc bản in sạch đẹp.</span>
+                            <div class="admin-report-action-btns">
+                                <button type="button" class="admin-btn admin-btn-outline" id="btn-artisan-copy-report">
+                                    📋 Sao chép văn bản
+                                </button>
+                                <button type="button" class="admin-btn admin-btn-outline" id="btn-artisan-print-report">
+                                    🖨️ In báo cáo
+                                </button>
+                                <button type="button" class="admin-btn admin-btn-primary" id="btn-artisan-export-report">
+                                    📊 Xuất báo cáo (.txt)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =================================================
+         GIAO DIỆN 3: QUẢN TRỊ HỆ THỐNG / ADMIN (#admin-dashboard)
+         (THIẾT KẾ DẠNG BẢNG CÔNG VIỆC GỌN GÀNG, TẬP TRUNG VÀO TÁC VỤ QUẢN LÝ)
+    ================================================== -->
+    <section class="me-dashboard-section admin-dashboard-section" id="admin-dashboard" hidden aria-label="Không gian Quản lý hệ thống">
+        <div class="container admin-work-layout">
+
+            <!-- CỘT TRÁI: MENU CÔNG VIỆC QUẢN TRỊ -->
+            <aside class="admin-work-sidebar" aria-label="Danh mục quản trị hệ thống">
+                <div class="admin-work-brand">
+                    <strong>QUẢN TRỊ HỆ THỐNG</strong>
+                    <span>Nghệ nhân Việt · Điều hành</span>
+                </div>
+
+                <nav class="admin-work-nav" role="tablist" aria-orientation="vertical">
+                    <button
+                        class="admin-nav-btn is-active"
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        data-admin-tab="overview"
+                    >
+                        1. Tổng quan &amp; Nhật ký
+                    </button>
+
+                    <button
+                        class="admin-nav-btn"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-admin-tab="orders"
+                    >
+                        2. Đơn hàng &amp; Lịch hẹn
+                    </button>
+
+                    <button
+                        class="admin-nav-btn"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-admin-tab="content"
+                    >
+                        3. Dữ liệu Xưởng &amp; SP
+                    </button>
+
+                    <button
+                        class="admin-nav-btn"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-admin-tab="users"
+                    >
+                        4. Tài khoản &amp; Phân quyền
+                    </button>
+
+                    <button
+                        class="admin-nav-btn"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-admin-tab="reviews"
+                    >
+                        5. Phản hồi &amp; Câu hỏi
+                    </button>
+
+                    <button
+                        class="admin-nav-btn"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-admin-tab="report"
+                    >
+                        6. Xuất báo cáo
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- CỘT PHẢI: VÙNG LÀM VIỆC DẠNG BẢNG (WORKSPACES) -->
+            <div class="admin-work-main">
+
+                <!-- THANH LỌC PHẠM VI XƯỞNG -->
+                <div class="admin-toolbar">
+                    <div class="admin-toolbar-left">
+                        <label for="admin-artist-filter" class="admin-toolbar-label">Phạm vi xưởng:</label>
+                        <select id="admin-artist-filter" class="admin-select" aria-label="Lọc theo nghệ nhân">
+                            <option value="all">Tất cả 9 xưởng nghệ nhân (Toàn hệ thống)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     MODULE 1: TỔNG QUAN (KPIs, TIẾN ĐỘ XƯỞNG & ACTIVITY LOGS)
+                =========================================== -->
+                <section class="me-tab-panel is-active" data-admin-panel="overview">
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>1. Bảng điều khiển tổng quan</h2>
+                                <p>Số liệu thời gian thực tổng hợp từ <code>content-data.js</code> và dữ liệu giao dịch trên trình duyệt.</p>
+                            </div>
+                            <span class="admin-status-tag is-online">● Hệ thống hoạt động bình thường</span>
+                        </div>
+
+                        <!-- 4 CHỈ SỐ KPI NGẮN GỌN -->
+                        <div class="admin-kpi-row">
+                            <div class="admin-kpi-box">
+                                <span class="admin-kpi-title">Xưởng &amp; Nội dung gốc</span>
+                                <strong class="admin-kpi-num" id="admin-stat-artists">9</strong>
+                                <small id="admin-stat-artists-sub">9 sản phẩm · 9 trải nghiệm</small>
+                            </div>
+                            <div class="admin-kpi-box">
+                                <span class="admin-kpi-title">Đơn đặt sản phẩm</span>
+                                <strong class="admin-kpi-num" id="admin-stat-orders">0</strong>
+                                <small id="admin-stat-orders-sub">0 đơn chờ xác nhận</small>
+                            </div>
+                            <div class="admin-kpi-box">
+                                <span class="admin-kpi-title">Lịch hẹn trải nghiệm</span>
+                                <strong class="admin-kpi-num" id="admin-stat-bookings">0</strong>
+                                <small id="admin-stat-bookings-sub">0 lịch chờ duyệt</small>
+                            </div>
+                            <div class="admin-kpi-box">
+                                <span class="admin-kpi-title">Phản hồi &amp; Câu hỏi</span>
+                                <strong class="admin-kpi-num" id="admin-stat-feedback">0</strong>
+                                <small id="admin-stat-feedback-sub">0 đánh giá · 0 câu hỏi</small>
+                            </div>
+                        </div>
+
+                        <!-- LƯỚI 2 CỘT: BẢNG TÌNH TRẠNG 9 XƯỞNG + NHẬT KÝ HOẠT ĐỘNG GẦN ĐÂY -->
+                        <div class="admin-overview-grid">
+                            <div class="admin-sub-box">
+                                <div class="admin-sub-head">
+                                    <h3>Thống kê hoạt động theo từng xưởng</h3>
+                                    <span>Đơn hàng · Lịch hẹn · Trạng thái</span>
+                                </div>
+                                <div class="admin-table-wrap">
+                                    <table class="admin-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Mã</th>
+                                                <th>Xưởng nghệ nhân</th>
+                                                <th>Địa phương</th>
+                                                <th>Đơn SP</th>
+                                                <th>Lịch hẹn</th>
+                                                <th>Trạng thái đón khách</th>
+                                                <th>Thao tác</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-workshops-list"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="admin-sub-box">
+                                <div class="admin-sub-head">
+                                    <h3>Nhật ký hoạt động nghiệp vụ</h3>
+                                    <button type="button" class="admin-link-btn" id="admin-clear-logs-btn">Xóa nhật ký</button>
+                                </div>
+                                <ul class="admin-log-list" id="admin-activity-logs"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     MODULE 2: QUẢN LÝ ĐƠN HÀNG & LỊCH ĐĂNG KÝ TRẢI NGHIỆM
+                =========================================== -->
+                <section class="me-tab-panel" data-admin-panel="orders" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>2. Quản lý giao dịch: Đơn đặt hàng &amp; Lịch trải nghiệm</h2>
+                                <p>Tra cứu thông tin khách đặt, cập nhật trạng thái xử lý hoặc xóa giao dịch trùng lặp.</p>
+                            </div>
+                            <div class="admin-filter-inline">
+                                <input type="search" id="admin-tx-search" class="admin-input" placeholder="Tìm tên khách, SĐT, tên SP...">
+                                <select id="admin-tx-status" class="admin-select">
+                                    <option value="all">Tất cả trạng thái</option>
+                                    <option value="pending">Chờ xử lý / Chờ duyệt</option>
+                                    <option value="approved">Đã xác nhận / Đang chế tác</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- BẢNG 2.1: ĐƠN ĐẶT MUA SẢN PHẨM -->
+                        <div class="admin-sub-box">
+                            <div class="admin-sub-head">
+                                <h3>Danh sách đơn đặt sản phẩm thủ công</h3>
+                            </div>
+                            <div class="admin-table-wrap">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Khách hàng &amp; Liên hệ</th>
+                                            <th>Sản phẩm đặt mua</th>
+                                            <th>Xưởng phụ trách</th>
+                                            <th>SL &amp; Giá tham khảo</th>
+                                            <th>Địa chỉ nhận &amp; Ghi chú</th>
+                                            <th>Trạng thái</th>
+                                            <th>Xử lý</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-orders-list"></tbody>
+                                </table>
+                            </div>
+                            <div class="admin-empty-row" id="admin-orders-empty" hidden>
+                                Chưa có đơn đặt mua sản phẩm nào khớp bộ lọc hiện tại.
+                            </div>
+                        </div>
+
+                        <!-- BẢNG 2.2: LỊCH ĐĂNG KÝ TRẢI NGHIỆM -->
+                        <div class="admin-sub-box" style="margin-top: 20px;">
+                            <div class="admin-sub-head">
+                                <h3>Danh sách lịch đăng ký trải nghiệm làng nghề</h3>
+                            </div>
+                            <div class="admin-table-wrap">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Người đăng ký &amp; Liên hệ</th>
+                                            <th>Hoạt động trải nghiệm</th>
+                                            <th>Nghệ nhân hướng dẫn</th>
+                                            <th>Ngày hẹn &amp; Số khách</th>
+                                            <th>Chi phí tham khảo &amp; Ghi chú</th>
+                                            <th>Trạng thái</th>
+                                            <th>Xử lý</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-bookings-list"></tbody>
+                                </table>
+                            </div>
+                            <div class="admin-empty-row" id="admin-bookings-empty" hidden>
+                                Chưa có lịch đăng ký trải nghiệm nào khớp bộ lọc.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     MODULE 3: QUẢN LÝ NỘI DUNG / DỮ LIỆU CHÍNH (9 XƯỞNG, SẢN PHẨM, TRẢI NGHIỆM)
+                =========================================== -->
+                <section class="me-tab-panel" data-admin-panel="content" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>3. Quản lý dữ liệu Xưởng nghề, Sản phẩm &amp; Trải nghiệm</h2>
+                                <p>Cập nhật trực tiếp trạng thái đón khách, khung giờ mở cửa và kiểm tra bảng giá niêm yết của 9 làng nghề.</p>
+                            </div>
+                        </div>
+
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nghệ nhân &amp; Làng nghề</th>
+                                        <th>Sản phẩm &amp; Giá thành</th>
+                                        <th>Trải nghiệm &amp; Giá vé</th>
+                                        <th>Trạng thái đón khách</th>
+                                        <th>Khung giờ mở cửa</th>
+                                        <th>Lưu nhanh</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-content-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     MODULE 4: QUẢN LÝ NGƯỜI DÙNG & PHÂN QUYỀN (RBAC)
+                =========================================== -->
+                <section class="me-tab-panel" data-admin-panel="users" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>4. Quản lý tài khoản &amp; Phân quyền</h2>
+                                <p>Danh sách tài khoản Quản trị viên, 9 Nghệ nhân phụ trách xưởng và Du khách đã tương tác trên hệ thống.</p>
+                            </div>
+                            <div class="admin-filter-inline">
+                                <select id="admin-user-role-filter" class="admin-select">
+                                    <option value="all">Tất cả vai trò</option>
+                                    <option value="admin">Quản lý (Admin)</option>
+                                    <option value="artisan">Nghệ nhân (9 xưởng)</option>
+                                    <option value="tourist">Du khách</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- FORM THÊM TÀI KHOẢN NHANH -->
+                        <form class="admin-inline-form" id="admin-add-user-form">
+                            <input type="text" name="name" class="admin-input" placeholder="Họ và tên tài khoản..." required>
+                            <input type="email" name="email" class="admin-input" placeholder="Email đăng nhập..." required>
+                            <input type="tel" name="phone" class="admin-input" placeholder="Số điện thoại...">
+                            <select name="role" class="admin-select">
+                                <option value="tourist">Vai trò: Du khách</option>
+                                <option value="artisan">Vai trò: Nghệ nhân</option>
+                                <option value="admin">Vai trò: Quản lý (Admin)</option>
+                            </select>
+                            <button type="submit" class="admin-btn admin-btn-primary">+ Thêm tài khoản</button>
+                        </form>
+
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Họ và tên</th>
+                                        <th>Email &amp; Điện thoại</th>
+                                        <th>Nhóm quyền</th>
+                                        <th>Đơn vị / Hoạt động</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     MODULE 5: KIỂM DUYỆT ĐÁNH GIÁ & CÂU HỎI TỪ DU KHÁCH
+                =========================================== -->
+                <section class="me-tab-panel" data-admin-panel="reviews" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>5. Kiểm duyệt Đánh giá &amp; Câu hỏi từ du khách</h2>
+                                <p>Giám sát chất lượng phản hồi của các xưởng nghề, tạm ẩn hoặc xóa bình luận vi phạm và xử lý câu hỏi chung từ du khách.</p>
+                            </div>
+                            <div class="admin-filter-inline">
+                                <input type="search" id="admin-review-search" class="admin-input" placeholder="Tìm tên khách, nội dung...">
+                                <select id="admin-review-filter" class="admin-select">
+                                    <option value="all">Tất cả đánh giá</option>
+                                    <option value="unreplied">Chờ nghệ nhân phản hồi</option>
+                                    <option value="replied">Nghệ nhân đã phản hồi</option>
+                                    <option value="hidden">Đang tạm ẩn</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 5.1. CÂU HỎI TỪ DU KHÁCH -->
+                        <div class="admin-sub-box">
+                            <div class="admin-sub-head">
+                                <h3>Danh sách câu hỏi gửi từ du khách</h3>
+                                <a href="./thong-tin-chi-tiet.html" class="admin-link-btn">Mở trang Gửi câu hỏi ↗</a>
+                            </div>
+                            <div id="admin-questions-list"></div>
+                        </div>
+
+                        <!-- 5.2. BẢNG ĐÁNH GIÁ SẢN PHẨM THỦ CÔNG (CÓ CUỘN DỌC GỌN GÀNG) -->
+                        <div class="admin-sub-box" style="margin-top: 18px;">
+                            <div class="admin-sub-head">
+                                <h3>Đánh giá sản phẩm thủ công</h3>
+                                <span id="admin-prod-reviews-count">0 đánh giá</span>
+                            </div>
+                            <div class="admin-table-wrap admin-table-scroll">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Khách đánh giá</th>
+                                            <th>Sản phẩm &amp; Xưởng</th>
+                                            <th>Điểm</th>
+                                            <th>Nội dung nhận xét &amp; Phản hồi từ nghệ nhân</th>
+                                            <th>Trạng thái</th>
+                                            <th class="col-actions">Kiểm duyệt</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-product-reviews-list"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 5.3. BẢNG ĐÁNH GIÁ HOẠT ĐỘNG TRẢI NGHIỆM (CÓ CUỘN DỌC GỌN GÀNG) -->
+                        <div class="admin-sub-box" style="margin-top: 18px;">
+                            <div class="admin-sub-head">
+                                <h3>Đánh giá hoạt động trải nghiệm làng nghề</h3>
+                                <span id="admin-exp-reviews-count">0 đánh giá</span>
+                            </div>
+                            <div class="admin-table-wrap admin-table-scroll">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Khách đánh giá</th>
+                                            <th>Chuyến trải nghiệm &amp; Xưởng</th>
+                                            <th>Điểm</th>
+                                            <th>Nội dung nhận xét &amp; Phản hồi từ nghệ nhân</th>
+                                            <th>Trạng thái</th>
+                                            <th class="col-actions">Kiểm duyệt</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-experience-reviews-list"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     MODULE 6: XUẤT BÁO CÁO TỔNG HỢP HỆ THỐNG (ĐÃ BỎ BẢNG TRÙNG LẶP VỚI TỔNG QUAN)
+                =========================================== -->
+                <section class="me-tab-panel" data-admin-panel="report" hidden>
+                    <div class="admin-panel-box">
+                        <div class="admin-panel-header">
+                            <div>
+                                <h2>6. Xuất báo cáo tổng hợp hoạt động hệ thống</h2>
+                                <p id="admin-report-subtitle">Tổng hợp thời gian thực theo phạm vi xưởng đang chọn</p>
+                            </div>
+                            <span class="admin-status-tag is-online">● Đã đồng bộ số liệu mới nhất</span>
+                        </div>
+
+                        <!-- 4 THẺ THỐNG KÊ TỔNG HỢP ĐẦU BÁO CÁO -->
+                        <div class="admin-report-summary-grid" id="admin-report-summary-cards"></div>
+
+                        <!-- NỘI DUNG VĂN BẢN BÁO CÁO HIỂN THỊ SẴN -->
+                        <div class="admin-field" style="margin-top: 18px;">
+                            <div class="admin-report-label-row">
+                                <span>Nội dung văn bản báo cáo tổng hợp (có thể chỉnh sửa hoặc ghi chú thêm trước khi xuất):</span>
+                                <span class="admin-report-copy-status" id="admin-report-copy-status" aria-live="polite"></span>
+                            </div>
+                            <textarea id="admin-report-textarea" class="admin-textarea admin-report-textarea" rows="14"></textarea>
+                        </div>
+
+                        <!-- NÚT XUẤT BÁO CÁO Ở CUỐI TRANG -->
+                        <div class="admin-form-actions artisan-report-footer">
+                            <span class="admin-cell-sub">Báo cáo được tổng hợp theo phạm vi xưởng đang chọn và xuất ra văn bản thuần (<code>.txt</code>) hoặc bản in.</span>
+                            <div class="admin-report-action-btns">
+                                <button type="button" class="admin-btn admin-btn-outline" id="btn-copy-report-text">
+                                    📋 Sao chép văn bản
+                                </button>
+                                <button type="button" class="admin-btn admin-btn-outline" id="btn-print-report">
+                                    🖨️ In / Lưu PDF
+                                </button>
+                                <button type="button" class="admin-btn admin-btn-primary" id="btn-download-report-txt">
+                                    📊 Xuất báo cáo (.txt)
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -925,8 +1884,10 @@
     </div>
 </div>
 
+
+
 <!-- =====================================================
-     POPUP ĐĂNG NHẬP / ĐĂNG KÝ (CÓ CHỌN VAI TRÒ DU KHÁCH / NGHỆ NHÂN)
+     POPUP ĐĂNG NHẬP / ĐĂNG KÝ (3 VAI TRÒ: DU KHÁCH / NGHỆ NHÂN / QUẢN LÝ)
 ===================================================== -->
 <div class="auth-modal" id="auth-modal" hidden aria-hidden="true">
 
@@ -948,7 +1909,7 @@
 
             <div>
                 <strong>Nghệ nhân Việt</strong>
-                <small>Hệ thống tài khoản Du khách &amp; Nghệ nhân</small>
+                <small>Hệ thống Du khách · Nghệ nhân · Quản lý</small>
             </div>
         </div>
 
@@ -958,24 +1919,28 @@
             <h2 id="auth-dialog-title">Đăng nhập</h2>
 
             <form class="auth-form" id="demo-login-form">
-                <!-- CHỌN VAI TRÒ ĐĂNG NHẬP -->
+                <!-- CHỌN 1 TRONG 3 VAI TRÒ ĐĂNG NHẬP -->
                 <div class="auth-role-field">
                     <span>Bạn đăng nhập với vai trò:</span>
-                    <div class="auth-role-tabs" role="radiogroup" aria-label="Chọn vai trò đăng nhập">
+                    <div class="auth-role-tabs auth-role-tabs-3" role="radiogroup" aria-label="Chọn vai trò đăng nhập">
                         <label class="auth-role-option is-selected">
                             <input type="radio" name="role" value="tourist" checked>
                             <span>🧳 Du khách</span>
                         </label>
                         <label class="auth-role-option">
                             <input type="radio" name="role" value="artisan">
-                            <span>🏺 Nghệ nhân làng nghề</span>
+                            <span>🏺 Nghệ nhân</span>
+                        </label>
+                        <label class="auth-role-option">
+                            <input type="radio" name="role" value="admin">
+                            <span>🛡️ Quản lý</span>
                         </label>
                     </div>
                 </div>
 
                 <!-- CHỌN HỒ SƠ NGHỆ NHÂN (CHỈ HIỆN KHI CHỌN VAI TRÒ NGHỆ NHÂN) -->
                 <label id="login-artisan-picker-wrap" hidden>
-                    <span>Chọn hồ sơ Nghệ nhân quản lý (Demo):</span>
+                    <span>Chọn hồ sơ Nghệ nhân của bạn:</span>
                     <select name="artistId" id="login-artist-select" class="auth-select"></select>
                 </label>
 
@@ -1011,14 +1976,18 @@
                 <!-- CHỌN VAI TRÒ ĐĂNG KÝ -->
                 <div class="auth-role-field">
                     <span>Loại tài khoản đăng ký:</span>
-                    <div class="auth-role-tabs" role="radiogroup" aria-label="Chọn vai trò đăng ký">
+                    <div class="auth-role-tabs auth-role-tabs-3" role="radiogroup" aria-label="Chọn vai trò đăng ký">
                         <label class="auth-role-option is-selected">
                             <input type="radio" name="role" value="tourist" checked>
                             <span>🧳 Du khách</span>
                         </label>
                         <label class="auth-role-option">
                             <input type="radio" name="role" value="artisan">
-                            <span>🏺 Nghệ nhân làng nghề</span>
+                            <span>🏺 Nghệ nhân</span>
+                        </label>
+                        <label class="auth-role-option">
+                            <input type="radio" name="role" value="admin">
+                            <span>🛡️ Quản lý</span>
                         </label>
                     </div>
                 </div>
@@ -1108,20 +2077,18 @@
             <h3>Thông tin</h3>
             <a href="./trai-nghiem.html">Địa điểm trải nghiệm</a>
             <a href="./thong-tin-chi-tiet.html">Thông tin chi tiết</a>
-            <a href="../index.html#about">Giới thiệu</a>
+            
         </div>
 
         <div class="footer-column footer-contact">
             <h3>Kết nối</h3>
             <a href="mailto:hello@nghenhanviet.example">hello@nghenhanviet.example</a>
-            <span>Đại học Trà Vinh</span>
-            <span>Trà Vinh, Việt Nam</span>
+
         </div>
 
     </div>
 
     <div class="container footer-bottom">
-        <span>© 2026 Nghệ nhân Việt. Bản demo phục vụ mục đích học tập.</span>
         <a href="#top">Lên đầu trang ↑</a>
     </div>
 </footer>
