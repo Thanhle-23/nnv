@@ -2148,3 +2148,907 @@ body.modal-open {
         gap: 7px;
     }
 }
+
+/* Hộp giải thích liên hệ đặt chế tác & select trong modal */
+.order-inquiry-box {
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    border: 1px solid #e3d3be;
+    border-left: 3px solid #9c6e49;
+    border-radius: 10px;
+    background: #fffcf7;
+}
+
+.order-inquiry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-bottom: 8px;
+    color: #382921;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.order-inquiry-note {
+    margin: 0;
+    color: #6b5e54;
+    font-size: 12.5px;
+    line-height: 1.65;
+}
+
+.booking-form select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 11px;
+    border: 1px solid #d7ccbd;
+    border-radius: 9px;
+    outline: 0;
+    background: #fffdf8;
+    color: #2d2824;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.booking-form select:focus {
+    border-color: #b5874e;
+    box-shadow: 0 0 0 2px rgba(181, 135, 78, .12);
+}
+
+/* =========================================================
+   10. ĐỒNG BỘ PHONG CÁCH HIỆN ĐẠI KẾT HỢP TRUYỀN THỐNG (NỀN TRẮNG)
+       + CỤM 3 ẢNH XẾP CHỒNG KÈM LIGHTBOX 5 ẢNH + DẢI QUY TRÌNH NÂU TRẦM
+========================================================= */
+
+body {
+    background: #ffffff;
+    color: #26211d;
+}
+
+/* Dải mảnh dưới Hero Video */
+.product-meta-bar {
+    border-bottom: 1px solid #ece7df;
+    background: #ffffff;
+}
+
+.product-meta-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 15px 0;
+}
+
+.product-meta-bar .breadcrumb {
+    padding: 0;
+    gap: 9px;
+    font-size: 13px;
+    color: #7b726a;
+}
+
+.product-meta-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #5b524a;
+}
+
+.meta-craft-tag {
+    color: #7b726a;
+    font-weight: 500;
+}
+
+.meta-sep {
+    color: #cfc6ba;
+}
+
+.meta-star {
+    color: #241c17;
+    font-weight: 700;
+}
+
+.meta-count {
+    color: #857b72;
+    font-size: 12.5px;
+}
+
+/* Không gian chính nền trắng */
+.product-editorial-main {
+    padding: 54px 0 96px;
+    background: #ffffff;
+}
+
+.product-editorial-main .product-middle-row {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(32px, 4.5vw, 64px);
+}
+
+/* Cột trái: phẳng, không khung nền kem, dùng đường kẻ mảnh */
+.product-editorial-main .product-info-col {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.product-editorial-main .product-price-banner {
+    padding: 0 0 18px;
+    margin-bottom: 6px;
+    border: 0;
+    border-bottom: 1px solid #ece7df;
+    border-radius: 0;
+    background: transparent;
+}
+
+.product-editorial-main .product-price-label {
+    color: #a6763f;
+    letter-spacing: 1.3px;
+}
+
+.product-editorial-main .product-price-value {
+    color: #1f1915;
+    font: 700 clamp(20px, 2vw, 25px)/1.3 "DM Sans", Arial, sans-serif;
+    letter-spacing: -0.3px;
+}
+
+.product-editorial-main .product-facts > div {
+    padding: 13px 0;
+    border-bottom: 1px solid #ece7df;
+}
+
+.product-editorial-main .product-facts dt {
+    color: #9b6e42;
+}
+
+.product-editorial-main .product-facts dd {
+    color: #463d36;
+    font-size: 14px;
+}
+
+/* Hàng nút bo tròn hiện đại đồng bộ trang Nghệ nhân */
+.product-editorial-main .product-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.product-editorial-main .product-action-button,
+.product-editorial-main .product-favorite-button,
+.product-editorial-main .product-share-btn,
+.button-modern-primary,
+.button-modern-ghost {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.product-editorial-main .product-action-order,
+.button-modern-primary {
+    border: 1px solid #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.product-editorial-main .product-action-order span,
+.button-modern-primary span {
+    color: #e4c18c;
+}
+
+.product-editorial-main .product-action-order:hover,
+.button-modern-primary:hover {
+    border-color: #a12228;
+    background: #a12228;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.product-editorial-main .product-action-primary,
+.button-modern-ghost,
+.product-editorial-main .product-share-btn {
+    border: 1px solid #d8d1c7;
+    background: #ffffff;
+    color: #1f1915;
+}
+
+.product-editorial-main .product-action-primary span,
+.button-modern-ghost span {
+    color: #8c7b6b;
+}
+
+.product-editorial-main .product-action-primary:hover,
+.button-modern-ghost:hover,
+.product-editorial-main .product-share-btn:hover {
+    border-color: #1f1915;
+    background: #faf8f4;
+    color: #1f1915;
+    transform: translateY(-1px);
+}
+
+.product-editorial-main .product-favorite-button {
+    border: 1px solid #d8d1c7;
+    background: #ffffff;
+    color: #1f1915;
+}
+
+.product-editorial-main .product-favorite-button:hover {
+    border-color: #a12228;
+    background: #fff5f5;
+    color: #a12228;
+    transform: translateY(-1px);
+}
+
+.product-editorial-main .product-favorite-button.is-favorite {
+    border-color: #a12228;
+    background: #a12228;
+    color: #ffffff;
+}
+
+/* Cột phải: Cụm 3 ảnh xếp chồng viền trắng + nhãn "+2 ảnh" mở Lightbox */
+.product-collage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    gap: 0;
+    align-items: center;
+    padding: 4px 0;
+}
+
+.product-collage-main {
+    position: relative;
+    z-index: 2;
+    padding: 0;
+    margin: 24px -34px 24px 0;
+    aspect-ratio: 3 / 3.9;
+    border: 8px solid #ffffff;
+    border-radius: 20px;
+    background: #f5f2ed;
+    box-shadow: 0 18px 42px rgba(24, 18, 13, 0.14);
+    overflow: hidden;
+}
+
+.product-collage-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.product-collage-main:hover img {
+    transform: scale(1.03);
+}
+
+.product-collage-stack {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    height: 100%;
+}
+
+.product-collage-tile {
+    position: relative;
+    padding: 0;
+    border: 0;
+    aspect-ratio: 1 / 0.94;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f5f2ed;
+    box-shadow: 0 10px 26px rgba(24, 18, 13, 0.08);
+}
+
+.product-collage-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.product-collage-tile:hover img {
+    transform: scale(1.04);
+}
+
+.collage-more-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: rgba(24, 18, 13, 0.56);
+    color: #ffffff;
+    backdrop-filter: blur(2px);
+    transition: background 0.22s ease;
+}
+
+.product-collage-tile:hover .collage-more-overlay {
+    background: rgba(24, 18, 13, 0.68);
+}
+
+.collage-more-overlay strong {
+    font: 600 22px/1.2 "Playfair Display", Georgia, serif;
+    letter-spacing: 0.4px;
+}
+
+.collage-more-overlay small {
+    font-size: 11.5px;
+    color: rgba(255, 248, 236, 0.9);
+}
+
+.product-collage-hint {
+    margin: 2px 0 0;
+    color: #8a7f75;
+    font-size: 12px;
+    text-align: right;
+}
+
+/* LIGHTBOX XEM ĐỦ 5 ẢNH SẢN PHẨM */
+.product-lightbox[hidden] {
+    display: none;
+}
+
+.product-lightbox {
+    position: fixed;
+    z-index: 1200;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.product-lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 14, 11, 0.88);
+    backdrop-filter: blur(6px);
+}
+
+.product-lightbox-stage {
+    position: relative;
+    z-index: 2;
+    width: min(980px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(24, 18, 14, 0.72);
+    color: #ffffff;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.lightbox-close:hover {
+    background: #a12228;
+    border-color: #a12228;
+}
+
+.lightbox-figure {
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.lightbox-figure img {
+    max-height: 70vh;
+    max-width: 100%;
+    border-radius: 12px;
+    object-fit: contain;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-caption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #f3eadc;
+    font-size: 13.5px;
+}
+
+.lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 50%;
+    background: rgba(24, 18, 14, 0.72);
+    color: #ffffff;
+    font-size: 28px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+}
+
+.lightbox-nav.is-prev { left: 22px; }
+.lightbox-nav.is-next { right: 22px; }
+
+.lightbox-nav:hover {
+    background: #a12228;
+    border-color: #a12228;
+}
+
+.lightbox-thumbs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lightbox-thumb-btn {
+    padding: 0;
+    width: 68px;
+    height: 46px;
+    border: 2px solid transparent;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #2b231d;
+    opacity: 0.6;
+    transition: opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.lightbox-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lightbox-thumb-btn:hover,
+.lightbox-thumb-btn.is-active {
+    opacity: 1;
+    border-color: #d6a96d;
+}
+
+/* =========================================================
+   DẢI NỀN NÂU GỤ TRẦM TOÀN CHIỀU NGANG: QUY TRÌNH CHẾ TÁC
+========================================================= */
+.product-process-band {
+    margin-top: 72px;
+    padding: 68px 0 74px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(181, 124, 58, 0.14), transparent 55%),
+        #221a14;
+    color: #f4ead8;
+}
+
+.product-process-band[hidden] {
+    display: none;
+}
+
+.process-band-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.process-band-emblem {
+    color: #b57c3a;
+    margin-bottom: 14px;
+}
+
+.process-band-kicker {
+    margin: 0 0 8px;
+    color: #c99b5b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.process-band-title {
+    margin: 0;
+    color: #f6ecd9;
+    font: 600 clamp(26px, 2.8vw, 38px)/1.22 "Playfair Display", Georgia, serif;
+}
+
+.product-process-band .process-step-card {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.product-process-band .process-step-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.product-process-band .process-step-media {
+    border: 1px solid rgba(201, 155, 91, 0.28);
+    border-radius: 12px;
+    background: #2f251e;
+}
+
+.process-step-num-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.product-process-band .process-step-num {
+    position: static;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #c99b5b;
+    font: 500 22px/1 "Playfair Display", Georgia, serif;
+    backdrop-filter: none;
+}
+
+.process-step-arrow {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201, 155, 91, 0.65), rgba(201, 155, 91, 0.12));
+}
+
+.product-process-band .process-step-card:last-child .process-step-arrow {
+    display: none;
+}
+
+.product-process-band .process-step-body {
+    padding: 10px 0 0;
+}
+
+.product-process-band .process-step-card h3 {
+    color: #f7eedc;
+    font-size: 18px;
+}
+
+.product-process-band .process-step-card p {
+    color: rgba(244, 234, 216, 0.78);
+    font-size: 13.5px;
+}
+
+/* Thông số quy cách & Hướng dẫn bảo quản phẳng trên nền trắng */
+.product-editorial-main .product-care-section {
+    margin-top: 68px;
+}
+
+.product-editorial-main .product-care-grid {
+    gap: 44px;
+}
+
+.product-editorial-main .product-care-card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.product-editorial-main .product-care-card + .product-care-card {
+    padding-left: 44px;
+    border-left: 1px solid #ece7df;
+}
+
+.product-editorial-main .product-care-card h3 {
+    margin: 0 0 16px;
+    color: #1f1915;
+    font-size: 24px;
+}
+
+.product-editorial-main .product-care-list li::before {
+    content: "◆";
+    font-size: 8px;
+    top: 3px;
+    color: #b57c3a;
+}
+
+/* Kết nối Nghệ nhân phẳng, thanh lịch trên nền trắng */
+.product-editorial-main .product-artisan-connect {
+    margin-top: 56px;
+    padding: 32px 0;
+    border-top: 1px solid #ece7df;
+    border-bottom: 1px solid #ece7df;
+}
+
+.product-editorial-main .artisan-connect-card {
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    gap: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.product-editorial-main .artisan-connect-avatar {
+    width: 84px;
+    height: 84px;
+    border: 2px solid #d4b486;
+}
+
+.product-editorial-main .artisan-connect-actions {
+    flex-direction: row;
+    min-width: auto;
+}
+
+/* Đánh giá sản phẩm & Sản phẩm khác trên nền trắng */
+.product-editorial-main .product-reviews-section {
+    margin-top: 56px;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.product-editorial-main .review-card {
+    border: 1px solid #ece7df;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.product-editorial-main .review-write-btn {
+    border-radius: 999px;
+    border-color: #1f1915;
+    background: #1f1915;
+    padding: 0 20px;
+}
+
+.product-editorial-main .review-write-btn:hover {
+    border-color: #a12228;
+    background: #a12228;
+}
+
+.product-editorial-main .related-product-card {
+    border: 1px solid #ece7df;
+    background: #ffffff;
+}
+
+@media (max-width: 1020px) {
+    .product-editorial-main .product-care-card + .product-care-card {
+        padding-left: 0;
+        padding-top: 28px;
+        border-left: 0;
+        border-top: 1px solid #ece7df;
+    }
+
+    .product-editorial-main .artisan-connect-card {
+        grid-template-columns: 76px minmax(0, 1fr);
+    }
+
+    .product-editorial-main .artisan-connect-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 760px) {
+    .product-editorial-main {
+        padding: 34px 0 72px;
+    }
+
+    .product-collage {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .product-collage-main {
+        margin: 0;
+        border-width: 0;
+        aspect-ratio: 4 / 3;
+    }
+
+    .product-collage-stack {
+        grid-template-rows: auto;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .product-collage-tile {
+        aspect-ratio: 16 / 11;
+    }
+
+    .product-collage-hint {
+        text-align: left;
+    }
+
+    .product-process-band {
+        margin-top: 48px;
+        padding: 48px 0 54px;
+    }
+
+    .lightbox-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .lightbox-nav.is-prev { left: 10px; }
+    .lightbox-nav.is-next { right: 10px; }
+}
+
+/* =========================================================
+   11. ĐỒNG BỘ POPUP LIÊN HỆ ĐẶT SẢN PHẨM & POPUP ĐÁNH GIÁ
+       (NỀN TRẮNG TINH #FFFFFF + VIỀN MẢNH + VÀNG ĐỒNG + NÚT VIÊN THUỐC)
+========================================================= */
+.booking-modal-backdrop {
+    background: rgba(18, 14, 11, 0.68);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.booking-dialog {
+    padding: 34px 36px 28px;
+    border: 1px solid #e6e0d6;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 24px 68px rgba(18, 14, 11, 0.22);
+}
+
+.booking-close {
+    top: 18px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e2dbd1;
+    background: #ffffff;
+    color: #1f1915;
+    font-size: 22px;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.booking-close:hover {
+    border-color: #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+}
+
+.form-kicker {
+    margin: 0 0 8px;
+    color: #9a6528;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.booking-dialog h2 {
+    color: #171412;
+    font: 600 clamp(26px, 2.8vw, 34px)/1.18 "Playfair Display", Georgia, serif;
+    letter-spacing: -0.3px;
+}
+
+.booking-experience-name {
+    margin: 8px 0 20px;
+    color: #6b625a;
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+
+.order-inquiry-box {
+    margin: 0 0 22px;
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid #ece7df;
+    border-bottom: 1px solid #ece7df;
+    border-radius: 0;
+    background: transparent;
+}
+
+.order-inquiry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin-bottom: 8px;
+    color: #171412;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+#order-price-meta {
+    color: #171412;
+}
+
+.order-inquiry-note {
+    margin: 0;
+    color: #7c7268;
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.booking-form-grid {
+    gap: 16px;
+}
+
+.booking-form label {
+    gap: 7px;
+    color: #241e1a;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #dcd6cc;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f1915;
+    font-size: 13.5px;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.booking-form input::placeholder,
+.booking-form textarea::placeholder {
+    color: #968c82;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    border-color: #b57c3a;
+    box-shadow: 0 0 0 3px rgba(181, 124, 58, 0.14);
+}
+
+.booking-form-actions {
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #ece7df;
+}
+
+.booking-dialog .button {
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.booking-dialog .button-dark {
+    border: 1px solid #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+}
+
+.booking-dialog .button-dark:hover {
+    border-color: #a12228;
+    background: #a12228;
+    color: #ffffff;
+}
+
+.booking-dialog .button-secondary {
+    border: 1px solid #d8d1c7;
+    background: #ffffff;
+    color: #1f1915;
+}
+
+.booking-dialog .button-secondary:hover {
+    border-color: #1f1915;
+    background: #faf8f4;
+    color: #1f1915;
+}
+
+@media (max-width: 760px) {
+    .booking-dialog {
+        padding: 26px 20px 22px;
+    }
+}

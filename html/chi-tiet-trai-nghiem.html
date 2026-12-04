@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Chi tiết hoạt động trải nghiệm làng nghề cùng nghệ nhân tại Nghệ nhân Việt.">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#ffffff">
 <title>Chi tiết trải nghiệm | Nghệ nhân Việt</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,15 +84,20 @@ onclick="if (history.length > 1) { history.back(); } else { window.location.href
 
 <main id="main">
 
-<nav class="breadcrumb container" aria-label="Đường dẫn trang">
-<a href="../index.html">Trang chủ</a>
-<span aria-hidden="true">›</span>
-<a href="./trai-nghiem.html">Trải nghiệm</a>
-<span aria-hidden="true">›</span>
-<span aria-current="page">Chi tiết trải nghiệm</span>
-</nav>
+<div class="exp-meta-bar">
+  <div class="container exp-meta-bar-inner">
+    <nav class="breadcrumb" aria-label="Đường dẫn trang">
+      <a href="../index.html">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <a href="./trai-nghiem.html">Trải nghiệm</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Chi tiết trải nghiệm</span>
+    </nav>
+    <div class="exp-meta-rating" id="exp-meta-rating" aria-label="Đánh giá trải nghiệm"></div>
+  </div>
+</div>
 
-<section class="section-pad">
+<section class="section-pad exp-editorial-main">
 <div class="container">
 
 <!-- =====================================================
@@ -167,13 +172,25 @@ referrerpolicy="no-referrer-when-downgrade"
 
 </div>
 
+</div>
+
 <!-- =====================================================
-     TẦNG 2.5: LỊCH TRÌNH DỰ KIẾN & BAO GỒM / LƯU Ý CHUẨN BỊ
+     DẢI NỀN NÂU GỤ TRẦM TOÀN CHIỀU NGANG: LỊCH TRÌNH DỰ KIẾN TẠI XƯỞNG
+===================================================== -->
+<section
+class="exp-itinerary-band"
+id="experience-itinerary-band"
+aria-label="Lịch trình dự kiến tại xưởng"
+></section>
+
+<div class="container">
+<!-- =====================================================
+     CHI PHÍ BAO GỒM & THỜI ĐIỂM LÝ TƯỞNG / LƯU Ý CHUẨN BỊ (NỀN TRẮNG)
 ===================================================== -->
 <section
 class="experience-details-section"
 id="experience-details-section"
-aria-label="Lịch trình dự kiến và thông tin chuẩn bị"
+aria-label="Chi phí bao gồm và lưu ý chuẩn bị"
 ></section>
 
 <!-- =====================================================
@@ -242,13 +259,24 @@ data-booking-close
 ×
 </button>
 
-<p class="form-kicker">TRẢI NGHIỆM VĂN HÓA</p>
+<p class="form-kicker">ĐẶT LỊCH HẸN TRỰC TIẾP VỚI XƯỞNG NGHỆ NHÂN</p>
 
 <h2 id="booking-modal-title">
-Đăng ký trải nghiệm
+Đặt lịch trải nghiệm
 </h2>
 
 <p class="booking-experience-name" id="booking-experience-name"></p>
+
+<div class="booking-inquiry-box" id="booking-experience-summary">
+  <div class="booking-inquiry-meta">
+    <span id="booking-artisan-meta">Nghệ nhân hướng dẫn: Đang cập nhật</span>
+    <span id="booking-price-meta">Chi phí tham khảo: Liên hệ tại xưởng</span>
+  </div>
+  <p class="booking-inquiry-status" id="booking-workshop-meta"></p>
+  <p class="booking-inquiry-note">
+    Đây là yêu cầu đặt lịch tham quan – trải nghiệm trực tiếp, chưa phát sinh thanh toán trước. Nghệ nhân sẽ xác nhận khung giờ đón đoàn và hướng dẫn chuẩn bị trước khi bạn đến xưởng.
+  </p>
+</div>
 
 <form class="booking-form" id="booking-form">
 
@@ -277,18 +305,18 @@ required
 </label>
 
 <label>
-<span>Số điện thoại</span>
+<span>Số điện thoại / Zalo</span>
 <input
 type="tel"
 name="phone"
 autocomplete="tel"
-placeholder="Số điện thoại"
+placeholder="Số điện thoại liên hệ"
 required
 >
 </label>
 
 <label>
-<span>Ngày muốn tham gia</span>
+<span>Ngày dự kiến tham gia</span>
 <input
 type="date"
 name="date"
@@ -297,7 +325,16 @@ required
 </label>
 
 <label>
-<span>Số người</span>
+<span>Khung giờ mong muốn</span>
+<select name="timeSlot">
+  <option value="Buổi sáng (08:30 – 11:30)">Buổi sáng (08:30 – 11:30)</option>
+  <option value="Buổi chiều (14:00 – 17:00)">Buổi chiều (14:00 – 17:00)</option>
+  <option value="Linh hoạt theo lịch xưởng">Linh hoạt theo lịch xưởng</option>
+</select>
+</label>
+
+<label>
+<span>Số người tham gia</span>
 <input
 type="number"
 name="people"
@@ -308,12 +345,30 @@ required
 >
 </label>
 
+<label>
+<span>Hình thức trải nghiệm</span>
+<select name="visitType">
+  <option value="Tham quan & tự tay thực hành nghề">Tham quan &amp; tự tay thực hành nghề</option>
+  <option value="Tham quan tìm hiểu & trò chuyện cùng nghệ nhân">Tham quan tìm hiểu &amp; trò chuyện cùng nghệ nhân</option>
+  <option value="Đi theo đoàn / nhóm học tập">Đi theo đoàn / nhóm học tập</option>
+</select>
+</label>
+
+<label>
+<span>Kênh liên hệ ưu tiên</span>
+<select name="contactChannel">
+  <option value="Gọi điện / Zalo qua SĐT">Gọi điện / Zalo qua SĐT</option>
+  <option value="Trao đổi qua Email">Trao đổi qua Email</option>
+  <option value="Xác nhận trực tiếp trên website">Xác nhận trực tiếp trên website</option>
+</select>
+</label>
+
 <label class="booking-note-field">
-<span>Ghi chú</span>
+<span>Ghi chú &amp; yêu cầu cho nghệ nhân</span>
 <textarea
 name="note"
-rows="4"
-placeholder="Ghi chú thêm (không bắt buộc)"
+rows="3"
+placeholder="Ví dụ: có trẻ em hoặc người lớn tuổi đi cùng, muốn chuẩn bị thêm phôi thực hành hay câu hỏi trước chuyến đi..."
 ></textarea>
 </label>
 
@@ -334,7 +389,7 @@ Hủy
 class="button button-dark"
 type="submit"
 >
-Hoàn thành đăng ký
+Gửi yêu cầu đặt lịch
 <span aria-hidden="true">↗</span>
 </button>
 </div>
@@ -478,16 +533,12 @@ Hoàn thành
 <div class="footer-column footer-contact">
 <h3>Kết nối</h3>
 <a href="mailto:hello@nghenhanviet.example">hello@nghenhanviet.example</a>
-<span>Đại học Trà Vinh</span>
-<span>Trà Vinh, Việt Nam</span>
-</div>
 
 </div>
 
-<div class="container footer-bottom">
-<span>© 2026 Nghệ nhân Việt. Bản demo phục vụ mục đích học tập.</span>
-<a href="#top">Lên đầu trang ↑</a>
 </div>
+
+
 </footer>
 
 <button class="back-to-top" type="button" aria-label="Lên đầu trang">↑</button>

@@ -473,7 +473,7 @@ button {
 }
 
 .me-top-bar {
-    padding: 34px 0 26px;
+    padding: 3px 0 2px;
 }
 
 .me-top-bar-inner {
@@ -2868,5 +2868,1462 @@ body.auth-modal-open {
     .history-search-box {
         max-width: none;
         width: 100%;
+    }
+}
+
+/* =========================================================
+   14. PHONG CÁCH TRUYỀN THỐNG VIỆT & THẺ LỊCH SỬ GỌN + VÉ TRẢI NGHIỆM / PHIẾU ĐẶT CHẾ TÁC
+========================================================= */
+
+/* Ẩn vĩnh viễn khối tương thích cũ để không bao giờ lộ số 1/1 ở lề trái */
+#me-summary {
+    display: none !important;
+}
+
+/* Không khí giấy dó ấm áp toàn trang Tôi */
+body {
+    background-color: #faf6ee;
+    background-image:
+        radial-gradient(circle at 12% 8%, rgba(201, 155, 91, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(161, 34, 40, 0.045), transparent 32%),
+        linear-gradient(180deg, #fcf9f2 0%, #f8f3e8 100%);
+}
+
+/* Đường ngăn cách họa tiết truyền thống dưới thanh Xin chào */
+.me-top-bar {
+    padding: 20px 0 4px;
+}
+
+.heritage-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 16px 0 18px;
+    color: #b57c3a;
+}
+
+.heritage-divider-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d9c3a3 18%, #d9c3a3 82%, transparent);
+}
+
+.heritage-divider-emblem {
+    flex: 0 0 auto;
+    opacity: 0.9;
+}
+
+/* Nâng chất truyền thống cho menu trái & khung nội dung phải */
+.me-menu-btn {
+    border-color: #e4d8c5;
+    background: #fffdf8;
+}
+
+.me-menu-btn.is-active {
+    background: linear-gradient(135deg, #a12228 0%, #861b20 100%);
+    border-color: #7d171c;
+    box-shadow:
+        inset 0 0 0 1px rgba(242, 211, 162, 0.35),
+        0 10px 22px rgba(134, 27, 32, 0.2);
+}
+
+.me-panel-card {
+    position: relative;
+    border: 1px solid #e5d8c5;
+    border-top: 3px solid #a12228;
+    background: #fffdf9;
+    box-shadow:
+        0 12px 32px rgba(46, 33, 21, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.me-panel-card::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+    border-top: 1.5px solid #d4b486;
+    border-right: 1.5px solid #d4b486;
+    border-top-right-radius: 6px;
+    pointer-events: none;
+}
+
+.me-panel-card::before {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 18px;
+    height: 18px;
+    border-bottom: 1.5px solid #d4b486;
+    border-left: 1.5px solid #d4b486;
+    border-bottom-left-radius: 6px;
+    pointer-events: none;
+}
+
+.me-sub-header h3::before {
+    content: "◆";
+    display: inline-block;
+    margin-right: 8px;
+    color: #c99b5b;
+    font-size: 11px;
+    vertical-align: 2px;
+}
+
+.tourist-stat-card {
+    position: relative;
+    border: 1px solid #e5d7c3;
+    border-top: 2px solid #c99b5b;
+    background: linear-gradient(180deg, #fffdf8 0%, #f9f3e7 100%);
+}
+
+.tourist-stat-card:hover {
+    border-color: #a12228;
+    border-top-color: #a12228;
+}
+
+/* =========================================================
+   THẺ LỊCH SỬ GỌN GÀNG (BẤM ĐỂ MỞ VÉ / PHIẾU CHI TIẾT)
+========================================================= */
+.history-compact-card {
+    cursor: pointer;
+    border: 1px solid #e4d6c2;
+    background: #fffdf8;
+    position: relative;
+}
+
+.history-compact-card.is-ticket-card {
+    border-top: 2px solid #b57c3a;
+}
+
+.history-compact-card.is-order-card {
+    border-top: 2px solid #9e2a2f;
+}
+
+.history-compact-card:hover {
+    border-color: #b57c3a;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(61, 41, 24, 0.11);
+}
+
+.history-compact-thumb {
+    position: relative;
+    height: 146px;
+    min-height: 146px;
+}
+
+.history-thumb-code {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 8px;
+    border: 1px solid rgba(235, 206, 162, 0.7);
+    border-radius: 6px;
+    background: rgba(48, 35, 26, 0.86);
+    color: #f9ebd2;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    backdrop-filter: blur(4px);
+}
+
+.history-thumb-reply {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #a12228;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(161, 34, 40, 0.28);
+}
+
+.history-compact-body {
+    padding: 13px 15px 14px;
+    gap: 4px;
+}
+
+.history-compact-body .card-kicker {
+    margin: 0 0 2px;
+    font-size: 9.5px;
+}
+
+.history-compact-body h3 {
+    margin: 0 0 4px;
+    font-size: 16.5px;
+    line-height: 1.28;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.history-compact-summary {
+    margin: 0 0 4px !important;
+    color: #5f5247 !important;
+    font-size: 12.5px !important;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-compact-actions {
+    margin-top: auto;
+    padding-top: 11px;
+    border-top: 1px dashed #eadfce;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.history-open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid #9e2a2f;
+    border-radius: 8px;
+    background: #fdf4f4;
+    color: #9e2a2f;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.history-open-btn:hover {
+    background: #9e2a2f;
+    color: #ffffff;
+}
+
+.history-open-btn.is-ticket {
+    border-color: #9e6a32;
+    background: #fbf4e7;
+    color: #7d4e1f;
+}
+
+.history-open-btn.is-ticket:hover {
+    background: #8c5a27;
+    color: #ffffff;
+}
+
+/* =========================================================
+   POPUP VÉ TRẢI NGHIỆM LÀNG NGHỀ & PHIẾU ĐẶT CHẾ TÁC
+========================================================= */
+body.heritage-modal-open {
+    overflow: hidden;
+}
+
+.heritage-detail-modal {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.heritage-detail-modal[hidden] {
+    display: none;
+}
+
+.heritage-detail-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(31, 22, 16, 0.62);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.heritage-detail-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(860px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 26px;
+    border: 1px solid #dfd0b8;
+    border-radius: 20px;
+    background: #faf5eb;
+    box-shadow: 0 28px 80px rgba(22, 15, 10, 0.34);
+    animation: authDialogOpen 0.22s ease both;
+}
+
+.heritage-detail-close {
+    position: absolute;
+    z-index: 5;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #d9c7ad;
+    border-radius: 50%;
+    background: #fffcf6;
+    color: #573e32;
+    font-size: 22px;
+    line-height: 1;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.heritage-detail-close:hover {
+    background: #a12228;
+    border-color: #a12228;
+    color: #ffffff;
+}
+
+/* TẤM VÉ TRẢI NGHIỆM LÀNG NGHỀ (KIỂU VÉ GIẤY DÓ CÓ CUỐNG RĂNG CƯA & DẤU TRIỆN) */
+.heritage-ticket {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 235px;
+    border: 1.5px solid #b57c3a;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(214, 174, 114, 0.14), transparent 55%),
+        linear-gradient(135deg, #fffcf5 0%, #f6ecda 100%);
+    box-shadow:
+        0 12px 28px rgba(61, 41, 21, 0.12),
+        inset 0 0 0 4px #faf3e4,
+        inset 0 0 0 5px rgba(181, 124, 58, 0.38);
+    overflow: hidden;
+    color: #2c221b;
+}
+
+.ticket-corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    color: #b57c3a;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.ticket-corner.tl { top: 9px; left: 9px; }
+.ticket-corner.tr { top: 9px; right: 9px; transform: scaleX(-1); }
+.ticket-corner.bl { bottom: 9px; left: 9px; transform: scaleY(-1); }
+.ticket-corner.br { bottom: 9px; right: 9px; transform: scale(-1); }
+
+.ticket-main {
+    position: relative;
+    padding: 24px 26px 22px;
+}
+
+.ticket-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(181, 124, 58, 0.35);
+}
+
+.ticket-brand-eyebrow {
+    color: #8c5a27;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.ticket-nonpay-tag {
+    padding: 3px 9px;
+    border: 1px solid rgba(161, 34, 40, 0.25);
+    border-radius: 999px;
+    background: rgba(161, 34, 40, 0.07);
+    color: #9e2a2f;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ticket-hero-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.ticket-thumb {
+    width: 78px;
+    height: 78px;
+    flex: 0 0 78px;
+    border-radius: 10px;
+    border: 2px solid #d4b486;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(48, 34, 21, 0.14);
+}
+
+.ticket-title-wrap {
+    min-width: 0;
+    flex: 1;
+}
+
+.ticket-title-wrap h2 {
+    margin: 0;
+    color: #2a1e16;
+    font: 700 clamp(20px, 2.3vw, 25px)/1.22 "Playfair Display", Georgia, serif;
+}
+
+.ticket-place-line {
+    margin: 4px 0 0;
+    color: #7d5a3b;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.ticket-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 1px solid rgba(181, 124, 58, 0.28);
+    border-radius: 10px;
+    background: rgba(255, 253, 248, 0.72);
+}
+
+.ticket-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ticket-field.is-full {
+    grid-column: 1 / -1;
+}
+
+.ticket-field span {
+    color: #8c6d50;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+}
+
+.ticket-field strong {
+    color: #2c211a;
+    font-size: 13px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.ticket-field strong.is-price {
+    color: #9e2a2f;
+}
+
+.ticket-note-box {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-left: 3px solid #c99b5b;
+    border-radius: 0 8px 8px 0;
+    background: rgba(248, 239, 224, 0.8);
+    font-size: 12.5px;
+    color: #4a3b30;
+}
+
+.ticket-note-box strong {
+    color: #7a4c23;
+}
+
+/* CON DẤU TRIỆN TRUYỀN THỐNG */
+.heritage-seal {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 112px;
+    padding: 7px 11px;
+    border: 2.5px double #8c5a27;
+    border-radius: 8px;
+    color: #8c5a27;
+    background: rgba(255, 251, 242, 0.85);
+    text-align: center;
+    transform: rotate(-8deg);
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(72, 48, 25, 0.08);
+}
+
+.heritage-seal.is-approved {
+    border-color: #a12228;
+    color: #a12228;
+    background: rgba(255, 246, 246, 0.88);
+}
+
+.heritage-seal strong {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.heritage-seal span {
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+}
+
+/* CUỐNG VÉ BÊN PHẢI VỚI ĐƯỜNG RĂNG CƯA & KHOÉT BÁN NGUYỆT */
+.ticket-stub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 24px 18px 20px;
+    border-left: 2px dashed #c2955d;
+    background: linear-gradient(180deg, #f4e6ce 0%, #efe0c5 100%);
+    text-align: center;
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+    content: "";
+    position: absolute;
+    left: -13px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #faf5eb;
+    border: 1.5px solid #b57c3a;
+    z-index: 3;
+}
+
+.ticket-stub::before { top: -13px; }
+.ticket-stub::after { bottom: -13px; }
+
+.ticket-stub-kicker {
+    color: #845424;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.ticket-stub-code {
+    padding: 5px 12px;
+    border: 1px solid #b57c3a;
+    border-radius: 6px;
+    background: #fffcf5;
+    color: #9e2a2f;
+    font-family: "DM Sans", monospace;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ticket-stub-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: #4f3b2c;
+    font-size: 12px;
+}
+
+.ticket-stub-meta strong {
+    color: #2a1e16;
+    font-size: 13.5px;
+}
+
+.ticket-stub-emblem {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    padding: 8px;
+    border: 1px solid rgba(181, 124, 58, 0.5);
+    border-radius: 10px;
+    background: #fffdf8;
+    color: #573e32;
+}
+
+.ticket-barcode {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 2px;
+    height: 28px;
+    width: 100%;
+    max-width: 150px;
+    opacity: 0.78;
+}
+
+.ticket-barcode i {
+    display: block;
+    background: #3d2c20;
+    border-radius: 1px;
+}
+
+.ticket-stub-foot {
+    margin: 0;
+    color: #775a3e;
+    font-size: 10.5px;
+    line-height: 1.45;
+}
+
+/* PHIẾU ĐẶT CHẾ TÁC SẢN PHẨM (PHONG CÁCH TRUYỀN THỐNG) */
+.heritage-slip {
+    position: relative;
+    padding: 26px 28px 24px;
+    border: 1.5px solid #9e2a2f;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(161, 34, 40, 0.06), transparent 45%),
+        linear-gradient(180deg, #fffdf8 0%, #f8f0e2 100%);
+    box-shadow:
+        0 12px 28px rgba(61, 41, 21, 0.1),
+        inset 0 0 0 4px #faf3e5,
+        inset 0 0 0 5px rgba(158, 42, 47, 0.28);
+    color: #2c221b;
+}
+
+.heritage-slip .ticket-corner {
+    color: #a12228;
+}
+
+/* KHU VỰC TRAO ĐỔI HAI CHIỀU & THANH HÀNH ĐỘNG TRONG MODAL */
+.heritage-exchange-panel {
+    margin-top: 18px;
+    padding: 18px 20px;
+    border: 1px solid #e4d6c2;
+    border-radius: 14px;
+    background: #fffdf9;
+}
+
+.heritage-exchange-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.heritage-exchange-head h3 {
+    margin: 0;
+    color: #2c211a;
+    font: 600 17px/1.3 "Playfair Display", Georgia, serif;
+}
+
+.heritage-exchange-head span {
+    color: #8a735e;
+    font-size: 12px;
+}
+
+.heritage-exchange-empty {
+    margin: 0 0 12px;
+    padding: 10px 13px;
+    border-radius: 9px;
+    background: #f9f4eb;
+    color: #776657;
+    font-size: 13px;
+}
+
+.heritage-reply-bubble {
+    margin-bottom: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.heritage-reply-bubble.is-artisan {
+    border-left: 3px solid #a12228;
+    background: #fdf4f2;
+    color: #3a2520;
+}
+
+.heritage-reply-bubble.is-tourist {
+    border-left: 3px solid #c99b5b;
+    background: #faf5ec;
+    color: #463a30;
+}
+
+.heritage-reply-bubble strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.heritage-reply-bubble.is-artisan strong {
+    color: #9e2a2f;
+}
+
+.heritage-reply-bubble.is-tourist strong {
+    color: #7f5327;
+}
+
+.heritage-modal-reply-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.heritage-modal-reply-form input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 40px;
+    padding: 0 13px;
+    border: 1px solid #d9cbb6;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #2d2824;
+    font-size: 13.5px;
+}
+
+.heritage-modal-reply-form input:focus {
+    border-color: #a12228;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(161, 34, 40, 0.1);
+}
+
+.heritage-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #e7dac7;
+}
+
+.heritage-modal-footer-left,
+.heritage-modal-footer-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 760px) {
+    .heritage-detail-dialog {
+        padding: 16px;
+    }
+
+    .heritage-ticket {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-stub {
+        border-left: 0;
+        border-top: 2px dashed #c2955d;
+        padding: 18px 16px;
+    }
+
+    .ticket-stub::before,
+    .ticket-stub::after {
+        top: -13px;
+        bottom: auto;
+    }
+
+    .ticket-stub::before { left: -13px; }
+    .ticket-stub::after { left: auto; right: -13px; }
+
+    .ticket-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .heritage-seal {
+        position: static;
+        margin-top: 14px;
+        width: fit-content;
+        transform: rotate(-4deg);
+    }
+
+    .heritage-modal-reply-form {
+        flex-direction: column;
+    }
+}
+
+/* Chế độ in: chỉ in tấm vé hoặc phiếu đặt chế tác thật sạch */
+@media print {
+    body.heritage-modal-open > *:not(#history-detail-modal) {
+        display: none !important;
+    }
+
+    .heritage-detail-modal {
+        position: static !important;
+        padding: 0 !important;
+        background: none !important;
+    }
+
+    .heritage-detail-backdrop,
+    .heritage-detail-close,
+    .heritage-exchange-panel,
+    .heritage-modal-footer {
+        display: none !important;
+    }
+
+    .heritage-detail-dialog {
+        max-height: none !important;
+        overflow: visible !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+    }
+}
+
+/* =========================================================
+   15. ĐỒNG BỘ HIỆN ĐẠI KẾT HỢP TRUYỀN THỐNG (NỀN TRẮNG TINH + DẢI SƠN MÀI TỐI + ĐIỂM NHẤN VÀNG ĐỒNG)
+========================================================= */
+body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #241e1a;
+}
+
+.site-header {
+    background: #ffffff;
+    border-bottom: 1px solid #ece7df;
+}
+
+.me-badge {
+    border-color: #ffffff;
+}
+
+.me-page-main {
+    padding-bottom: 84px;
+    background: #ffffff;
+}
+
+/* DẢI CHÀO MỪNG SƠN MÀI TỐI #221A14 */
+.me-top-bar {
+    position: relative;
+    padding: clamp(28px, 3.6vw, 42px) 0 clamp(30px, 3.8vw, 44px);
+    background: #221a14;
+    border-bottom: 1px solid rgba(200, 150, 88, 0.35);
+    color: #f5efe6;
+}
+
+.me-top-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px 32px;
+}
+
+.me-welcome-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+    flex: 1 1 360px;
+}
+
+.me-hero-avatar {
+    flex: 0 0 74px;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    border: 1.5px solid #c89658;
+    background: rgba(255, 255, 255, 0.04);
+    color: #d6a468;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.me-hero-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.me-hero-avatar img[hidden],
+.me-hero-avatar-placeholder[hidden] {
+    display: none;
+}
+
+.me-role-kicker {
+    margin: 0 0 6px;
+    color: #c89658;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.me-welcome-text h1 {
+    color: #ffffff;
+    font: 600 clamp(28px, 3vw, 38px)/1.14 "Playfair Display", Georgia, serif;
+    letter-spacing: -0.4px;
+}
+
+.me-welcome-text p:not(.me-role-kicker) {
+    margin: 6px 0 0;
+    color: #c5bab0;
+    font-size: 13.8px;
+    max-width: 520px;
+}
+
+.me-top-bar-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px 26px;
+}
+
+/* 4 CHỈ SỐ TỔNG QUAN NẰM NGAY TRÊN DẢI SƠN MÀI TỐI */
+.me-hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.me-hero-stats[hidden] {
+    display: none;
+}
+
+.me-hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 4px 20px;
+    border: 0;
+    border-left: 1px solid rgba(200, 150, 88, 0.28);
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.me-hero-stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.me-hero-stat:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.me-hero-stat strong {
+    color: #d6a468;
+    font: 500 28px/1 "Playfair Display", Georgia, serif;
+    letter-spacing: 0.4px;
+}
+
+.me-hero-stat span {
+    color: #ddd4ca;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* NÚT TRONG DẢI SƠN MÀI TỐI */
+.me-top-bar .button {
+    min-height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.me-top-bar .button-outline {
+    border: 1px solid rgba(214, 164, 104, 0.55);
+    background: transparent;
+    color: #f7efe5;
+}
+
+.me-top-bar .button-outline:hover {
+    border-color: #d6a468;
+    background: rgba(214, 164, 104, 0.16);
+    color: #ffffff;
+}
+
+.me-top-bar .button-dark {
+    border: 1px solid #d6a468;
+    background: #d6a468;
+    color: #1f1915;
+}
+
+.me-top-bar .button-dark:hover {
+    border-color: #e2b67e;
+    background: #e2b67e;
+    color: #1f1915;
+}
+
+.me-hero-diamond {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px #ffffff;
+}
+
+/* BỐ CỤC 2 CỘT DU KHÁCH: MENU DỌC KẺ CHỈ MẢNH VÀNG ĐỒNG TRÁI + NỘI DUNG TRẮNG THOÁNG PHẢI */
+#tourist-dashboard.me-dashboard-section {
+    padding-top: clamp(36px, 4.5vw, 52px);
+}
+
+#tourist-dashboard .me-dashboard-layout {
+    grid-template-columns: 228px minmax(0, 1fr);
+    gap: clamp(32px, 4.5vw, 60px);
+    align-items: start;
+}
+
+#tourist-dashboard .me-sidebar {
+    position: sticky;
+    top: 26px;
+    padding-right: 22px;
+    border-right: 1px solid #ebe6df;
+}
+
+#tourist-dashboard .me-sidebar-nav {
+    gap: 4px;
+}
+
+#tourist-dashboard .me-menu-btn {
+    position: relative;
+    justify-content: space-between;
+    min-height: 46px;
+    padding: 10px 14px 10px 16px;
+    border: 0;
+    border-radius: 0 10px 10px 0;
+    background: transparent;
+    color: #6b6057;
+    font-size: 14.5px;
+    font-weight: 500;
+    text-align: left;
+    box-shadow: none;
+    transform: none;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+#tourist-dashboard .me-menu-btn::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 2.5px;
+    border-radius: 2px;
+    background: transparent;
+    transition: background 0.18s ease;
+}
+
+#tourist-dashboard .me-menu-btn:hover {
+    background: #faf7f1;
+    color: #1f1915;
+    transform: none;
+}
+
+#tourist-dashboard .me-menu-btn.is-active {
+    background: #faf5ec;
+    color: #9a6528;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+#tourist-dashboard .me-menu-btn.is-active::before {
+    background: #b57c3a;
+}
+
+#tourist-dashboard .me-nav-count {
+    min-width: 22px;
+    height: 20px;
+    padding: 0 6px;
+    background: #f3ece0;
+    color: #7a562d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#tourist-dashboard .me-menu-btn.is-active .me-nav-count {
+    background: #b57c3a;
+    color: #ffffff;
+}
+
+/* BỎ KHUNG HỘP LỒNG HỘP — NỘI DUNG PHẲNG KẺ CHỈ MẢNH TRÊN NỀN TRẮNG */
+#tourist-dashboard .me-panel-card {
+    padding: 4px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#tourist-dashboard .me-panel-card::before,
+#tourist-dashboard .me-panel-card::after {
+    display: none;
+}
+
+#tourist-dashboard .me-panel-head {
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ebe6df;
+}
+
+#tourist-dashboard .me-panel-head h2 {
+    color: #1f1915;
+    font: 600 clamp(26px, 2.6vw, 34px)/1.18 "Playfair Display", Georgia, serif;
+}
+
+#tourist-dashboard .me-panel-head p {
+    color: #6b6159;
+    font-size: 14px;
+}
+
+/* TAB HỒ SƠ: BẢNG KẺ CHỈ MẢNH KHÔNG VIỀN HỘP */
+#tourist-dashboard .profile-sub-heading {
+    margin: 0 0 8px;
+    color: #1f1915;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#tourist-dashboard .profile-settings-box {
+    border: 0;
+    border-top: 1px solid #ebe6df;
+    border-bottom: 1px solid #ebe6df;
+    border-radius: 0;
+    background: #ffffff;
+}
+
+#tourist-dashboard .profile-row {
+    padding: 20px 4px;
+}
+
+#tourist-dashboard .profile-row + .profile-row {
+    border-top: 1px solid #ebe6df;
+}
+
+#tourist-dashboard .profile-avatar-row {
+    padding: 22px 4px;
+    background: transparent;
+}
+
+#tourist-dashboard .profile-avatar-circle {
+    border: 1px solid #dcc8ac;
+    background: #f8f3ea;
+    color: #9a6528;
+}
+
+#tourist-dashboard .profile-text-btn:hover {
+    background: #faf5ec;
+    color: #9a6528;
+}
+
+/* NÚT & ĐIỂM NHẤN ĐỒNG BỘ TÔNG VÀNG ĐỒNG (#B57C3A / #9A6528) & ĐEN THAN (#1F1915) */
+#tourist-dashboard .profile-edit-btn {
+    min-height: 38px;
+    padding: 0 18px;
+    border: 1px solid #241e1a;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1f1915;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#tourist-dashboard .profile-edit-btn:hover {
+    border-color: #b57c3a;
+    background: #faf6ef;
+    color: #9a6528;
+    box-shadow: none;
+}
+
+#tourist-dashboard .button-dark {
+    border-radius: 999px;
+    border-color: #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+    padding: 0 24px;
+}
+
+#tourist-dashboard .button-dark:hover {
+    border-color: #b57c3a;
+    background: #b57c3a;
+    color: #ffffff;
+}
+
+#tourist-dashboard .button-outline {
+    border-radius: 999px;
+    border-color: #241e1a;
+    background: #ffffff;
+    color: #1f1915;
+}
+
+#tourist-dashboard .button-outline:hover {
+    border-color: #b57c3a;
+    background: #faf6ef;
+    color: #9a6528;
+}
+
+#tourist-dashboard .text-link {
+    color: #9a6528;
+}
+
+#tourist-dashboard .text-link:hover {
+    color: #7c4f1d;
+    border-bottom-color: #b57c3a;
+}
+
+#tourist-dashboard .me-card h3 a:hover,
+#tourist-dashboard .card-link:hover,
+#tourist-dashboard .tourist-review-title-wrap a:hover,
+#tourist-dashboard .support-email-badge a:hover {
+    color: #9a6528;
+}
+
+#tourist-dashboard .me-empty {
+    border: 1px solid #ebe6df;
+    border-radius: 14px;
+    background: #faf9f7;
+}
+
+#tourist-dashboard .me-empty-icon,
+#tourist-dashboard .support-email-icon {
+    background: #f5ede0;
+    color: #9a6528;
+}
+
+#tourist-dashboard .history-pill {
+    border-color: #dcd4c8;
+    background: #ffffff;
+    color: #4f443c;
+}
+
+#tourist-dashboard .history-pill:hover {
+    border-color: #b57c3a;
+    color: #9a6528;
+}
+
+#tourist-dashboard .history-pill.is-active {
+    border-color: #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+}
+
+#tourist-dashboard .history-search-box input {
+    border-radius: 999px;
+    padding: 0 16px;
+}
+
+#tourist-dashboard .history-compact-card.is-order-card,
+#tourist-dashboard .history-compact-card.is-ticket-card {
+    border-top: 2px solid #b57c3a;
+}
+
+#tourist-dashboard .history-thumb-reply {
+    background: #b57c3a;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(181, 124, 58, 0.3);
+}
+
+#tourist-dashboard .history-open-btn,
+#tourist-dashboard .history-open-btn.is-ticket {
+    border-color: #b57c3a;
+    border-radius: 999px;
+    background: #faf5ec;
+    color: #8c5a20;
+}
+
+#tourist-dashboard .history-open-btn:hover,
+#tourist-dashboard .history-open-btn.is-ticket:hover {
+    border-color: #b57c3a;
+    background: #b57c3a;
+    color: #ffffff;
+}
+
+#tourist-dashboard .remove-favorite,
+#tourist-dashboard .remove-product-favorite,
+#tourist-dashboard .remove-experience-favorite,
+#tourist-dashboard .remove-order,
+#tourist-dashboard .remove-booking {
+    border-color: #ddd4c7;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #6b5d50;
+}
+
+#tourist-dashboard .remove-favorite:hover,
+#tourist-dashboard .remove-product-favorite:hover,
+#tourist-dashboard .remove-experience-favorite:hover,
+#tourist-dashboard .remove-order:hover,
+#tourist-dashboard .remove-booking:hover {
+    border-color: #9a6528;
+    background: #9a6528;
+    color: #ffffff;
+}
+
+/* CÔNG TẮC CÀI ĐẶT TÔNG VÀNG ĐỒNG */
+#tourist-dashboard .settings-switch input:checked + .settings-slider {
+    background: #b57c3a;
+}
+
+#tourist-dashboard .settings-list {
+    border: 0;
+    border-top: 1px solid #ebe6df;
+    border-bottom: 1px solid #ebe6df;
+    border-radius: 0;
+}
+
+#tourist-dashboard .settings-item {
+    padding: 20px 4px;
+}
+
+#tourist-dashboard .settings-data-box {
+    border: 1px solid #ebe6df;
+    border-radius: 14px;
+    background: #faf9f7;
+}
+
+#tourist-dashboard .support-contact-box {
+    border: 1px solid #ebe6df;
+    border-radius: 14px;
+    background: #faf9f7;
+}
+
+#tourist-dashboard .support-quick-link {
+    border-radius: 999px;
+    border-color: #dcd4c8;
+    background: #ffffff;
+    color: #3f362f;
+}
+
+#tourist-dashboard .support-quick-link:hover {
+    border-color: #b57c3a;
+    background: #faf6ef;
+    color: #9a6528;
+}
+
+#tourist-dashboard .support-form {
+    border: 1px solid #ebe6df;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+#tourist-dashboard .support-field input,
+#tourist-dashboard .support-field textarea {
+    background: #ffffff;
+    border-color: #dcd4c8;
+}
+
+#tourist-dashboard .tourist-review-card {
+    border: 1px solid #ebe6df;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+/* MODAL CHỈNH SỬA HỒ SƠ ĐỒNG BỘ TÔNG VÀNG ĐỒNG */
+.profile-edit-form input:focus {
+    border-color: #b57c3a;
+    box-shadow: 0 0 0 3px rgba(181, 124, 58, 0.16);
+}
+
+.profile-modal-cancel {
+    border-radius: 999px;
+}
+
+.profile-modal-save {
+    border-radius: 999px;
+    border-color: #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+}
+
+.profile-modal-save:hover {
+    border-color: #b57c3a;
+    background: #b57c3a;
+}
+
+.site-footer {
+    background: #221a14;
+}
+
+@media (max-width: 980px) {
+    .me-top-bar-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    #tourist-dashboard .me-dashboard-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    #tourist-dashboard .me-sidebar {
+        position: static;
+        padding-right: 0;
+        padding-bottom: 12px;
+        border-right: 0;
+        border-bottom: 1px solid #ebe6df;
+    }
+
+    #tourist-dashboard .me-sidebar-nav {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 8px;
+    }
+
+    #tourist-dashboard .me-sidebar-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    #tourist-dashboard .me-menu-btn {
+        flex: 0 0 auto;
+        border-radius: 999px;
+        padding: 8px 16px;
+        min-height: 40px;
+    }
+
+    #tourist-dashboard .me-menu-btn::before {
+        display: none;
+    }
+}
+
+@media (max-width: 680px) {
+    .me-hero-avatar {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+    }
+
+    .me-hero-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 18px;
+        width: 100%;
+    }
+
+    .me-hero-stat {
+        padding: 0;
+        border-left: 0;
     }
 }

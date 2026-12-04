@@ -817,11 +817,11 @@ window.NepVietData = {
     artistId: 5,
 
     album: [
-      '../images/products/hoa-sen-giay-thanh-tien/cover.webp',
-      '../images/nguyenhoa.jpg',
-      '../images/products/hoa-sen-giay-thanh-tien/album-1.jpg',
-      '../images/products/hoa-sen-giay-thanh-tien/album-2.jpg',
-      '../images/products/hoa-sen-giay-thanh-tien/album-3.jpg'
+      '../images/hoagiay0.jpg',
+      '../images/hoagiay1.jpg',
+      '../images/hoagiay2.jpg',
+      '../images/hoagiay3.jpg',
+      '../images/hoagiay4.jpg'
     ],
     video: '../images/hoa.mp4',
 
@@ -898,15 +898,15 @@ window.NepVietData = {
     place: 'Bàu Trúc, Ninh Phước, Khánh Hòa',
     material: 'Nhôm hoặc đồng; trước đây sử dụng bạc ròng',
 
-    image: '../images/products/khay-trau-cham/cover.webp',
+    image: '../images/bac1.jpg',
     artistId: 6,
 
     album: [
-      '../images/products/khay-trau-cham/cover.webp',
-      '../images/tram.jpg',
-      '../images/products/khay-trau-cham/album-1.jpg',
-      '../images/products/khay-trau-cham/album-2.jpg',
-      '../images/products/khay-trau-cham/album-3.jpg'
+      '../images/bac0.jpg',
+      '../images/bac1.jpg',
+      '../images/bac2.jpg',
+      '../images/bac3.jpg',
+      '../images/bac4.jpg'
     ],
     video: '../images/video-san-pham-6.mp4',
 
@@ -978,15 +978,15 @@ window.NepVietData = {
     place: 'Châu Phong, An Giang',
     material: 'Sợi dệt được nhuộm thủ công',
 
-    image: '../images/products/xa-rong-cham/cover.webp',
+    image: '../images/thocam.jpg',
     artistId: 7,
 
     album: [
-      '../images/products/xa-rong-cham/cover.webp',
-      '../images/moha.jpg',
-      '../images/products/xa-rong-cham/album-1.jpg',
-      '../images/products/xa-rong-cham/album-2.jpg',
-      '../images/products/xa-rong-cham/album-3.jpg'
+      '../images/thocam0.jpg',
+      '../images/thocam1.jpg',
+      '../images/thocam2.jpg',
+      '../images/thocam3.jpg',
+      '../images/thocam4.jpg'
     ],
     video: '../images/video-san-pham-7.mp4',
 
@@ -1058,15 +1058,15 @@ window.NepVietData = {
     place: 'Song Lộc, Vĩnh Long',
     material: 'Giấy hoặc vải bồi, sơn và vật liệu trang trí',
 
-    image: '../images/products/mat-na-khmer/cover.webp',
+    image: '../images/macna.jpg',
     artistId: 8,
 
     album: [
-      '../images/products/mat-na-khmer/cover.webp',
-      '../images/phen.jpg',
-      '../images/products/mat-na-khmer/album-1.jpg',
-      '../images/products/mat-na-khmer/album-2.jpg',
-      '../images/products/mat-na-khmer/album-3.jpg'
+      '../images/macna0.jpg',
+      '../images/macna1.jpg',
+      '../images/macna2.jpg',
+      '../images/macna3.jpg',
+      '../images/macna4.jpg'
     ],
     video: '../images/video-san-pham-8.mp4',
 

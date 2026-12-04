@@ -1147,3 +1147,503 @@ button { cursor: pointer; }
     border-color: #382921;
     background: #382921;
 }
+
+/* =========================================================
+   8. ĐỒNG BỘ TẠP CHÍ NỀN TRẮNG + BỐ CỤC 2 TẦNG CÁCH 1
+      + DẢI TRÍCH DẪN NỀN ẢNH TỰ CHUYỂN + KHỐI KẾT HIỆN ĐẠI
+========================================================= */
+
+body,
+.site-header {
+    background: #ffffff;
+}
+
+.site-header {
+    border-bottom: 1px solid #ece7df;
+}
+
+.header-search,
+.header-me {
+    background: #ffffff;
+}
+
+/* Đầu trang kiểu tạp chí văn hóa */
+.story-masthead {
+    padding: 44px 0 0;
+    background: #ffffff;
+    text-align: center;
+}
+
+.story-masthead-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.story-masthead-kicker {
+    margin: 0 0 8px;
+    color: #a6763f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.story-masthead h1 {
+    margin: 0;
+    color: #1f1915;
+    font: 600 clamp(32px, 3.6vw, 48px)/1.15 "Playfair Display", Georgia, serif;
+    letter-spacing: -0.6px;
+}
+
+.story-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px 0 0;
+    border-top: 1px solid #ece7df;
+    border-bottom: 1px solid #ece7df;
+}
+
+.story-filter-tab {
+    position: relative;
+    padding: 0 2px 14px;
+    border: 0;
+    background: transparent;
+    color: #6d635a;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: color 0.18s ease;
+}
+
+.story-filter-tab:hover,
+.story-filter-tab.is-active {
+    color: #1f1915;
+    font-weight: 700;
+}
+
+.story-filter-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: #a12228;
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
+}
+
+.story-filter-tab.is-active::after {
+    transform: scaleX(1);
+}
+
+/* Tầng 1 & Tầng 2 trên nền trắng */
+.story-page-section {
+    padding: 40px 0 72px;
+    background: #ffffff;
+}
+
+.story-newspaper-layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+    gap: 40px;
+}
+
+.story-newspaper-layout.is-single-col {
+    grid-template-columns: 1fr;
+}
+
+.story-section-bar {
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e7dfd4;
+}
+
+.story-col-heading {
+    color: #1f1915;
+    font: 600 13px/1.2 "DM Sans", Arial, sans-serif;
+    letter-spacing: 1.4px;
+}
+
+.story-star {
+    color: #b57c3a;
+    font-size: 10px;
+}
+
+.story-hero-card {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.story-hero-image {
+    padding: 8px;
+    border: 1px solid #e2d5c1;
+    border-radius: 14px;
+    background: #ffffff;
+    aspect-ratio: 16 / 10;
+    max-height: 455px;
+    margin-bottom: 18px;
+}
+
+.story-hero-image img {
+    border-radius: 9px;
+}
+
+.story-col-more {
+    padding-left: 32px;
+    border-left: 1px solid #ece7df;
+}
+
+.story-more-item {
+    grid-template-columns: 122px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #efe9e0;
+}
+
+.story-more-thumb {
+    width: 122px;
+    height: 82px;
+    border-radius: 8px;
+    border: 0;
+}
+
+/* Tầng 2: 3 bài dàn đều toàn chiều ngang */
+.story-sub-tier {
+    margin-top: 56px;
+    padding-top: 44px;
+    border-top: 1px solid #ece7df;
+}
+
+.story-sub-tier[hidden] {
+    display: none;
+}
+
+.story-sub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.story-sub-image {
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    border: 1px solid #ece7df;
+    margin-bottom: 14px;
+}
+
+.story-sub-title {
+    font-size: 20px;
+    line-height: 1.32;
+}
+
+.story-sub-desc {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font-size: 13.8px;
+}
+
+/* =========================================================
+   DẢI TRÍCH DẪN TOÀN CHIỀU NGANG: MỖI CÂU NÓI 1 ẢNH NỀN PHỦ KÍN
+========================================================= */
+.story-quote-banner {
+    position: relative;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #221a14;
+    color: #ffffff;
+    isolation: isolate;
+}
+
+.quote-slides-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.quote-bg-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.85s ease, transform 6.5s ease;
+}
+
+.quote-bg-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.quote-bg-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.quote-bg-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(24, 18, 13, 0.56) 0%,
+        rgba(24, 18, 13, 0.64) 55%,
+        rgba(20, 14, 10, 0.76) 100%
+    );
+}
+
+.quote-banner-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 72px 0 66px;
+}
+
+.quote-banner-emblem {
+    color: #e4c18c;
+    margin-bottom: 14px;
+}
+
+.quote-banner-kicker {
+    margin: 0 0 18px;
+    color: #f0d4a8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.quote-banner-stage {
+    max-width: 860px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.quote-banner-stage.is-fading {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.quote-banner-text {
+    margin: 0;
+    color: #fffaf0;
+    font: italic 500 clamp(23px, 2.7vw, 37px)/1.4 "Playfair Display", Georgia, serif;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.quote-banner-author {
+    margin: 18px 0 0;
+    color: rgba(255, 245, 230, 0.9);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.quote-banner-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.quote-arrow-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 248, 236, 0.4);
+    border-radius: 50%;
+    background: rgba(24, 18, 13, 0.36);
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.quote-arrow-btn:hover {
+    background: #a12228;
+    border-color: #a12228;
+}
+
+.quote-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px;
+}
+
+.quote-dot-btn {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 248, 236, 0.42);
+    transition: width 0.25s ease, background 0.25s ease;
+}
+
+.quote-dot-btn.is-active {
+    width: 24px;
+    background: #e4c18c;
+}
+
+.quote-read-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 18px;
+    margin-left: 6px;
+    border: 1px solid rgba(255, 248, 236, 0.55);
+    border-radius: 999px;
+    background: rgba(24, 18, 13, 0.42);
+    color: #fffaf0;
+    font-size: 12.5px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.quote-read-pill:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #1f1915;
+}
+
+/* =========================================================
+   KHỐI KẾT NỐI TRẢI NGHIỆM CĂN GIỮA TRÊN NỀN TRẮNG
+========================================================= */
+.story-closing-cta {
+    padding: 68px 0 74px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.story-closing-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.story-closing-kicker {
+    margin: 0 0 8px;
+    color: #a6763f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.story-closing-cta h2 {
+    margin: 0;
+    color: #1f1915;
+    font: 600 clamp(26px, 2.8vw, 36px)/1.2 "Playfair Display", Georgia, serif;
+}
+
+.story-closing-desc {
+    max-width: 560px;
+    margin: 12px 0 26px;
+    color: #5b524a;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.story-closing-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.button-pill-primary,
+.button-pill-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.button-pill-primary {
+    border: 1px solid #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+}
+
+.button-pill-primary span {
+    color: #e4c18c;
+}
+
+.button-pill-primary:hover {
+    border-color: #a12228;
+    background: #a12228;
+    transform: translateY(-1px);
+}
+
+.button-pill-ghost {
+    border: 1px solid #d8d1c7;
+    background: #ffffff;
+    color: #1f1915;
+}
+
+.button-pill-ghost:hover {
+    border-color: #1f1915;
+    background: #faf8f4;
+    transform: translateY(-1px);
+}
+
+.story-closing-cta .demo-note {
+    margin: 38px auto 0;
+    padding: 12px 18px;
+    border-left: 0;
+    border-top: 1px solid #ece7df;
+    background: transparent;
+    color: #8c8279;
+    font-size: 12px;
+}
+
+@media (max-width: 1020px) {
+    .story-sub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .story-masthead {
+        padding: 28px 0 0;
+    }
+
+    .story-filter-bar {
+        gap: 6px 16px;
+    }
+
+    .story-sub-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-quote-banner {
+        min-height: 360px;
+    }
+
+    .quote-banner-inner {
+        padding: 52px 0 48px;
+    }
+}

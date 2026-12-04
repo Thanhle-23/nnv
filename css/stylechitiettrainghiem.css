@@ -44,6 +44,7 @@ img {
 
 button,
 input,
+select,
 textarea {
     font: inherit;
 }
@@ -1936,5 +1937,658 @@ body.modal-open {
     .related-experiences-grid,
     .reviews-grid.is-expanded {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Hộp giải thích đặt lịch không thanh toán & select trong modal */
+.booking-inquiry-box {
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    border: 1px solid #e3d3be;
+    border-left: 3px solid #9c6e49;
+    border-radius: 10px;
+    background: #fffcf7;
+}
+
+.booking-inquiry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-bottom: 6px;
+    color: #382921;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.booking-inquiry-status {
+    margin: 0 0 8px;
+    color: #266033;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.booking-inquiry-status:empty {
+    display: none;
+}
+
+.booking-inquiry-note {
+    margin: 0;
+    color: #6b5e54;
+    font-size: 12.5px;
+    line-height: 1.65;
+}
+
+.booking-form select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d7ccbd;
+    border-radius: 9px;
+    outline: 0;
+    background: #fffdf8;
+    color: #2d2824;
+    font-size: 13.5px;
+    font-weight: 400;
+}
+
+.booking-form select:focus {
+    border-color: #b5874e;
+    box-shadow: 0 0 0 2px rgba(181, 135, 78, .12);
+}
+
+/* =========================================================
+   10. ĐỒNG BỘ PHONG CÁCH NỀN TRẮNG HIỆN ĐẠI + DẢI LỊCH TRÌNH NÂU TRẦM
+========================================================= */
+
+body,
+.site-header {
+    background: #ffffff;
+    color: #26211d;
+}
+
+.site-header {
+    border-bottom: 1px solid #ece7df;
+}
+
+.header-search,
+.header-me {
+    background: #ffffff;
+}
+
+/* Dải mảnh dưới header: Breadcrumb trái + Điểm đánh giá phải */
+.exp-meta-bar {
+    border-bottom: 1px solid #ece7df;
+    background: #ffffff;
+}
+
+.exp-meta-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 15px 0;
+}
+
+.exp-meta-bar .breadcrumb {
+    padding: 0;
+    gap: 9px;
+    font-size: 13px;
+    color: #7b726a;
+}
+
+.exp-meta-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #5b524a;
+}
+
+.meta-craft-tag {
+    color: #7b726a;
+    font-weight: 500;
+}
+
+.meta-sep {
+    color: #cfc6ba;
+}
+
+.meta-star {
+    color: #241c17;
+    font-weight: 700;
+}
+
+.meta-count {
+    color: #857b72;
+    font-size: 12.5px;
+}
+
+/* Không gian chính nền trắng */
+.exp-editorial-main {
+    padding: 46px 0 92px;
+    background: #ffffff;
+}
+
+/* Tầng 1: Ảnh viền mảnh vàng đồng + Nội dung phải thoáng mắt */
+.exp-editorial-main .experience-cover-shell {
+    padding: 8px;
+    border: 1px solid #e2d5c1;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 16px 36px rgba(24, 18, 13, 0.06);
+}
+
+.exp-editorial-main .experience-cover-shell img {
+    border-radius: 10px;
+}
+
+.exp-editorial-main .experience-title-box .eyebrow {
+    color: #a6763f;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.exp-editorial-main .experience-title-box h1 {
+    color: #1f1915;
+}
+
+.exp-editorial-main .check-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.exp-editorial-main .check-list li {
+    position: relative;
+    padding: 9px 0 9px 20px;
+    border-bottom: 1px solid #f2ece3;
+}
+
+.exp-editorial-main .check-list li:last-child {
+    border-bottom: 0;
+}
+
+.exp-editorial-main .check-list li::before {
+    content: "◆";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    color: #b57c3a;
+    font-size: 8px;
+}
+
+/* Tầng 2: Thông tin chuyến đi phẳng viền mảnh + Nút bo tròn hiện đại + Bản đồ */
+.exp-editorial-main .experience-middle-row {
+    margin-top: 44px;
+    padding-top: 40px;
+    border-top: 1px solid #ece7df;
+}
+
+.exp-editorial-main .trip-panel-card {
+    padding: 0 0 18px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.exp-editorial-main .trip-panel-card h2 {
+    color: #1f1915;
+}
+
+.exp-editorial-main .trip-facts > div {
+    border-bottom: 1px solid #ece7df;
+}
+
+.exp-editorial-main .trip-facts dt {
+    color: #9b6e42;
+}
+
+.exp-editorial-main .trip-price-dd {
+    color: #1f1915;
+    font-weight: 700;
+}
+
+.exp-editorial-main .experience-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.exp-editorial-main .experience-actions .button,
+.exp-editorial-main .experience-favorite-button,
+.exp-editorial-main .experience-share-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.exp-editorial-main .experience-actions .button-dark {
+    border: 1px solid #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+}
+
+.exp-editorial-main .experience-actions .button-dark span {
+    color: #e4c18c;
+}
+
+.exp-editorial-main .experience-actions .button-dark:hover {
+    border-color: #a12228;
+    background: #a12228;
+    transform: translateY(-1px);
+}
+
+.exp-editorial-main .experience-favorite-button,
+.exp-editorial-main .experience-share-btn {
+    border: 1px solid #d8d1c7;
+    background: #ffffff;
+    color: #1f1915;
+}
+
+.exp-editorial-main .experience-favorite-button:hover {
+    border-color: #a12228;
+    background: #fff5f5;
+    color: #a12228;
+    transform: translateY(-1px);
+}
+
+.exp-editorial-main .experience-favorite-button.is-favorite {
+    border-color: #a12228;
+    background: #a12228;
+    color: #ffffff;
+}
+
+.exp-editorial-main .experience-share-btn:hover {
+    border-color: #1f1915;
+    background: #faf8f4;
+}
+
+.exp-editorial-main .map-frame {
+    border: 1px solid #e2d5c1;
+    border-radius: 14px;
+    box-shadow: 0 10px 26px rgba(24, 18, 13, 0.05);
+}
+
+/* =========================================================
+   DẢI NỀN NÂU GỤ TRẦM TOÀN CHIỀU NGANG: LỊCH TRÌNH DỰ KIẾN TẠI XƯỞNG
+========================================================= */
+.exp-itinerary-band {
+    margin-top: 64px;
+    padding: 64px 0 70px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(181, 124, 58, 0.14), transparent 55%),
+        #221a14;
+    color: #f4ead8;
+}
+
+.exp-itinerary-band[hidden] {
+    display: none;
+}
+
+.itinerary-band-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.itinerary-band-emblem {
+    color: #b57c3a;
+    margin-bottom: 14px;
+}
+
+.itinerary-band-kicker {
+    margin: 0 0 8px;
+    color: #c99b5b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.itinerary-band-title {
+    margin: 0;
+    color: #f6ecd9;
+    font: 600 clamp(26px, 2.8vw, 38px)/1.22 "Playfair Display", Georgia, serif;
+}
+
+.exp-itinerary-band .exp-itinerary-grid {
+    gap: 28px;
+    margin: 0;
+}
+
+.exp-itinerary-band .exp-itinerary-card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.itinerary-step-num-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.exp-itinerary-band .exp-itinerary-num {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #c99b5b;
+    font: 500 24px/1 "Playfair Display", Georgia, serif;
+}
+
+.itinerary-step-arrow {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201, 155, 91, 0.65), rgba(201, 155, 91, 0.12));
+}
+
+.exp-itinerary-band .exp-itinerary-card:last-child .itinerary-step-arrow {
+    display: none;
+}
+
+.exp-itinerary-band .exp-itinerary-card h3 {
+    color: #f7eedc;
+    font-size: 19px;
+}
+
+.exp-itinerary-band .exp-itinerary-card p {
+    color: rgba(244, 234, 216, 0.8);
+    font-size: 13.8px;
+    line-height: 1.72;
+}
+
+/* Khối Chi phí bao gồm & Lưu ý chuẩn bị phẳng trên nền trắng */
+.exp-editorial-main .experience-details-section {
+    margin-top: 64px;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.exp-editorial-main .exp-prep-grid {
+    gap: 44px;
+}
+
+.exp-editorial-main .exp-prep-card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.exp-editorial-main .exp-prep-card + .exp-prep-card {
+    padding-left: 44px;
+    border-left: 1px solid #ece7df;
+}
+
+.exp-editorial-main .exp-prep-card h3 {
+    color: #1f1915;
+    font-size: 24px;
+}
+
+.exp-editorial-main .exp-prep-list li::before {
+    content: "◆";
+    font-size: 8px;
+    top: 3px;
+    color: #b57c3a;
+}
+
+/* Đánh giá, Địa điểm xung quanh & Trải nghiệm khác trên nền trắng */
+.exp-editorial-main .experience-reviews-section {
+    margin-top: 60px;
+    padding-top: 48px;
+    border-top: 1px solid #ece7df;
+}
+
+.exp-editorial-main .review-card {
+    border: 1px solid #ece7df;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.exp-editorial-main .review-write-btn {
+    border-radius: 999px;
+    border-color: #1f1915;
+    background: #1f1915;
+    padding: 0 22px;
+}
+
+.exp-editorial-main .review-write-btn:hover {
+    border-color: #a12228;
+    background: #a12228;
+}
+
+.exp-editorial-main .nearby-icon {
+    color: #b57c3a;
+    font-size: 10px;
+}
+
+.exp-editorial-main .related-exp-card {
+    border: 1px solid #ece7df;
+    background: #ffffff;
+}
+
+@media (max-width: 1020px) {
+    .exp-editorial-main .exp-prep-card + .exp-prep-card {
+        padding-left: 0;
+        padding-top: 28px;
+        border-left: 0;
+        border-top: 1px solid #ece7df;
+    }
+}
+
+@media (max-width: 760px) {
+    .exp-editorial-main {
+        padding: 30px 0 72px;
+    }
+
+    .exp-itinerary-band {
+        margin-top: 44px;
+        padding: 48px 0 54px;
+    }
+}
+
+/* =========================================================
+   11. ĐỒNG BỘ 2 POPUP ĐẶT LỊCH TRẢI NGHIỆM & ĐÁNH GIÁ CỦA BẠN
+       (NỀN TRẮNG TINH #FFFFFF + DẢI KẺ CHỈ MẢNH + NÚT VIÊN THUỐC)
+========================================================= */
+.booking-modal-backdrop {
+    background: rgba(18, 14, 11, 0.68);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.booking-dialog {
+    width: min(700px, 100%);
+    padding: 34px 36px 28px;
+    border: 1px solid #e6e0d6;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 24px 68px rgba(18, 14, 11, 0.22);
+}
+
+.booking-close {
+    top: 18px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e2dbd1;
+    background: #ffffff;
+    color: #1f1915;
+    font-size: 22px;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.booking-close:hover {
+    border-color: #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+}
+
+.form-kicker {
+    margin: 0 0 8px;
+    color: #9a6528;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.booking-dialog h2 {
+    color: #171412;
+    font: 600 clamp(26px, 2.8vw, 34px)/1.18 "Playfair Display", Georgia, serif;
+    letter-spacing: -0.3px;
+}
+
+.booking-experience-name {
+    margin: 8px 0 20px;
+    color: #6b625a;
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+
+/* Dải thông tin phẳng kẻ chỉ mảnh trên – dưới (không khung hộp / không vạch dọc) */
+.booking-inquiry-box {
+    margin: 0 0 22px;
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid #ece7df;
+    border-bottom: 1px solid #ece7df;
+    border-radius: 0;
+    background: transparent;
+}
+
+.booking-inquiry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin-bottom: 6px;
+    color: #171412;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.booking-inquiry-status {
+    margin: 0 0 8px;
+    color: #2f6b3e;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.booking-inquiry-note {
+    margin: 0;
+    color: #7c7268;
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.booking-form-grid {
+    gap: 16px;
+}
+
+.booking-form label {
+    gap: 7px;
+    color: #241e1a;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #dcd6cc;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f1915;
+    font-size: 13.5px;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.booking-form input::placeholder,
+.booking-form textarea::placeholder {
+    color: #968c82;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    border-color: #b57c3a;
+    box-shadow: 0 0 0 3px rgba(181, 124, 58, 0.14);
+}
+
+.form-message {
+    margin: 16px 0 0;
+    padding: 11px 14px;
+    border: 1px solid #e6e0d6;
+    border-radius: 8px;
+    background: #faf9f7;
+    color: #241e1a;
+    font-size: 12.5px;
+}
+
+.booking-form-actions {
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #ece7df;
+}
+
+.booking-dialog .button {
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.booking-dialog .button-dark {
+    border: 1px solid #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+}
+
+.booking-dialog .button-dark span {
+    color: #e4c18c;
+    font-size: 15px;
+}
+
+.booking-dialog .button-dark:hover {
+    border-color: #a12228;
+    background: #a12228;
+    color: #ffffff;
+}
+
+.booking-dialog .button-outline {
+    border: 1px solid #d8d1c7;
+    background: #ffffff;
+    color: #1f1915;
+}
+
+.booking-dialog .button-outline:hover {
+    border-color: #1f1915;
+    background: #faf8f4;
+    color: #1f1915;
+}
+
+@media (max-width: 760px) {
+    .booking-dialog {
+        padding: 26px 20px 22px;
     }
 }

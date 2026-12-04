@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Giới thiệu về website Nghệ nhân Việt, lưu ý ứng xử văn hóa và giải đáp thắc mắc khi khám phá làng nghề.">
-  <meta name="theme-color" content="#fcfaf7">
+  <meta name="theme-color" content="#ffffff">
   <title>Thông tin chi tiết | Nghệ nhân Việt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,433 +80,494 @@
   </button>
 
   <!-- =====================================================
-       MAIN: BỐ CỤC 2 CỘT (MENU TRÁI + NỘI DUNG PHẢI)
+       MAIN: MASTHEAD + THANH TAB NGANG + CÁC DẢI NỘI DUNG
   ===================================================== -->
   <main id="main" class="info-page-main">
 
-    <nav class="breadcrumb container" aria-label="Đường dẫn trang">
-      <a href="../index.html">Trang chủ</a>
-      <span aria-hidden="true">›</span>
-      <span aria-current="page">Thông tin chi tiết</span>
-    </nav>
+    <!-- MASTHEAD TẠP CHÍ -->
+    <section class="info-masthead" aria-labelledby="info-page-title">
+      <div class="container info-masthead-inner">
+    
+        <h1 id="info-page-title">Thông tin chi tiết</h1>
+        <p class="masthead-subtitle">
+          Tìm hiểu về sứ mệnh, văn hóa ứng xử và cách kết nối với di sản và làng nghề Việt Nam.
+        </p>
+      </div>
+    </section>
 
-    <section class="info-dashboard-section" aria-label="Danh mục thông tin chi tiết">
-      <div class="container info-dashboard-layout">
-
-        <!-- CỘT TRÁI: 4 NÚT MENU ĐIỀU HƯỚNG -->
-        <aside class="info-sidebar" aria-label="Menu thông tin chi tiết">
-          <nav class="info-sidebar-nav" role="tablist" aria-orientation="vertical">
-            <button
-              class="info-menu-btn is-active"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              aria-controls="info-panel-about"
-              data-info-tab="about"
-            >
-              Giới thiệu
-            </button>
-
-            <button
-              class="info-menu-btn"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="info-panel-notes"
-              data-info-tab="notes"
-            >
-              Lưu ý văn hóa
-            </button>
-
-            <button
-              class="info-menu-btn"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="info-panel-faq"
-              data-info-tab="faq"
-            >
-              Câu hỏi thường gặp
-            </button>
-
-            <button
-              class="info-menu-btn"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="info-panel-ask"
-              data-info-tab="ask"
-            >
-              Gửi câu hỏi
-            </button>
-          </nav>
-        </aside>
-
-        <!-- CỘT PHẢI: KHUNG NỘI DUNG CHI TIẾT -->
-        <div class="info-content-area">
-
-          <!-- ===============================================
-               TAB 1: GIỚI THIỆU
-          ================================================ -->
-          <section
-            class="info-tab-panel is-active"
-            id="info-panel-about"
-            role="tabpanel"
-            data-info-panel="about"
+    <!-- THANH TAB NGANG KẺ CHỈ MẢNH -->
+    <div class="info-tabs-bar">
+      <div class="container">
+        <nav class="info-tabs-nav" role="tablist" aria-label="Danh mục thông tin chi tiết" aria-orientation="horizontal">
+          <button
+            class="info-menu-btn is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="info-panel-about"
+            data-info-tab="about"
           >
-            <div class="info-panel-card">
+            Giới thiệu
+          </button>
 
-              <!-- PHẦN 1: NGHỆ NHÂN VIỆT LÀ GÌ VÀ CÓ GÌ? -->
-              <div class="about-block">
-                <p class="eyebrow"><span></span>Phần 01 · Giới thiệu chung</p>
-                <h1 id="about-website-title">
-                  Nghệ nhân Việt là gì <em>và có gì?</em>
-                </h1>
-                <div class="about-prose">
-                  <p>
-                    <strong>Nghệ nhân Việt</strong> là không gian văn hóa số giới thiệu các làng nghề thủ công truyền thống gắn với du lịch cộng đồng tại Việt Nam. Website đóng vai trò như một cuốn cẩm nang dẫn đường, giúp du khách tìm hiểu chiều sâu văn hóa bản địa, con người và nếp nghề truyền thống trước cũng như trong suốt hành trình ghé thăm từng vùng đất.
-                  </p>
-                  <p>
-                    Trên hệ thống, người xem có thể khám phá trọn vẹn <a class="about-inline-link" href="./nghe-nhan.html">Hồ sơ nghệ nhân</a> của 9 gương mặt tiêu biểu thuộc 4 cộng đồng dân tộc (Kinh, Mông, Chăm, Khmer) trải dài khắp 8 tỉnh, thành phố ba miền; tìm hiểu <a class="about-inline-link" href="./san-pham.html">Sản phẩm &amp; Quy trình thủ công</a> từ nguyên liệu tự nhiên, thông số đến từng công đoạn chế tác; lắng nghe những <a class="about-inline-link" href="./cau-chuyen-van-hoa.html">Câu chuyện văn hóa</a> ẩn sau mỗi làng nghề; và tra cứu <a class="about-inline-link" href="./trai-nghiem.html">Không gian trải nghiệm</a> thực tế cùng bản đồ vị trí, lịch trình dự kiến, điểm tham quan và ẩm thực lân cận.
-                  </p>
-                </div>
-
-                <!-- 4 CON SỐ TỔNG QUAN -->
-                <div class="about-stats-grid" aria-label="Quy mô nội dung trên Nghệ nhân Việt">
-                  <div class="about-stat-card">
-                    <strong>09</strong>
-                    <span>Nghệ nhân tiêu biểu</span>
-                  </div>
-                  <div class="about-stat-card">
-                    <strong>08</strong>
-                    <span>Tỉnh, thành ba miền</span>
-                  </div>
-                  <div class="about-stat-card">
-                    <strong>04</strong>
-                    <span>Cộng đồng dân tộc</span>
-                  </div>
-                  <div class="about-stat-card">
-                    <strong>09</strong>
-                    <span>Sản phẩm &amp; trải nghiệm</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- PHẦN 2: WEBSITE LÀM ĐƯỢC NHỮNG GÌ? -->
-              <div class="about-block about-block-divider">
-                <p class="eyebrow"><span></span>Phần 02 · Tính năng tương tác</p>
-                <h2 class="about-section-heading">
-                  Website làm được <em>những gì?</em>
-                </h2>
-                <div class="about-prose">
-                  <p>
-                    Bên cạnh việc đọc thông tin, xem video tư liệu và định vị làng nghề trực tiếp trên bản đồ tương tác, website cung cấp hệ thống tra cứu nhanh theo tên nghệ nhân, nghề thủ công, địa phương hoặc sản phẩm. Nhờ đó, du khách dễ dàng theo dõi tình trạng mở cửa của xưởng, lưu lại những nghệ nhân, tác phẩm hay hoạt động yêu thích vào bộ sưu tập cá nhân và gửi câu hỏi khi cần giải đáp thêm.
-                  </p>
-                  <p>
-                    Đặc biệt, mục <a class="about-inline-link" href="./toi.html">Tôi</a> được thiết kế theo mô hình tương tác kết nối <strong>3 vai trò</strong> rõ ràng: <strong>Du khách</strong> có thể gửi yêu cầu đặt lịch trải nghiệm làm nghề tại xưởng, đăng ký mua sản phẩm thủ công và chia sẻ điểm đánh giá, cảm nhận thực tế sau chuyến đi; <strong>Nghệ nhân</strong> sở hữu bảng điều khiển riêng để duyệt lịch hẹn tham quan, xác nhận đơn đặt hàng, cập nhật trạng thái mở cửa đón khách và phản hồi trực tiếp đánh giá của du khách; còn <strong>Quản lý hệ thống</strong> theo dõi tổng quan vận hành, kiểm duyệt đánh giá, tiếp nhận câu hỏi từ du khách và tổng hợp báo cáo số liệu.
-                  </p>
-                </div>
-              </div>
-
-              <!-- PHẦN 3: THÔNG TIN NGƯỜI THỰC HIỆN -->
-              <div class="about-block about-block-divider">
-                <p class="eyebrow"><span></span>Phần 03 · Tác giả &amp; nguồn tư liệu</p>
-                <h2 class="about-section-heading">
-                  Thông tin <em>người thực hiện</em>
-                </h2>
-                <div class="about-prose">
-                  <p>
-                    Website <strong>Nghệ nhân Việt — Di sản &amp; làng nghề</strong> với đề tài <em>“Thiết kế website hỗ trợ nghệ nhân giới thiệu và truyền tải giá trị văn hóa trong du lịch cộng đồng”</em>.
-                  </p>
-                  <p>
-                    Nội dung hồ sơ nghệ nhân, quy trình thủ công và câu chuyện làng nghề trên website được tổng hợp, biên tập từ các nguồn báo chí và tư liệu văn hóa chính thống nhằm phục vụ mục đích học tập, nghiên cứu. Mọi ý kiến đóng góp hoặc trao đổi về đề tài xin vui lòng liên hệ qua địa chỉ email <a class="about-inline-link" href="mailto:hello@nghenhanviet.example">hello@nghenhanviet.example</a>.
-                  </p>
-                </div>
-
-                
-              </div>
-
-            </div>
-          </section>
-
-          <!-- ===============================================
-               TAB 2: LƯU Ý VĂN HÓA
-          ================================================ -->
-          <section
-            class="info-tab-panel"
-            id="info-panel-notes"
-            role="tabpanel"
-            data-info-panel="notes"
-            hidden
+          <button
+            class="info-menu-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="info-panel-notes"
+            data-info-tab="notes"
           >
-            <div class="info-panel-card">
-              <div class="section-intro">
-                <div>
-                  <p class="eyebrow"><span></span> Cùng gìn giữ nét đẹp</p>
-                  <h2 id="guide-title">Bốn nguyên tắc cho <em>chuyến đi ý nghĩa</em></h2>
-                </div>
-                <p>Những lưu ý quan trọng giúp du khách tương tác văn minh, trân trọng lao động thủ công và giữ gìn không gian sinh hoạt chung tại làng nghề.</p>
-              </div>
+            Lưu ý văn hóa
+          </button>
 
-              <div class="guide-grid">
-                <article class="guide-card">
-                  <div class="guide-card-top"><span class="guide-icon" aria-hidden="true">✳</span><span class="guide-number">01</span></div>
-                  <h3>Tôn trọng nghệ nhân</h3>
-                  <ul>
-                    <li>Xin phép trước khi chụp ảnh hoặc quay phim tại xưởng.</li>
-                    <li>Tránh làm gián đoạn quá trình thực hành nghề đòi hỏi sự tập trung.</li>
-                    <li>Tôn trọng không gian làm việc và hướng dẫn của người chủ trì.</li>
-                  </ul>
-                </article>
+          <button
+            class="info-menu-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="info-panel-faq"
+            data-info-tab="faq"
+          >
+            Câu hỏi thường gặp
+          </button>
 
-                <article class="guide-card">
-                  <div class="guide-card-top"><span class="guide-icon" aria-hidden="true">⌂</span><span class="guide-number">02</span></div>
-                  <h3>Tôn trọng văn hóa địa phương</h3>
-                  <ul>
-                    <li>Lựa chọn trang phục lịch sự, phù hợp với không gian văn hóa bản địa.</li>
-                    <li>Giữ thái độ ôn hòa, cởi mở khi trò chuyện và tham quan.</li>
-                    <li>Hỏi trước khi chạm vào hiện vật thờ cúng hoặc công cụ làm nghề.</li>
-                  </ul>
-                </article>
+          <button
+            class="info-menu-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="info-panel-ask"
+            data-info-tab="ask"
+          >
+            Gửi câu hỏi
+          </button>
+        </nav>
+      </div>
+    </div>
 
-                <article class="guide-card">
-                  <div class="guide-card-top"><span class="guide-icon" aria-hidden="true">♧</span><span class="guide-number">03</span></div>
-                  <h3>Gìn giữ môi trường làng nghề</h3>
-                  <ul>
-                    <li>Bỏ rác đúng nơi quy định trong suốt hành trình tham quan.</li>
-                    <li>Hạn chế sử dụng đồ nhựa dùng một lần khi đến làng nghề.</li>
-                    <li>Giữ gìn cảnh quan tự nhiên và không gian sinh hoạt cộng đồng.</li>
-                  </ul>
-                </article>
-
-                <article class="guide-card">
-                  <div class="guide-card-top"><span class="guide-icon" aria-hidden="true">◇</span><span class="guide-number">04</span></div>
-                  <h3>Trân trọng sản phẩm thủ công</h3>
-                  <ul>
-                    <li>Quan sát và nâng niu sản phẩm theo đúng hướng dẫn của nghệ nhân.</li>
-                    <li>Không tự ý cầm hoặc di chuyển các phôi sản phẩm đang chờ khô.</li>
-                    <li>Tìm hiểu câu chuyện, chất liệu và công sức phía sau từng tác phẩm.</li>
-                  </ul>
-                </article>
-              </div>
-
-              <!-- LƯU Ý RIÊNG THEO 4 CỘNG ĐỒNG DÂN TỘC -->
-              <div class="community-notes-block">
-                <div class="community-notes-head">
-                  <p class="eyebrow"><span></span> Ứng xử bản địa</p>
-                  <h3>Lưu ý riêng tại 4 không gian văn hóa cộng đồng</h3>
-                </div>
-                <div class="community-notes-grid">
-                  <article class="community-note-card">
-                    <span class="community-tag">Làng nghề người Kinh</span>
-                    <p>Tránh tự ý chạm vào phôi sơn mài, tranh khắc đang phơi hay khung dệt tơ sen; giữ không gian yên tĩnh khi nghệ nhân đang thao tác tỉ mỉ.</p>
-                  </article>
-                  <article class="community-note-card">
-                    <span class="community-tag">Bản làng người Mông</span>
-                    <p>Hỏi ý kiến chủ nhà trước khi bước vào khu vực bếp, bàn thờ tổ tiên hoặc chụp ảnh cận mặt người dân khi tham quan làng dệt lanh Lùng Tám.</p>
-                  </article>
-                  <article class="community-note-card">
-                    <span class="community-tag">Cộng đồng người Chăm</span>
-                    <p>Lựa chọn trang phục kín đáo, lịch sự khi ghé thánh đường và khu dân cư; xin phép trước khi chạm vào khung dệt thổ cẩm hoặc bộ đồ nghề chạm bạc.</p>
-                  </article>
-                  <article class="community-note-card">
-                    <span class="community-tag">Văn hóa Khmer Nam Bộ</span>
-                    <p>Ăn mặc trang nhã khi vào khuôn viên chùa hoặc xưởng chế tác mão, mặt nạ truyền thống; nâng niu các tác phẩm gắn liền với lễ hội và nghệ thuật sân khấu.</p>
-                  </article>
-                </div>
-              </div>
-
-              <p class="guide-note">
-                Hãy ưu tiên trao đổi với nghệ nhân hoặc người hướng dẫn tại điểm đến khi có điều chưa rõ. Tập quán và quy định tham quan có thể khác nhau giữa từng địa phương.
+    <!-- ===================================================
+         TAB 1: GIỚI THIỆU
+    =================================================== -->
+    <section
+      class="info-tab-panel is-active"
+      id="info-panel-about"
+      role="tabpanel"
+      data-info-panel="about"
+    >
+      <!-- DẢI 1: PHẦN 01 + CỘT CHỈ SỐ KẺ CHỈ MẢNH (NỀN TRẮNG) -->
+      <div class="info-band-white">
+        <div class="container about-overview-grid">
+          <div class="about-overview-copy">
+            <p class="eyebrow">Phần 01 · Giới thiệu chung</p>
+            <h2 class="about-section-heading" id="about-website-title">
+              Nghệ nhân Việt là gì <em>và có gì?</em>
+            </h2>
+            <div class="about-prose">
+              <p>
+                <strong>Nghệ nhân Việt</strong> là không gian văn hóa số giới thiệu các làng nghề thủ công truyền thống gắn với du lịch cộng đồng tại Việt Nam. Website đóng vai trò như một cuốn cẩm nang dẫn đường, giúp du khách tìm hiểu chiều sâu văn hóa bản địa, con người và nếp nghề truyền thống trước cũng như trong suốt hành trình ghé thăm từng vùng đất.
+              </p>
+              <p>
+                Trên hệ thống, người xem có thể khám phá trọn vẹn <a class="about-inline-link" href="./nghe-nhan.html">Hồ sơ nghệ nhân</a> của 9 gương mặt tiêu biểu thuộc 4 cộng đồng dân tộc (Kinh, Mông, Chăm, Khmer) trải dài khắp 8 tỉnh, thành phố ba miền; tìm hiểu <a class="about-inline-link" href="./san-pham.html">Sản phẩm &amp; Quy trình thủ công</a> từ nguyên liệu tự nhiên, thông số đến từng công đoạn chế tác; lắng nghe những <a class="about-inline-link" href="./cau-chuyen-van-hoa.html">Câu chuyện văn hóa</a> ẩn sau mỗi làng nghề; và tra cứu <a class="about-inline-link" href="./trai-nghiem.html">Không gian trải nghiệm</a> thực tế cùng bản đồ vị trí, lịch trình dự kiến, điểm tham quan và ẩm thực lân cận.
               </p>
             </div>
-          </section>
+          </div>
 
-          <!-- ===============================================
-               TAB 3: CÂU HỎI THƯỜNG GẶP
-          ================================================ -->
-          <section
-            class="info-tab-panel"
-            id="info-panel-faq"
-            role="tabpanel"
-            data-info-panel="faq"
-            hidden
-          >
-            <div class="info-panel-card">
-              <div class="info-panel-head">
-                <div>
-                  <p class="eyebrow"><span></span> Giải đáp thắc mắc</p>
-                  <h2 id="faq-title">Câu hỏi <em>thường gặp</em></h2>
-                  <p>Tìm hiểu cách sử dụng các chức năng trên Nghệ nhân Việt trước khi bắt đầu hành trình khám phá.</p>
-                </div>
-                <button class="text-link" type="button" data-switch-info-tab="ask">
-                  Chưa thấy câu trả lời? Gửi câu hỏi <span aria-hidden="true">→</span>
+          <aside class="about-metrics-index" aria-label="Quy mô tư liệu trên hệ thống">
+            <div class="metric-row">
+              <span class="metric-num">09</span>
+              <strong class="metric-label">Nghệ nhân tiêu biểu</strong>
+              <span class="metric-sub">Gắn bó với 9 làng nghề thủ công đặc sắc</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-num">04</span>
+              <strong class="metric-label">Cộng đồng dân tộc</strong>
+              <span class="metric-sub">Kinh · Mông · Chăm · Khmer</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-num">08</span>
+              <strong class="metric-label">Tỉnh, thành phố</strong>
+              <span class="metric-sub">Trải dài ba miền Bắc – Trung – Nam</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- DẢI 2: PHẦN 02 TRÊN NỀN SƠN MÀI TỐI #221A14 -->
+      <div class="info-band-lacquer">
+        <span class="lacquer-diamond-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <path d="M12 2L22 12L12 22L2 12Z" fill="#b57c3a"></path>
+          </svg>
+        </span>
+
+        <div class="container">
+          <div class="lacquer-head">
+            <p class="eyebrow eyebrow-gold">Phần 02 · Trải nghiệm số</p>
+            <h2 class="lacquer-heading">Website mang lại những gì?</h2>
+            <p class="lacquer-lead">
+              Bên cạnh việc đọc thông tin, xem video tư liệu và định vị làng nghề trực tiếp trên bản đồ tương tác, website cung cấp hệ thống tra cứu nhanh giúp du khách chuẩn bị trọn vẹn trước khi ghé thăm từng xưởng nghề.
+            </p>
+          </div>
+
+          <div class="lacquer-pillars-grid">
+            <article class="lacquer-pillar">
+              <span class="pillar-num">01</span>
+              <h3>Hồ sơ &amp; Câu chuyện</h3>
+              <p>Đọc hành trình giữ nghề, các cột mốc tiêu biểu, video tư liệu và lời tâm huyết từ người giữ lửa di sản.</p>
+            </article>
+
+            <article class="lacquer-pillar">
+              <span class="pillar-num">02</span>
+              <h3>Quy trình thủ công</h3>
+              <p>Tìm hiểu nguyên liệu tự nhiên, từng công đoạn chế tác tỉ mỉ, thông số kỹ thuật và cách bảo quản tác phẩm.</p>
+            </article>
+
+            <article class="lacquer-pillar">
+              <span class="pillar-num">03</span>
+              <h3>Bản đồ trải nghiệm</h3>
+              <p>Định vị làng nghề trên bản đồ tương tác, xem tình trạng mở cửa xưởng, lịch trình dự kiến và điểm lân cận.</p>
+            </article>
+
+            <article class="lacquer-pillar">
+              <span class="pillar-num">04</span>
+              <h3>Bộ sưu tập &amp; Kết nối</h3>
+              <p>Tra cứu nhanh theo tên, nghề hoặc địa phương; lưu mục yêu thích, đặt lịch trải nghiệm và gửi câu hỏi giải đáp.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- DẢI 3: PHẦN 03 KIỂU COLOPHON ẤN PHẨM (NỀN TRẮNG) -->
+      <div class="info-band-white info-band-colophon">
+        <div class="container colophon-grid">
+          <div class="colophon-copy">
+            <p class="eyebrow">Phần 03 · Tác giả &amp; nguồn tư liệu</p>
+            <h2 class="about-section-heading">
+              Thông tin <em>người thực hiện</em>
+            </h2>
+            <div class="about-prose">
+              <p>
+                Website <strong>Nghệ nhân Việt — Di sản &amp; làng nghề</strong> với đề tài <em>“Thiết kế website hỗ trợ nghệ nhân giới thiệu và truyền tải giá trị văn hóa trong du lịch cộng đồng”</em>.
+              </p>
+              <p>
+                Nội dung hồ sơ nghệ nhân, quy trình thủ công và câu chuyện làng nghề trên website được tổng hợp, biên tập từ các nguồn báo chí và tư liệu văn hóa chính thống nhằm phục vụ mục đích học tập, nghiên cứu. Mọi ý kiến đóng góp hoặc trao đổi về đề tài xin vui lòng liên hệ qua địa chỉ email <a class="about-inline-link" href="mailto:hello@nghenhanviet.example">hello@nghenhanviet.example</a>.
+              </p>
+            </div>
+          </div>
+
+          <div class="colophon-actions">
+            <button class="pill-btn pill-btn-primary" type="button" data-switch-info-tab="ask">
+              <span>Gửi câu hỏi</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button class="pill-btn pill-btn-outline" type="button" data-switch-info-tab="faq">
+              <span>Xem câu hỏi thường gặp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         TAB 2: LƯU Ý VĂN HÓA
+    =================================================== -->
+    <section
+      class="info-tab-panel"
+      id="info-panel-notes"
+      role="tabpanel"
+      data-info-panel="notes"
+      hidden
+    >
+      <!-- DẢI 1: 4 NGUYÊN TẮC ỨNG XỬ (NỀN TRẮNG) -->
+      <div class="info-band-white">
+        <div class="container">
+          <div class="section-intro">
+            <div>
+              <p class="eyebrow">Cùng gìn giữ nét đẹp</p>
+              <h2 id="guide-title">Bốn nguyên tắc cho <em>chuyến đi ý nghĩa</em></h2>
+            </div>
+            <p>Những lưu ý quan trọng giúp du khách tương tác văn minh, trân trọng lao động thủ công và giữ gìn không gian sinh hoạt chung tại làng nghề.</p>
+          </div>
+
+          <div class="guide-grid">
+            <article class="guide-card">
+              <div class="guide-card-top">
+                <span class="guide-number">01</span>
+                <span class="guide-diamond" aria-hidden="true">◆</span>
+              </div>
+              <h3>Tôn trọng nghệ nhân</h3>
+              <ul>
+                <li>Xin phép trước khi chụp ảnh hoặc quay phim tại xưởng.</li>
+                <li>Tránh làm gián đoạn quá trình thực hành nghề đòi hỏi sự tập trung.</li>
+                <li>Tôn trọng không gian làm việc và hướng dẫn của người chủ trì.</li>
+              </ul>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-top">
+                <span class="guide-number">02</span>
+                <span class="guide-diamond" aria-hidden="true">◆</span>
+              </div>
+              <h3>Tôn trọng văn hóa địa phương</h3>
+              <ul>
+                <li>Lựa chọn trang phục lịch sự, phù hợp với không gian văn hóa bản địa.</li>
+                <li>Giữ thái độ ôn hòa, cởi mở khi trò chuyện và tham quan.</li>
+                <li>Hỏi trước khi chạm vào hiện vật thờ cúng hoặc công cụ làm nghề.</li>
+              </ul>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-top">
+                <span class="guide-number">03</span>
+                <span class="guide-diamond" aria-hidden="true">◆</span>
+              </div>
+              <h3>Gìn giữ môi trường làng nghề</h3>
+              <ul>
+                <li>Bỏ rác đúng nơi quy định trong suốt hành trình tham quan.</li>
+                <li>Hạn chế sử dụng đồ nhựa dùng một lần khi đến làng nghề.</li>
+                <li>Giữ gìn cảnh quan tự nhiên và không gian sinh hoạt cộng đồng.</li>
+              </ul>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-top">
+                <span class="guide-number">04</span>
+                <span class="guide-diamond" aria-hidden="true">◆</span>
+              </div>
+              <h3>Trân trọng sản phẩm thủ công</h3>
+              <ul>
+                <li>Quan sát và nâng niu sản phẩm theo đúng hướng dẫn của nghệ nhân.</li>
+                <li>Không tự ý cầm hoặc di chuyển các phôi sản phẩm đang chờ khô.</li>
+                <li>Tìm hiểu câu chuyện, chất liệu và công sức phía sau từng tác phẩm.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- DẢI 2: LƯU Ý RIÊNG TẠI 4 KHÔNG GIAN VĂN HÓA CỘNG ĐỒNG (NỀN SƠN MÀI TỐI) -->
+      <div class="info-band-lacquer">
+        <span class="lacquer-diamond-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <path d="M12 2L22 12L12 22L2 12Z" fill="#b57c3a"></path>
+          </svg>
+        </span>
+
+        <div class="container">
+          <div class="lacquer-head">
+            <p class="eyebrow eyebrow-gold">Ứng xử bản địa</p>
+            <h2 class="lacquer-heading">Lưu ý riêng tại 4 không gian văn hóa cộng đồng</h2>
+          </div>
+
+          <div class="community-notes-grid">
+            <article class="community-note-card">
+              <span class="community-tag">Làng nghề người Kinh</span>
+              <p>Tránh tự ý chạm vào phôi sơn mài, tranh khắc đang phơi hay khung dệt tơ sen; giữ không gian yên tĩnh khi nghệ nhân đang thao tác tỉ mỉ.</p>
+            </article>
+            <article class="community-note-card">
+              <span class="community-tag">Bản làng người Mông</span>
+              <p>Hỏi ý kiến chủ nhà trước khi bước vào khu vực bếp, bàn thờ tổ tiên hoặc chụp ảnh cận mặt người dân khi tham quan làng dệt lanh Lùng Tám.</p>
+            </article>
+            <article class="community-note-card">
+              <span class="community-tag">Cộng đồng người Chăm</span>
+              <p>Lựa chọn trang phục kín đáo, lịch sự khi ghé thánh đường và khu dân cư; xin phép trước khi chạm vào khung dệt thổ cẩm hoặc bộ đồ nghề chạm bạc.</p>
+            </article>
+            <article class="community-note-card">
+              <span class="community-tag">Văn hóa Khmer Nam Bộ</span>
+              <p>Ăn mặc trang nhã khi vào khuôn viên chùa hoặc xưởng chế tác mão, mặt nạ truyền thống; nâng niu các tác phẩm gắn liền với lễ hội và nghệ thuật sân khấu.</p>
+            </article>
+          </div>
+
+          <p class="guide-note">
+            Hãy ưu tiên trao đổi với nghệ nhân hoặc người hướng dẫn tại điểm đến khi có điều chưa rõ. Tập quán và quy định tham quan có thể khác nhau giữa từng địa phương.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         TAB 3: CÂU HỎI THƯỜNG GẶP
+    =================================================== -->
+    <section
+      class="info-tab-panel"
+      id="info-panel-faq"
+      role="tabpanel"
+      data-info-panel="faq"
+      hidden
+    >
+      <div class="info-band-white">
+        <div class="container faq-container">
+          <div class="info-panel-head">
+            <div>
+              <p class="eyebrow">Giải đáp thắc mắc</p>
+              <h2 id="faq-title">Câu hỏi <em>thường gặp</em></h2>
+              <p>Tìm hiểu cách sử dụng các chức năng trên Nghệ nhân Việt trước khi bắt đầu hành trình khám phá.</p>
+            </div>
+            <button class="text-link" type="button" data-switch-info-tab="ask">
+              Chưa thấy câu trả lời? Gửi câu hỏi <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="faq-panel">
+            <div class="faq-controls">
+              <label class="field-label" for="faq-search">Tìm trong câu hỏi</label>
+              <div class="faq-search-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.6 15.6 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input id="faq-search" type="search" autocomplete="off" placeholder="Ví dụ: nghệ nhân, trải nghiệm, bản đồ, mở cửa...">
+              </div>
+              <label class="field-label" for="faq-filter">Nhóm chủ đề</label>
+              <select id="faq-filter">
+                <option value="all">Tất cả chủ đề</option>
+                <option value="nghe-nhan">Nghệ nhân</option>
+                <option value="san-pham">Sản phẩm &amp; Nghề</option>
+                <option value="cau-chuyen">Câu chuyện văn hóa</option>
+                <option value="trai-nghiem">Trải nghiệm</option>
+                <option value="website">Sử dụng website</option>
+              </select>
+            </div>
+
+            <div class="faq-meta-row">
+              <p class="faq-count" id="faq-count" aria-live="polite">13 / 13 câu trả lời</p>
+              <button class="faq-toggle-all" id="faq-toggle-all" type="button">Mở tất cả</button>
+            </div>
+
+            <div id="faq-list">
+              <details class="faq-item" data-topic="nghe-nhan">
+                <summary>Làm sao xem thông tin và hồ sơ của nghệ nhân?</summary>
+                <div class="faq-answer"><p>Mở mục <a href="./nghe-nhan.html">Nghệ nhân</a>, chọn theo ngành nghề hoặc địa phương rồi nhấn vào thẻ nghệ nhân để đọc hành trình giữ nghề, các cột mốc tiêu biểu, phần hỏi đáp, sản phẩm và trải nghiệm liên quan.</p></div>
+              </details>
+              <details class="faq-item" data-topic="nghe-nhan">
+                <summary>Thông tin nghệ nhân trên website đã được xác minh chưa?</summary>
+                <div class="faq-answer"><p>Các hồ sơ hiện tại được biên tập từ nguồn tư liệu báo chí và văn hóa chính thống kết hợp nội dung minh họa giao diện phục vụ học tập. Khi lên kế hoạch ghé thăm thực tế, du khách nên xác nhận trước khung giờ đón khách với nghệ nhân hoặc địa phương.</p></div>
+              </details>
+              <details class="faq-item" data-topic="san-pham">
+                <summary>Tôi có thể xem quy trình làm sản phẩm và cách bảo quản ở đâu?</summary>
+                <div class="faq-answer"><p>Vào <a href="./san-pham.html">Sản phẩm &amp; Nghề</a>, chọn một sản phẩm và nhấn <strong>Xem chi tiết</strong>. Trang này trình bày album ảnh, giá tham khảo, quy trình chế tác từng bước, thông số kỹ thuật, hướng dẫn bảo quản và thông tin nghệ nhân chế tác.</p></div>
+              </details>
+              <details class="faq-item" data-topic="san-pham">
+                <summary>Website có hỗ trợ đăng ký mua sản phẩm thủ công không?</summary>
+                <div class="faq-answer"><p>Tại trang chi tiết từng sản phẩm, bạn có thể nhấn nút <strong>Liên hệ đặt sản phẩm</strong> để gửi yêu cầu trực tiếp và theo dõi phản hồi xác nhận từ nghệ nhân ngay trong mục <a href="./toi.html">Tôi</a>.</p></div>
+              </details>
+              <details class="faq-item" data-topic="san-pham">
+                <summary>Giá sản phẩm và chi phí trải nghiệm hiển thị trên website có cố định không?</summary>
+                <div class="faq-answer"><p>Mức giá hiển thị là khung giá tham khảo theo từng dòng sản phẩm hoặc gói trải nghiệm tại xưởng. Khi bạn gửi yêu cầu đăng ký, nghệ nhân sẽ trao đổi và xác nhận chi phí cụ thể theo chất liệu, kích thước hoặc số lượng khách trong đoàn.</p></div>
+              </details>
+              <details class="faq-item" data-topic="cau-chuyen">
+                <summary>Tôi tìm những câu chuyện và tri thức làng nghề ở đâu?</summary>
+                <div class="faq-answer"><p>Truy cập <a href="./cau-chuyen-van-hoa.html">Câu chuyện</a> để khám phá bài viết về làng nghề, nghệ nhân, những lời tâm huyết từ người giữ nghề và tri thức bản địa. Chọn vào từng bài viết để đọc nội dung đầy đủ.</p></div>
+              </details>
+              <details class="faq-item" data-topic="trai-nghiem">
+                <summary>Làm sao xem trải nghiệm cùng nghệ nhân?</summary>
+                <div class="faq-answer"><p>Mở <a href="./trai-nghiem.html">Trải nghiệm</a>, chọn trực tiếp một hoạt động trên danh sách hoặc bấm vào mốc vị trí trên bản đồ Việt Nam. Trang chi tiết trình bày lịch trình dự kiến tại xưởng, thời điểm đẹp nhất, chi phí, người hướng dẫn và địa điểm xung quanh.</p></div>
+              </details>
+              <details class="faq-item" data-topic="trai-nghiem">
+                <summary>Tôi có thể biết xưởng nghệ nhân có đang mở cửa đón khách không?</summary>
+                <div class="faq-answer"><p>Có. Trên trang chi tiết trải nghiệm và không gian cá nhân đều cập nhật khung giờ và trạng thái đón khách. Thông tin này được đồng bộ trực tiếp khi nghệ nhân cập nhật trong bảng điều khiển ở mục <a href="./toi.html">Tôi</a>.</p></div>
+              </details>
+              <details class="faq-item" data-topic="trai-nghiem">
+                <summary>Bản đồ địa điểm trải nghiệm xuất hiện ở đâu?</summary>
+                <div class="faq-answer"><p>Bản đồ tổng quan có trên trang danh sách <a href="./trai-nghiem.html">Trải nghiệm</a> (hỗ trợ bấm mốc vị trí để xem trải nghiệm tại từng làng nghề), còn bản đồ Google Maps chi tiết được đặt trong <strong>trang chi tiết từng trải nghiệm</strong> để du khách tra cứu đường đi.</p></div>
+              </details>
+              <details class="faq-item" data-topic="trai-nghiem">
+                <summary>Gửi biểu mẫu đăng ký có đồng nghĩa giữ chỗ thành công?</summary>
+                <div class="faq-answer"><p>Sau khi gửi yêu cầu đăng ký trải nghiệm hoặc đặt chế tác sản phẩm, thông tin sẽ được lưu và chuyển sang trạng thái chờ duyệt. Bạn có thể theo dõi cập nhật xác nhận và trao đổi trực tiếp với nghệ nhân trong mục <a href="./toi.html">Tôi</a>.</p></div>
+              </details>
+              <details class="faq-item" data-topic="website">
+                <summary>Mục "Tôi" trên thanh điều hướng dùng để làm gì?</summary>
+                <div class="faq-answer"><p>Mục <a href="./toi.html">Tôi</a> là không gian quản lý cá nhân với 3 vai trò: <strong>Du khách</strong> (theo dõi lịch trải nghiệm, yêu cầu đặt chế tác, mục yêu thích và đánh giá), <strong>Nghệ nhân</strong> (duyệt lịch hẹn, cập nhật giờ mở cửa, phản hồi đánh giá) và <strong>Quản lý hệ thống</strong> (kiểm duyệt nội dung, xem câu hỏi du khách và thống kê).</p></div>
+              </details>
+              <details class="faq-item" data-topic="website">
+                <summary>Làm thế nào tìm nhanh nghệ nhân, sản phẩm hoặc câu chuyện?</summary>
+                <div class="faq-answer"><p>Sử dụng ô tìm kiếm trên thanh điều hướng để xem gợi ý nội dung tức thì và mở trang chi tiết phù hợp. Ngoài ra, các trang Nghệ nhân và Trải nghiệm đều có bộ lọc và sắp xếp riêng theo nhu cầu.</p></div>
+              </details>
+              <details class="faq-item" data-topic="website">
+                <summary>Tôi cần lưu ý gì khi tham quan và chụp ảnh tại xưởng?</summary>
+                <div class="faq-answer"><p>Nên xin phép nghệ nhân trước khi chụp hình hoặc quay phim, không tự ý chạm vào phôi sản phẩm đang hoàn thiện và tuân thủ hướng dẫn của người phụ trách. Bạn có thể xem chi tiết tại thẻ <button class="inline-tab-btn" type="button" data-switch-info-tab="notes">Lưu ý văn hóa</button>.</p></div>
+              </details>
+            </div>
+
+            <p class="faq-empty" id="faq-empty" hidden>Không tìm thấy câu hỏi phù hợp. Bạn có thể chuyển sang mục Gửi câu hỏi để gửi thắc mắc của mình.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         TAB 4: GỬI CÂU HỎI
+    =================================================== -->
+    <section
+      class="info-tab-panel"
+      id="info-panel-ask"
+      role="tabpanel"
+      data-info-panel="ask"
+      hidden
+    >
+      <div class="info-band-white">
+        <div class="container question-layout">
+          <div class="question-copy">
+            <p class="eyebrow">Chia sẻ điều muốn biết</p>
+            <h2 id="question-title">Bạn còn điều gì <em>muốn hỏi?</em></h2>
+            <p>Chọn chủ đề và viết điều bạn đang quan tâm về làng nghề, nghệ nhân hay chuyến đi trải nghiệm.</p>
+            <div class="demo-disclosure">
+              <strong>Theo dõi câu hỏi đã gửi</strong>
+              <p>Câu hỏi của bạn sẽ được lưu lại và hiển thị trong mục Quản lý hệ thống tại trang <a class="about-inline-link" href="./toi.html">Tôi</a>. Vui lòng không nhập mật khẩu hay thông tin nhạy cảm.</p>
+            </div>
+
+            <div class="quick-prompts" aria-label="Gợi ý câu hỏi nhanh">
+              <span class="quick-prompts-label">Gợi ý nhanh</span>
+              <div class="quick-prompts-list">
+                <button class="quick-prompt-chip" type="button" data-prompt-topic="Trải nghiệm" data-prompt-text="Mình muốn đi theo nhóm khoảng 5–6 người thì cần đặt lịch trải nghiệm trước bao lâu?">
+                  Đặt lịch theo nhóm cần báo trước bao lâu?
+                </button>
+                <button class="quick-prompt-chip" type="button" data-prompt-topic="Sản phẩm & Nghề" data-prompt-text="Thời gian nghệ nhân hoàn thiện một sản phẩm thủ công đặt riêng thường mất khoảng bao lâu?">
+                  Thời gian hoàn thiện sản phẩm đặt riêng?
+                </button>
+                <button class="quick-prompt-chip" type="button" data-prompt-topic="Nghệ nhân" data-prompt-text="Xưởng của nghệ nhân có đón khách tham quan vào cuối tuần hoặc ngày lễ không?">
+                  Xưởng có đón khách cuối tuần không?
                 </button>
               </div>
+            </div>
+          </div>
 
-              <div class="faq-panel">
-                <div class="faq-controls">
-                  <label class="field-label" for="faq-search">Tìm trong câu hỏi</label>
-                  <div class="faq-search-wrap">
-                    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.6 15.6 4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                    <input id="faq-search" type="search" autocomplete="off" placeholder="Ví dụ: nghệ nhân, trải nghiệm, bản đồ, mở cửa...">
-                  </div>
-                  <label class="field-label" for="faq-filter">Nhóm chủ đề</label>
-                  <select id="faq-filter">
-                    <option value="all">Tất cả chủ đề</option>
-                    <option value="nghe-nhan">Nghệ nhân</option>
-                    <option value="san-pham">Sản phẩm &amp; Nghề</option>
-                    <option value="cau-chuyen">Câu chuyện văn hóa</option>
-                    <option value="trai-nghiem">Trải nghiệm</option>
-                    <option value="website">Sử dụng website</option>
+          <div class="question-card">
+            <form id="question-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="question-topic">Chủ đề câu hỏi</label>
+                  <select name="topic" id="question-topic" required>
+                    <option value="Nghệ nhân">Nghệ nhân</option>
+                    <option value="Sản phẩm & Nghề">Sản phẩm &amp; Nghề</option>
+                    <option value="Câu chuyện văn hóa">Câu chuyện văn hóa</option>
+                    <option value="Trải nghiệm">Trải nghiệm</option>
+                    <option value="Sử dụng website">Sử dụng website</option>
+                    <option value="Khác">Khác</option>
                   </select>
                 </div>
-
-                <div class="faq-meta-row">
-                  <p class="faq-count" id="faq-count" aria-live="polite">13 / 13 câu trả lời</p>
-                  <button class="faq-toggle-all" id="faq-toggle-all" type="button">Mở tất cả</button>
-                </div>
-
-                <div id="faq-list">
-                  <details class="faq-item" data-topic="nghe-nhan">
-                    <summary>Làm sao xem thông tin và hồ sơ của nghệ nhân?</summary>
-                    <div class="faq-answer"><p>Mở mục <a href="./nghe-nhan.html">Nghệ nhân</a>, tìm theo tên, nghề hoặc địa phương rồi chọn vào thẻ nghệ nhân để đọc hành trình giữ nghề, các cột mốc tiêu biểu, phần hỏi đáp, sản phẩm và trải nghiệm liên quan.</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="nghe-nhan">
-                    <summary>Thông tin nghệ nhân trên website đã được xác minh chưa?</summary>
-                    <div class="faq-answer"><p>Các hồ sơ hiện tại được biên tập từ nguồn tư liệu báo chí và văn hóa chính thống kết hợp nội dung minh họa giao diện phục vụ học tập. Khi lên kế hoạch ghé thăm thực tế, du khách nên xác nhận trước khung giờ đón khách với nghệ nhân hoặc địa phương.</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="san-pham">
-                    <summary>Tôi có thể xem quy trình làm sản phẩm và cách bảo quản ở đâu?</summary>
-                    <div class="faq-answer"><p>Vào <a href="./san-pham.html">Sản phẩm &amp; Nghề</a>, chọn một sản phẩm và nhấn <strong>Xem chi tiết</strong>. Trang này trình bày album ảnh, giá tham khảo, quy trình chế tác từng bước, thông số kỹ thuật, hướng dẫn bảo quản và thông tin nghệ nhân chế tác.</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="san-pham">
-                    <summary>Website có hỗ trợ đăng ký mua sản phẩm thủ công không?</summary>
-                    <div class="faq-answer"><p>Tại trang chi tiết từng sản phẩm, bạn có thể nhấn nút <strong>Đăng ký mua hàng</strong> để gửi yêu cầu đặt mua và theo dõi trạng thái xác nhận từ nghệ nhân ngay trong mục <a href="./toi.html">Tôi</a>.</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="san-pham">
-                    <summary>Giá sản phẩm và chi phí trải nghiệm hiển thị trên website có cố định không?</summary>
-                    <div class="faq-answer"><p>Mức giá hiển thị là khung giá tham khảo theo từng dòng sản phẩm hoặc gói trải nghiệm tại xưởng. Khi bạn gửi yêu cầu đăng ký, nghệ nhân sẽ trao đổi và xác nhận chi phí cụ thể theo chất liệu, kích thước hoặc số lượng khách trong đoàn.</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="cau-chuyen">
-                    <summary>Tôi tìm những câu chuyện và tri thức làng nghề ở đâu?</summary>
-                    <div class="faq-answer"><p>Truy cập <a href="./cau-chuyen-van-hoa.html">Câu chuyện</a> để khám phá bài viết về làng nghề, nghệ nhân, những lời tâm huyết từ người giữ nghề và tri thức bản địa. Chọn vào từng bài viết để đọc nội dung đầy đủ.</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="trai-nghiem">
-                    <summary>Làm sao xem trải nghiệm cùng nghệ nhân?</summary>
-                    <div class="faq-answer"><p>Mở <a href="./trai-nghiem.html">Trải nghiệm</a>, lọc theo miền hoặc tìm theo từ khóa, sau đó chọn một hoạt động trên danh sách hoặc bản đồ. Trang chi tiết trình bày lịch trình dự kiến tại xưởng, thời điểm đẹp nhất, chi phí, người hướng dẫn và địa điểm xung quanh.</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="trai-nghiem">
-                    <summary>Tôi có thể biết xưởng nghệ nhân có đang mở cửa đón khách không?</summary>
-                    <div class="faq-answer"><p>Có. Trên trang danh sách <a href="./trai-nghiem.html">Trải nghiệm</a>, trang hồ sơ nghệ nhân và trang chi tiết trải nghiệm đều hiển thị trạng thái mở cửa cùng khung giờ đón khách. Trạng thái này được đồng bộ trực tiếp khi nghệ nhân cập nhật trong bảng điều khiển ở mục <a href="./toi.html">Tôi</a>.</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="trai-nghiem">
-                    <summary>Bản đồ địa điểm trải nghiệm xuất hiện ở đâu?</summary>
-                    <div class="faq-answer"><p>Bản đồ tổng quan có trên trang danh sách <a href="./trai-nghiem.html">Trải nghiệm</a> (hỗ trợ rê chuột định vị và chọn nhanh theo tỉnh thành), còn bản đồ Google Maps chi tiết được đặt trong <strong>trang chi tiết từng trải nghiệm</strong> để du khách tra cứu đường đi.</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="trai-nghiem">
-                    <summary>Gửi biểu mẫu đăng ký có đồng nghĩa giữ chỗ thành công?</summary>
-                    <div class="faq-answer"><p>Sau khi gửi yêu cầu đăng ký trải nghiệm hoặc đặt mua sản phẩm, thông tin sẽ được lưu và chuyển sang trạng thái chờ duyệt. Bạn có thể chuyển sang vai trò Nghệ nhân hoặc theo dõi cập nhật xác nhận trong mục <a href="./toi.html">Tôi</a>.</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="website">
-                    <summary>Mục "Tôi" trên thanh điều hướng dùng để làm gì?</summary>
-                    <div class="faq-answer"><p>Mục <a href="./toi.html">Tôi</a> là không gian quản lý cá nhân với 3 vai trò: <strong>Du khách</strong> (theo dõi lịch trải nghiệm, đơn hàng, mục yêu thích và đánh giá), <strong>Nghệ nhân</strong> (duyệt lịch hẹn, cập nhật giờ mở cửa, phản hồi đánh giá) và <strong>Quản lý hệ thống</strong> (kiểm duyệt nội dung, xem câu hỏi du khách và thống kê).</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="website">
-                    <summary>Làm thế nào tìm nhanh nghệ nhân, sản phẩm hoặc câu chuyện?</summary>
-                    <div class="faq-answer"><p>Sử dụng ô tìm kiếm trên thanh điều hướng để xem gợi ý nội dung tức thì và mở trang chi tiết phù hợp. Ngoài ra, các trang Nghệ nhân và Trải nghiệm đều có bộ lọc riêng theo từ khóa, vùng miền và sắp xếp.</p></div>
-                  </details>
-                  <details class="faq-item" data-topic="website">
-                    <summary>Tôi cần lưu ý gì khi tham quan và chụp ảnh tại xưởng?</summary>
-                    <div class="faq-answer"><p>Nên xin phép nghệ nhân trước khi chụp hình hoặc quay phim, không tự ý chạm vào phôi sản phẩm đang hoàn thiện và tuân thủ hướng dẫn của người phụ trách. Bạn có thể xem chi tiết tại thẻ <button class="inline-tab-btn" type="button" data-switch-info-tab="notes">Lưu ý văn hóa</button>.</p></div>
-                  </details>
-                </div>
-
-                <p class="faq-empty" id="faq-empty" hidden>Không tìm thấy câu hỏi phù hợp. Bạn có thể chuyển sang mục Gửi câu hỏi để gửi thắc mắc của mình.</p>
-              </div>
-            </div>
-          </section>
-
-          <!-- ===============================================
-               TAB 4: GỬI CÂU HỎI
-          ================================================ -->
-          <section
-            class="info-tab-panel"
-            id="info-panel-ask"
-            role="tabpanel"
-            data-info-panel="ask"
-            hidden
-          >
-            <div class="info-panel-card">
-              <div class="question-layout">
-                <div class="question-copy">
-                  <p class="eyebrow"><span></span> Chia sẻ điều muốn biết</p>
-                  <h2 id="question-title">Bạn còn điều gì <em>muốn hỏi?</em></h2>
-                  <p>Chọn chủ đề và viết điều bạn đang quan tâm về làng nghề, nghệ nhân hay chuyến đi trải nghiệm.</p>
-                  <div class="demo-disclosure">
-                    <strong>Đồng bộ với không gian quản lý</strong>
-                    <p>Câu hỏi của bạn sẽ được lưu ngay trên trình duyệt này và hiển thị trong mục Quản lý hệ thống tại trang <a class="about-inline-link" href="./toi.html">Tôi</a>. Vui lòng không nhập mật khẩu hay thông tin nhạy cảm.</p>
-                  </div>
-
-                  <div class="quick-prompts" aria-label="Gợi ý câu hỏi nhanh">
-                    <span class="quick-prompts-label">Gợi ý nhanh</span>
-                    <div class="quick-prompts-list">
-                      <button class="quick-prompt-chip" type="button" data-prompt-topic="Trải nghiệm" data-prompt-text="Mình muốn đi theo nhóm khoảng 5–6 người thì cần đặt lịch trải nghiệm trước bao lâu?">
-                        Đặt lịch theo nhóm cần báo trước bao lâu?
-                      </button>
-                      <button class="quick-prompt-chip" type="button" data-prompt-topic="Sản phẩm & Nghề" data-prompt-text="Thời gian nghệ nhân hoàn thiện một sản phẩm thủ công đặt riêng thường mất khoảng bao lâu?">
-                        Thời gian hoàn thiện sản phẩm đặt riêng?
-                      </button>
-                      <button class="quick-prompt-chip" type="button" data-prompt-topic="Nghệ nhân" data-prompt-text="Xưởng của nghệ nhân có đón khách tham quan vào cuối tuần hoặc ngày lễ không?">
-                        Xưởng có đón khách cuối tuần không?
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="question-card">
-                  <form id="question-form" novalidate>
-                    <div class="field-row">
-                      <div class="field">
-                        <label for="question-topic">Chủ đề câu hỏi</label>
-                        <select name="topic" id="question-topic" required>
-                          <option value="Nghệ nhân">Nghệ nhân</option>
-                          <option value="Sản phẩm & Nghề">Sản phẩm &amp; Nghề</option>
-                          <option value="Câu chuyện văn hóa">Câu chuyện văn hóa</option>
-                          <option value="Trải nghiệm">Trải nghiệm</option>
-                          <option value="Sử dụng website">Sử dụng website</option>
-                          <option value="Khác">Khác</option>
-                        </select>
-                      </div>
-                      <div class="field">
-                        <label for="question-sender">Tên của bạn <span class="field-optional">(không bắt buộc)</span></label>
-                        <input name="sender" id="question-sender" type="text" maxlength="60" placeholder="Ví dụ: Minh Anh">
-                      </div>
-                    </div>
-
-                    <div class="field">
-                      <div class="field-heading"><label for="question-text">Nội dung câu hỏi</label><span id="question-length">0/500</span></div>
-                      <textarea name="question" id="question-text" rows="5" maxlength="500" minlength="10" required placeholder="Ví dụ: Làm thế nào để tìm trải nghiệm nghề dệt phù hợp?..."></textarea>
-                      <small>Từ 10–500 ký tự, nhập nội dung thắc mắc về làng nghề hoặc cách sử dụng website.</small>
-                    </div>
-                    <button class="submit-question" type="submit">Gửi câu hỏi <span aria-hidden="true">↗</span></button>
-                    <p class="question-status" id="question-status" role="status" aria-live="polite"></p>
-                  </form>
-
-                  <div class="saved-questions" id="saved-questions" hidden>
-                    <div class="saved-heading">
-                      <h3>Câu hỏi bạn đã gửi</h3>
-                      <span id="saved-count"></span>
-                    </div>
-                    <ul id="saved-question-list"></ul>
-                  </div>
+                <div class="field">
+                  <label for="question-sender">Tên của bạn <span class="field-optional">(không bắt buộc)</span></label>
+                  <input name="sender" id="question-sender" type="text" maxlength="60" placeholder="Ví dụ: Minh Anh">
                 </div>
               </div>
-            </div>
-          </section>
 
+              <div class="field">
+                <div class="field-heading"><label for="question-text">Nội dung câu hỏi</label><span id="question-length">0/500</span></div>
+                <textarea name="question" id="question-text" rows="5" maxlength="500" minlength="10" required placeholder="Ví dụ: Làm thế nào để tìm trải nghiệm nghề dệt phù hợp?..."></textarea>
+                <small>Từ 10–500 ký tự, nhập nội dung thắc mắc về làng nghề hoặc cách sử dụng website.</small>
+              </div>
+              <button class="submit-question" type="submit">Gửi câu hỏi <span aria-hidden="true">↗</span></button>
+              <p class="question-status" id="question-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="saved-questions" id="saved-questions" hidden>
+              <div class="saved-heading">
+                <h3>Câu hỏi bạn đã gửi</h3>
+                <span id="saved-count"></span>
+              </div>
+              <ul id="saved-question-list"></ul>
+            </div>
+          </div>
         </div>
-
       </div>
     </section>
 
@@ -541,10 +602,8 @@
       <div class="footer-column footer-contact">
         <h3>Kết nối</h3>
         <span>hello@nghenhanviet.example</span>
-        
       </div>
     </div>
-    
   </footer>
 
   <button class="back-to-top" type="button" aria-label="Lên đầu trang">↑</button>

@@ -98,14 +98,70 @@
   }
 
   function setupArtistFilters(grid) {
+    const empty = document.getElementById('artist-empty');
+    const tabsBar = document.getElementById('artist-craft-tabs');
+
+    // Chế độ mới: Dải tab ngang hiển thị đầy đủ các ngành nghề (giống trang Câu chuyện)
+    if (tabsBar) {
+      const uniqueCrafts = [...new Set(data.artists.map(a => a.craft).filter(Boolean))];
+      let activeCraft = '';
+
+      const shortCraftLabel = raw => {
+        const key = normalize(raw);
+        if (key.includes('to sen')) return 'Dệt tơ sen';
+        if (key.includes('son mai')) return 'Sơn mài';
+        if (key.includes('dong ho')) return 'Tranh Đông Hồ';
+        if (key.includes('moc') || key.includes('cham khac')) return 'Mộc chạm khắc';
+        if (key.includes('hoa giay')) return 'Hoa giấy';
+        if (key.includes('cham bac')) return 'Chạm bạc';
+        if (key.includes('tho cam')) return 'Thổ cẩm Chăm';
+        if (key.includes('mat na') || key.includes('mao')) return 'Mặt nạ Khmer';
+        if (key.includes('lanh')) return 'Dệt lanh';
+        return raw;
+      };
+
+      tabsBar.innerHTML =
+        '<button type="button" class="artist-craft-tab is-active" data-craft-value="">Tất cả</button>' +
+        uniqueCrafts
+          .map(c => `<button type="button" class="artist-craft-tab" data-craft-value="${esc(c)}" title="${esc(c)}">${esc(shortCraftLabel(c))}</button>`)
+          .join('');
+
+      const applyCraftTab = () => {
+        const target = normalize(activeCraft);
+        let count = 0;
+
+        grid.querySelectorAll('.artist-list-card').forEach(el => {
+          const matches = !target || normalize(el.dataset.craft) === target;
+          el.hidden = !matches;
+          el.style.display = matches ? '' : 'none';
+          if (matches) count += 1;
+        });
+
+        if (empty) {
+          empty.hidden = count !== 0;
+        }
+      };
+
+      tabsBar.addEventListener('click', event => {
+        const btn = event.target.closest('.artist-craft-tab');
+        if (!btn) return;
+        activeCraft = btn.dataset.craftValue || '';
+        tabsBar.querySelectorAll('.artist-craft-tab').forEach(b => {
+          b.classList.toggle('is-active', b === btn);
+        });
+        applyCraftTab();
+      });
+
+      applyCraftTab();
+      return;
+    }
+
+    // Dự phòng tương thích nếu trang vẫn dùng bộ lọc cũ
     const search = document.getElementById('artist-search');
     const craft = document.getElementById('artist-craft');
     const province = document.getElementById('artist-place');
-    const empty = document.getElementById('artist-empty');
-
     if (!search || !craft || !province) return;
 
-    // Tự động đồng bộ danh sách Nghề và Tỉnh/Thành phố trong bộ lọc theo dữ liệu content-data.js
     const uniqueCrafts = [...new Set(data.artists.map(a => a.craft).filter(Boolean))];
     const uniqueProvinces = [...new Set(data.artists.map(a => a.province).filter(Boolean))];
 
@@ -129,40 +185,26 @@
       const q = normalize(search.value);
       const c = normalize(craft.value);
       const p = normalize(province.value);
-
       let count = 0;
 
       grid.querySelectorAll('.artist-list-card').forEach(el => {
-        const searchable = normalize(`
-          ${el.dataset.name || ''}
-          ${el.dataset.craft || ''}
-          ${el.dataset.place || ''}
-          ${el.dataset.province || ''}
-        `);
-
+        const searchable = normalize(`${el.dataset.name || ''} ${el.dataset.craft || ''} ${el.dataset.place || ''} ${el.dataset.province || ''}`);
         const matches =
           (!q || searchable.includes(q)) &&
           (!c || normalize(el.dataset.craft) === c) &&
           (!p || normalize(el.dataset.province) === p);
-
         el.hidden = !matches;
         el.style.display = matches ? '' : 'none';
-
-        if (matches) {
-          count += 1;
-        }
+        if (matches) count += 1;
       });
 
-      if (empty) {
-        empty.hidden = count !== 0;
-      }
+      if (empty) empty.hidden = count !== 0;
     }
 
     search.addEventListener('input', applyFilters);
     search.addEventListener('search', applyFilters);
     craft.addEventListener('change', applyFilters);
     province.addEventListener('change', applyFilters);
-
     applyFilters();
   }
 
@@ -208,107 +250,247 @@
       const stories = Array.isArray(data.stories) ? data.stories : [];
 
       if (featuredMain && featuredSub && moreList) {
-        const heroStory = stories[0];
-        const subStories = stories.slice(1, 4);
-        const moreStories = stories.slice(4);
+        const subTierEl = document.getElementById('story-sub-tier');
+        const colMoreEl = document.getElementById('story-col-more');
+        const topTierEl = document.getElementById('story-top-tier');
+        const filterBtns = Array.from(document.querySelectorAll('.story-filter-tab[data-story-cat]'));
 
+        const getStoryArtist = s => (s && s.artistId ? findById('artists', s.artistId) : null);
         const getStoryArtistName = s => {
-          const art = s && s.artistId ? findById('artists', s.artistId) : null;
+          const art = getStoryArtist(s);
           return art ? `Nghệ nhân ${art.name}` : '';
         };
 
-        if (heroStory) {
-          const heroLink = url('cau-chuyen', heroStory.id);
-          const heroArtist = getStoryArtistName(heroStory);
-          featuredMain.innerHTML = `
-            <article class="story-hero-card reveal is-visible">
-              <a class="story-hero-image" href="${esc(heroLink)}">
-                <img
-                  src="${esc(heroStory.image)}"
-                  alt="${esc(heroStory.title)}"
-                  loading="eager"
-                >
-              </a>
-              <p class="story-kicker">${esc(heroStory.category)}</p>
-              <h3 class="story-hero-title">
-                <a href="${esc(heroLink)}">${esc(heroStory.title)}</a>
-              </h3>
-              ${heroArtist ? `<p class="story-author-line">${esc(heroArtist)}</p>` : ''}
-              <p class="story-hero-desc">${esc(heroStory.description)}</p>
-            </article>
-          `;
-        }
+        const matchCategory = (s, cat) => {
+          if (cat === 'all') return true;
+          const hay = normalize(`${s.category || ''} ${s.title || ''}`);
+          if (cat === 'det') return hay.includes('det') || hay.includes('tho cam') || hay.includes('lanh') || hay.includes('lua');
+          if (cat === 'my-thuat') return hay.includes('son mai') || hay.includes('tranh');
+          if (cat === 'cham-khac') return hay.includes('moc') || hay.includes('cham bac');
+          if (cat === 'nghe-thu-cong') return hay.includes('hoa giay') || hay.includes('mat na');
+          return true;
+        };
 
-        featuredSub.innerHTML = subStories.map(s => {
-          const storyLink = url('cau-chuyen', s.id);
-          const artistLabel = getStoryArtistName(s);
-          return `
-            <article class="story-sub-card reveal is-visible">
-              <a class="story-sub-image" href="${esc(storyLink)}">
-                <img
-                  src="${esc(s.image)}"
-                  alt="${esc(s.title)}"
-                  loading="lazy"
-                >
-              </a>
-              <p class="story-kicker">${esc(s.category)}</p>
-              <h3 class="story-sub-title">
-                <a href="${esc(storyLink)}">${esc(s.title)}</a>
-              </h3>
-              ${artistLabel ? `<p class="story-author-line" style="margin:5px 0 0;">${esc(artistLabel)}</p>` : ''}
-              <p class="story-sub-desc">${esc(s.description)}</p>
-            </article>
-          `;
-        }).join('');
+        const renderFilteredStories = activeCat => {
+          const list = stories.filter(s => matchCategory(s, activeCat));
+          const heroStory = list[0] || null;
+          // Cách 1: Khi xem Tất cả (9 bài) -> 1 bài nổi bật (trái) + 5 bài đọc thêm (phải) + 3 bài dàn ngang dưới
+          // Khi lọc theo nhóm (ít bài hơn) -> 1 bài nổi bật + các bài còn lại xếp gọn
+          let moreStories = [];
+          let subStories = [];
+          if (list.length >= 6) {
+            moreStories = list.slice(4);
+            subStories = list.slice(1, 4);
+          } else if (list.length > 1) {
+            moreStories = list.slice(1);
+            subStories = [];
+          }
 
-        moreList.innerHTML = moreStories.map(s => {
-          const storyLink = url('cau-chuyen', s.id);
-          const artistLabel = getStoryArtistName(s);
-          return `
-            <article class="story-more-item reveal is-visible">
-              <a class="story-more-thumb" href="${esc(storyLink)}">
-                <img
-                  src="${esc(s.image)}"
-                  alt="${esc(s.title)}"
-                  loading="lazy"
-                >
-              </a>
-              <div class="story-more-body">
+          if (heroStory) {
+            const heroLink = url('cau-chuyen', heroStory.id);
+            const heroArtist = getStoryArtistName(heroStory);
+            featuredMain.innerHTML = `
+              <article class="story-hero-card reveal is-visible">
+                <a class="story-hero-image" href="${esc(heroLink)}">
+                  <img
+                    src="${esc(heroStory.image)}"
+                    alt="${esc(heroStory.title)}"
+                    loading="eager"
+                  >
+                </a>
+                <p class="story-kicker">${esc(heroStory.category)}</p>
+                <h3 class="story-hero-title">
+                  <a href="${esc(heroLink)}">${esc(heroStory.title)}</a>
+                </h3>
+                ${heroArtist ? `<p class="story-author-line">${esc(heroArtist)}</p>` : ''}
+                <p class="story-hero-desc">${esc(heroStory.description)}</p>
+              </article>
+            `;
+          } else {
+            featuredMain.innerHTML = '';
+          }
+
+          if (colMoreEl) {
+            colMoreEl.hidden = moreStories.length === 0;
+          }
+          if (topTierEl) {
+            topTierEl.classList.toggle('is-single-col', moreStories.length === 0);
+          }
+
+          moreList.innerHTML = moreStories.map(s => {
+            const storyLink = url('cau-chuyen', s.id);
+            const artistLabel = getStoryArtistName(s);
+            return `
+              <article class="story-more-item reveal is-visible">
+                <a class="story-more-thumb" href="${esc(storyLink)}">
+                  <img
+                    src="${esc(s.image)}"
+                    alt="${esc(s.title)}"
+                    loading="lazy"
+                  >
+                </a>
+                <div class="story-more-body">
+                  <p class="story-kicker">${esc(s.category)}</p>
+                  <h3 class="story-more-title">
+                    <a href="${esc(storyLink)}">${esc(s.title)}</a>
+                  </h3>
+                  ${artistLabel ? `<p class="story-more-author">${esc(artistLabel)}</p>` : ''}
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          if (subTierEl) {
+            subTierEl.hidden = subStories.length === 0;
+          }
+
+          featuredSub.innerHTML = subStories.map(s => {
+            const storyLink = url('cau-chuyen', s.id);
+            const artistLabel = getStoryArtistName(s);
+            return `
+              <article class="story-sub-card reveal is-visible">
+                <a class="story-sub-image" href="${esc(storyLink)}">
+                  <img
+                    src="${esc(s.image)}"
+                    alt="${esc(s.title)}"
+                    loading="lazy"
+                  >
+                </a>
                 <p class="story-kicker">${esc(s.category)}</p>
-                <h3 class="story-more-title">
+                <h3 class="story-sub-title">
                   <a href="${esc(storyLink)}">${esc(s.title)}</a>
                 </h3>
-                ${artistLabel ? `<p class="story-more-author">${esc(artistLabel)}</p>` : ''}
-              </div>
-            </article>
-          `;
-        }).join('');
+                ${artistLabel ? `<p class="story-author-line">${esc(artistLabel)}</p>` : ''}
+                <p class="story-sub-desc">${esc(s.description)}</p>
+              </article>
+            `;
+          }).join('');
 
-        // Hộp Lời tâm huyết từ nghệ nhân ở cuối cột phải
+          installImageFallback(grid);
+        };
+
+        filterBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cat = btn.dataset.storyCat || 'all';
+            filterBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+            renderFilteredStories(cat);
+          });
+        });
+
+        renderFilteredStories('all');
+
+        // Dải Lời tâm huyết từ nghệ nhân toàn chiều ngang: mỗi câu nói 1 ảnh nền phủ kín + tự động chuyển mượt mỗi 6s
         const quoteBox = document.getElementById('story-quote-box');
         const quotedStories = stories.filter(s => s && s.quote);
         if (quoteBox && quotedStories.length) {
           let qIdx = 0;
-          const renderQuoteWidget = () => {
+          let autoTimer = null;
+          let isHovered = false;
+
+          quoteBox.innerHTML = `
+            <div class="quote-slides-bg" aria-hidden="true">
+              ${quotedStories.map((s, idx) => `
+                <div class="quote-bg-slide ${idx === 0 ? 'is-active' : ''}" data-quote-bg="${idx}">
+                  <img src="${esc(s.image)}" alt="" loading="${idx === 0 ? 'eager' : 'lazy'}">
+                </div>
+              `).join('')}
+              <div class="quote-bg-scrim"></div>
+            </div>
+
+            <div class="container quote-banner-inner">
+              <svg class="quote-banner-emblem" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+                <path d="M18 2 34 18 18 34 2 18 18 2Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M18 7 29 18 18 29 7 18 18 7Z" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+              </svg>
+
+              <p class="quote-banner-kicker">Lời tâm huyết từ nghệ nhân</p>
+
+              <div class="quote-banner-stage" id="quote-banner-stage">
+                <blockquote class="quote-banner-text" id="quote-banner-text"></blockquote>
+                <p class="quote-banner-author" id="quote-banner-author"></p>
+              </div>
+
+              <div class="quote-banner-controls">
+                <button type="button" class="quote-arrow-btn" id="quote-prev-btn" aria-label="Câu nói trước">‹</button>
+                <div class="quote-dots" id="quote-dots" role="tablist" aria-label="Chọn câu nói nghệ nhân">
+                  ${quotedStories.map((_, idx) => `
+                    <button type="button" class="quote-dot-btn ${idx === 0 ? 'is-active' : ''}" data-quote-dot="${idx}" aria-label="Câu nói ${idx + 1}"></button>
+                  `).join('')}
+                </div>
+                <button type="button" class="quote-arrow-btn" id="quote-next-btn" aria-label="Câu nói tiếp theo">›</button>
+                <a class="quote-read-pill" id="quote-read-link" href="#">Đọc câu chuyện <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          `;
+
+          const bgSlides = Array.from(quoteBox.querySelectorAll('[data-quote-bg]'));
+          const dotBtns = Array.from(quoteBox.querySelectorAll('[data-quote-dot]'));
+          const textEl = quoteBox.querySelector('#quote-banner-text');
+          const authorEl = quoteBox.querySelector('#quote-banner-author');
+          const stageEl = quoteBox.querySelector('#quote-banner-stage');
+          const readLinkEl = quoteBox.querySelector('#quote-read-link');
+
+          const showQuote = nextIdx => {
+            qIdx = (nextIdx + quotedStories.length) % quotedStories.length;
             const cur = quotedStories[qIdx];
-            const curArtist = getStoryArtistName(cur) || cur.category;
-            quoteBox.innerHTML = `
-              <div class="story-quote-head">
-                <p class="story-kicker">Lời tâm huyết từ nghệ nhân</p>
-                <button type="button" class="story-quote-next" id="story-quote-next-btn">Câu khác ↻</button>
-              </div>
-              <blockquote class="story-quote-text">“${esc(cur.quote)}”</blockquote>
-              <div class="story-quote-footer">
-                <span class="story-quote-author">— ${esc(curArtist)}</span>
-                <a class="story-quote-link" href="${esc(url('cau-chuyen', cur.id))}">Đọc câu chuyện ↗</a>
-              </div>
-            `;
-            quoteBox.querySelector('#story-quote-next-btn')?.addEventListener('click', () => {
-              qIdx = (qIdx + 1) % quotedStories.length;
-              renderQuoteWidget();
-            });
+            const art = getStoryArtist(cur);
+            const authorLabel = art ? `— Nghệ nhân ${art.name} · ${art.place}` : `— ${cur.category}`;
+
+            bgSlides.forEach((el, i) => el.classList.toggle('is-active', i === qIdx));
+            dotBtns.forEach((btn, i) => btn.classList.toggle('is-active', i === qIdx));
+
+            if (stageEl) {
+              stageEl.classList.add('is-fading');
+              setTimeout(() => {
+                if (textEl) textEl.textContent = `“${cur.quote}”`;
+                if (authorEl) authorEl.textContent = authorLabel;
+                if (readLinkEl) readLinkEl.href = url('cau-chuyen', cur.id);
+                stageEl.classList.remove('is-fading');
+              }, 160);
+            } else {
+              if (textEl) textEl.textContent = `“${cur.quote}”`;
+              if (authorEl) authorEl.textContent = authorLabel;
+              if (readLinkEl) readLinkEl.href = url('cau-chuyen', cur.id);
+            }
           };
-          renderQuoteWidget();
+
+          const startAutoSlide = () => {
+            if (autoTimer) clearInterval(autoTimer);
+            autoTimer = setInterval(() => {
+              if (!isHovered) showQuote(qIdx + 1);
+            }, 6000);
+          };
+
+          quoteBox.querySelector('#quote-prev-btn')?.addEventListener('click', () => {
+            showQuote(qIdx - 1);
+            startAutoSlide();
+          });
+          quoteBox.querySelector('#quote-next-btn')?.addEventListener('click', () => {
+            showQuote(qIdx + 1);
+            startAutoSlide();
+          });
+          dotBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              showQuote(Number(btn.dataset.quoteDot || 0));
+              startAutoSlide();
+            });
+          });
+
+          quoteBox.addEventListener('mouseenter', () => { isHovered = true; });
+          quoteBox.addEventListener('mouseleave', () => { isHovered = false; });
+          quoteBox.addEventListener('focusin', () => { isHovered = true; });
+          quoteBox.addEventListener('focusout', () => { isHovered = false; });
+
+          // Khởi tạo ngay không chờ delay
+          const first = quotedStories[0];
+          const firstArt = getStoryArtist(first);
+          if (textEl) textEl.textContent = `“${first.quote}”`;
+          if (authorEl) authorEl.textContent = firstArt ? `— Nghệ nhân ${firstArt.name} · ${firstArt.place}` : `— ${first.category}`;
+          if (readLinkEl) readLinkEl.href = url('cau-chuyen', first.id);
+
+          installImageFallback(quoteBox);
+          startAutoSlide();
         }
       } else {
         grid.innerHTML = stories.map(s => card(
@@ -378,7 +560,6 @@
     // Đồng bộ chỉnh sửa mới nhất từ bảng điều khiển Nghệ nhân (toi.html)
     const profOverrides = readLocalJson('ngheNhanViet.artisanProfileOverrides', {});
     const prodOverrides = readLocalJson('ngheNhanViet.artisanProductOverrides', {});
-    const workshopSettings = readLocalJson('ngheNhanViet.artisanWorkshopSettings', {});
     if (profOverrides[artist.id]) {
       Object.assign(artist, profOverrides[artist.id]);
     }
@@ -424,19 +605,9 @@
       ? url('trai-nghiem', experience.id)
       : './trai-nghiem.html';
 
-    const ws = workshopSettings[artist.id] || {
-      openStatus: 'Đang mở cửa đón khách',
-      openHours: '08:00 – 17:00 (Thứ 2 – Chủ nhật)',
-      maxGuests: 'Tối đa 15 – 20 khách / lượt'
-    };
-    const isWorkshopOpen = !String(ws.openStatus || '').includes('Tạm ngưng');
-
     const avgRating = (product && product.rating) || (experience && experience.rating) || '9,8';
     const totalReviews =
       Number(product?.reviewCount || 0) + Number(experience?.reviewCount || 0) || 150;
-
-    const mapQuery = (experience && experience.mapQuery) || `${artist.craft}, ${artist.place}`;
-    const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 
     const albumImages = Array.isArray(artist.album) && artist.album.length
       ? artist.album
@@ -444,7 +615,7 @@
 
     const videoSrc = artist.video || (product && product.video) || '';
 
-    // 1. HERO VIDEO FULL MÀN HÌNH Ở ĐẦU TRANG
+    // 1. GIỮ NGUYÊN HERO VIDEO FULL MÀN HÌNH Ở ĐẦU TRANG
     const mainEl = document.querySelector('main');
     let heroSection = document.getElementById('artist-hero');
     if (!heroSection && mainEl) {
@@ -487,101 +658,73 @@
       }
     }
 
-    // 1.5. DẢI THÔNG TIN NHANH VỀ XƯỞNG (4 THẺ NGANG)
-    const factStrip = document.getElementById('artist-fact-strip');
-    if (factStrip) {
-      factStrip.innerHTML = `
-        <div class="artist-fact-card">
-          <span class="artist-fact-label">Làng nghề &amp; địa chỉ</span>
-          <strong class="artist-fact-value">${esc(artist.place)}</strong>
-          <small class="artist-fact-sub">${esc(artist.craft)}</small>
-        </div>
-        <div class="artist-fact-card">
-          <span class="artist-fact-label">Danh hiệu &amp; thâm niên</span>
-          <strong class="artist-fact-value">${esc(artist.subtitle)}</strong>
-          <small class="artist-fact-sub">Hồ sơ nghệ nhân xác thực</small>
-        </div>
-        <div class="artist-fact-card">
-          <span class="artist-fact-label">Trạng thái đón khách</span>
-          <span class="artist-status-badge ${isWorkshopOpen ? 'is-open' : 'is-paused'}">
-            ${esc(ws.openStatus)}
-          </span>
-          <small class="artist-fact-sub">${esc(ws.openHours)}</small>
-        </div>
-        <div class="artist-fact-card">
-          <span class="artist-fact-label">Đánh giá từ du khách</span>
-          <strong class="artist-fact-value artist-fact-score">${esc(avgRating)} / 10 · Xuất sắc</strong>
-          <small class="artist-fact-sub">${esc(totalReviews)} lượt đánh giá sản phẩm &amp; trải nghiệm</small>
-        </div>
+    // 1.5. DẢI MẢNH DƯỚI BANNER (KHÔNG 4 HỘP KPI, KHÔNG "ĐANG MỞ CỬA ĐÓN KHÁCH")
+    const metaRatingEl = document.getElementById('artist-meta-rating');
+    if (metaRatingEl) {
+      metaRatingEl.innerHTML = `
+        <span class="meta-craft-tag">${esc(artist.place)}</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="meta-star">★ ${esc(avgRating)}/10</span>
+        <span class="meta-count">(${esc(totalReviews)} đánh giá)</span>
       `;
     }
 
-    // 2. HÀNG 1 BÊN TRÁI (.detail-content): TIÊU ĐỀ, HÀNH TRÌNH THEO NGHỀ, KỸ NĂNG & KINH NGHIỆM
+    // 2. HÀNG 1 BÊN TRÁI (.detail-content): CÂU CHUYỆN + DẤU ẤN TAY NGHỀ DẠNG CHỈ MỤC TỐI GIẢN
+    const skillsList = Array.isArray(artist.skills) ? artist.skills : [];
     content.innerHTML = `
+      <p class="editorial-kicker">Chân dung nghệ nhân</p>
       <h2>
         ${esc(artist.headline)}
         <br>
         <em>${esc(artist.accent)}</em>
       </h2>
-      <h3>Hành trình theo nghề</h3>
-      <p>${esc(artist.journey)}</p>
-      <h3>Kỹ năng và kinh nghiệm</h3>
-      <ul class="check-list">
-        ${artist.skills.map(item => `<li>${esc(item)}</li>`).join('')}
-      </ul>
-      ${artist.quote ? `<blockquote class="pull-quote">“${esc(artist.quote)}”</blockquote>` : ''}
+      <div class="editorial-story-copy">
+        <p>${esc(artist.journey)}</p>
+      </div>
+      ${
+        skillsList.length
+          ? `
+            <div class="editorial-skills-block">
+              <p class="editorial-sub-label">Dấu ấn tay nghề &amp; kinh nghiệm</p>
+              <ul class="editorial-skills-grid">
+                ${skillsList.map(item => `<li>${esc(item)}</li>`).join('')}
+              </ul>
+            </div>
+          `
+          : ''
+      }
     `;
 
-    // 3. HÀNG 1 BÊN PHẢI (.detail-side): ALBUM 5 ẢNH KÈM DẢI THUMBNAIL + NÚT HÀNH ĐỘNG
+    // 3. HÀNG 1 BÊN PHẢI (.detail-side): CỤM 3 ẢNH TẠP CHÍ XẾP CHỒNG TINH TẾ + NÚT HIỆN ĐẠI
+    const secondImg = albumImages[1] || (product && product.image) || albumImages[0];
+    const thirdImg = albumImages[2] || (experience && experience.image) || secondImg;
+
     side.innerHTML = `
-      <div class="artist-media-col">
-        <div
-          class="artist-album"
-          id="artist-album"
-          aria-label="Album hình ảnh nghệ nhân ${esc(artist.name)}"
-        >
-          <div class="artist-album-slides">
-            ${albumImages.map((imgSrc, index) => `
-              <figure class="artist-album-slide ${index === 0 ? 'is-active' : ''}">
-                <img
-                  src="${esc(imgSrc)}"
-                  alt="${esc(artist.name)} - Hình ${index + 1}"
-                  loading="lazy"
-                >
-              </figure>
-            `).join('')}
+      <div class="editorial-collage-wrap">
+        <div class="editorial-collage is-three-up" id="artist-collage" aria-label="Hình ảnh nghệ nhân ${esc(artist.name)}">
+          <figure class="collage-main">
+            <img
+              src="${esc(albumImages[0])}"
+              alt="${esc(artist.name)} - Chân dung nghệ nhân"
+              loading="eager"
+            >
+          </figure>
+          <div class="collage-side-stack">
+            <figure class="collage-side-tile">
+              <img src="${esc(secondImg)}" alt="${esc(artist.name)} - Tư liệu nghề 1" loading="lazy">
+            </figure>
+            <figure class="collage-side-tile">
+              <img src="${esc(thirdImg)}" alt="${esc(artist.name)} - Tư liệu nghề 2" loading="lazy">
+            </figure>
           </div>
-
-          <span class="artist-album-badge">
-            Album ảnh · <strong class="artist-album-counter">1 / ${albumImages.length}</strong>
-          </span>
         </div>
-
-        ${
-          albumImages.length > 1
-            ? `
-              <div class="artist-album-thumbs" id="artist-album-thumbs" aria-label="Chọn ảnh xem nhanh">
-                ${albumImages.map((imgSrc, index) => `
-                  <button
-                    type="button"
-                    class="artist-album-thumb ${index === 0 ? 'is-active' : ''}"
-                    data-thumb-index="${index}"
-                    aria-label="Xem hình ${index + 1}"
-                  >
-                    <img src="${esc(imgSrc)}" alt="${esc(artist.name)} thu nhỏ ${index + 1}" loading="lazy">
-                  </button>
-                `).join('')}
-              </div>
-            `
-            : ''
-        }
       </div>
 
       <div class="artist-actions">
-        <a class="button button-dark" href="${esc(productHref)}">
+        <a class="button button-modern-primary" href="${esc(productHref)}">
           Xem sản phẩm <span aria-hidden="true">↗</span>
         </a>
-        <a class="button button-dark" href="${esc(storyHref)}">
+        <a class="button button-modern-ghost" href="${esc(storyHref)}">
           Câu chuyện văn hóa <span aria-hidden="true">↗</span>
         </a>
         <button
@@ -595,7 +738,7 @@
       </div>
     `;
 
-    // Nút Chia sẻ hồ sơ
+        // Nút Chia sẻ hồ sơ
     const shareBtn = side.querySelector('#artist-share-btn');
     if (shareBtn) {
       shareBtn.addEventListener('click', async () => {
@@ -619,48 +762,50 @@
       });
     }
 
-    // Điều khiển Album ảnh bằng dải thumbnail
-    const albumEl = side.querySelector('#artist-album');
-    const thumbBtns = Array.from(side.querySelectorAll('.artist-album-thumb'));
-    if (albumEl) {
-      const slides = Array.from(albumEl.querySelectorAll('.artist-album-slide'));
-      const counterEl = albumEl.querySelector('.artist-album-counter');
-      let currentIndex = 0;
+    // 4. DẢI NỀN NÂU GỤ TRẦM TOÀN CHIỀU NGANG: TRÍCH DẪN + TRỤC CỘT MỐC HÀNH TRÌNH
+    const quoteBand = document.getElementById('artist-quote-band');
+    const milestones = Array.isArray(artist.milestones) ? artist.milestones : [];
+    const quoteText =
+      artist.quote ||
+      (story && story.quote) ||
+      `Mỗi tác phẩm ${String(artist.craft || 'thủ công').toLowerCase()} là sợi dây nối dài ký ức và tâm hồn làng nghề Việt.`;
 
-      const showSlide = nextIndex => {
-        if (!slides.length) return;
-        currentIndex = (nextIndex + slides.length) % slides.length;
-        slides.forEach((slide, idx) => {
-          slide.classList.toggle('is-active', idx === currentIndex);
-        });
-        thumbBtns.forEach((btn, idx) => {
-          btn.classList.toggle('is-active', idx === currentIndex);
-        });
-        if (counterEl) {
-          counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
-        }
-      };
-
-      thumbBtns.forEach(btn => {
-        btn.addEventListener('click', () => showSlide(Number(btn.dataset.thumbIndex || 0)));
-      });
-    }
-
-    // 4. PHẦN MỞ RỘNG BÊN DƯỚI: MỐC HÀNH TRÌNH & Q&A + SẢN PHẨM TIÊU BIỂU + YOUTUBE + TRẢI NGHIỆM + NGHỆ NHÂN KHÁC
-    let extraContainer = document.getElementById('artist-extra-sections');
-    if (!extraContainer) {
-      const detailLayout = document.querySelector('.detail-layout');
-      if (detailLayout && detailLayout.parentElement) {
-        extraContainer = document.createElement('div');
-        extraContainer.id = 'artist-extra-sections';
-        extraContainer.className = 'container artist-extra-sections';
-        detailLayout.insertAdjacentElement('afterend', extraContainer);
+    if (quoteBand) {
+      if (quoteText || milestones.length) {
+        quoteBand.hidden = false;
+        quoteBand.innerHTML = `
+          <div class="container quote-band-inner">
+            <svg class="quote-band-emblem" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+              <path d="M18 2 34 18 18 34 2 18 18 2Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M18 7 29 18 18 29 7 18 18 7Z" fill="none" stroke="currentColor" stroke-width="1"/>
+              <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+            </svg>
+            <blockquote class="quote-band-text">“${esc(quoteText)}”</blockquote>
+            ${
+              milestones.length
+                ? `
+                  <ol class="quote-timeline" aria-label="Cột mốc hành trình giữ nghề">
+                    ${milestones.map(([year, desc]) => `
+                      <li class="quote-timeline-item">
+                        <span class="quote-timeline-year">${esc(year)}</span>
+                        <p class="quote-timeline-desc">${esc(desc)}</p>
+                      </li>
+                    `).join('')}
+                  </ol>
+                `
+                : ''
+            }
+          </div>
+        `;
+      } else {
+        quoteBand.hidden = true;
       }
     }
 
+    // 5. PHẦN MỞ RỘNG TRÊN NỀN TRẮNG: VIDEO YOUTUBE + 2 KHỐI VĂN HÓA TỐI GIẢN (KHÔNG GIÁ, KHÔNG NÚT) + TRÒ CHUYỆN + NGHỆ NHÂN KHÁC
+    let extraContainer = document.getElementById('artist-extra-sections');
     if (extraContainer) {
       const youtubeEmbed = toYoutubeEmbedUrl(artist.youtubeUrl);
-      const milestones = Array.isArray(artist.milestones) ? artist.milestones : [];
       const qaList = Array.isArray(artist.qa) ? artist.qa : [];
 
       const otherArtists = (Array.isArray(data.artists) ? data.artists : []).filter(
@@ -672,65 +817,19 @@
         relatedArtists.push(otherArtists[(startPos + i) % otherArtists.length]);
       }
 
-      const expPrice = experience && experience.price ? experience.price : 'Liên hệ đặt lịch tham quan';
-      const expDuration = experience && experience.duration ? experience.duration : 'Theo lịch của xưởng';
+      const expNarrative =
+        artist.experience ||
+        (experience && experience.intro) ||
+        `Ghé thăm không gian xưởng của nghệ nhân ${artist.name} tại ${artist.place} để trực tiếp quan sát từng công đoạn thủ công và lắng nghe câu chuyện giữ nghề.`;
 
       extraContainer.innerHTML = `
         ${
-          milestones.length || qaList.length
-            ? `
-              <section class="artist-story-grid" aria-label="Cột mốc hành trình và trò chuyện cùng nghệ nhân">
-                ${
-                  milestones.length
-                    ? `
-                      <div class="artist-milestones-card">
-                        <p class="card-kicker">Dấu ấn giữ nghề</p>
-                        <h3>Cột mốc hành trình</h3>
-                        <ol class="artist-milestone-list">
-                          ${milestones.map(([year, desc]) => `
-                            <li>
-                              <span class="artist-milestone-year">${esc(year)}</span>
-                              <p>${esc(desc)}</p>
-                            </li>
-                          `).join('')}
-                        </ol>
-                      </div>
-                    `
-                    : ''
-                }
-
-                ${
-                  qaList.length
-                    ? `
-                      <div class="artist-qa-card">
-                        <p class="card-kicker">Góc trò chuyện</p>
-                        <h3>Hỏi – đáp nhanh cùng nghệ nhân</h3>
-                        <div class="artist-qa-list">
-                          ${qaList.map(([q, a]) => `
-                            <div class="artist-qa-item">
-                              <h4>${esc(q)}</h4>
-                              <p>${esc(a)}</p>
-                            </div>
-                          `).join('')}
-                        </div>
-                      </div>
-                    `
-                    : ''
-                }
-              </section>
-            `
-            : ''
-        }
-
-        ${
           youtubeEmbed
             ? `
-              <div class="artist-youtube-section" aria-label="Video giới thiệu nghệ nhân ${esc(artist.name)}">
-                <div class="artist-section-head">
-                  <div>
-                    <p class="card-kicker">Tư liệu tại xưởng</p>
-                    <h3>Không gian làm nghề của Nghệ nhân ${esc(artist.name)}</h3>
-                  </div>
+              <section class="artist-youtube-section" aria-label="Video giới thiệu nghệ nhân ${esc(artist.name)}">
+                <div class="artist-section-head is-centered">
+                  <p class="editorial-kicker">Tư liệu tại xưởng</p>
+                  <h3>Không gian làm nghề của Nghệ nhân ${esc(artist.name)}</h3>
                 </div>
                 <div class="artist-youtube-frame">
                   <iframe
@@ -743,91 +842,80 @@
                     allowfullscreen
                   ></iframe>
                 </div>
-              </div>
+              </section>
             `
             : ''
         }
+
+        <section class="artist-culture-showcase" aria-label="Tác phẩm và trải nghiệm gắn liền với nghệ nhân">
+          ${
+            product
+              ? `
+                <article class="culture-feature-row">
+                  <a class="culture-feature-media" href="${esc(productHref)}" aria-label="Xem tác phẩm ${esc(product.name)}">
+                    <img src="${esc(product.image)}" alt="${esc(product.name)}" loading="lazy">
+                  </a>
+                  <div class="culture-feature-body">
+                    <p class="editorial-kicker">Tác phẩm &amp; Nghệ nhân · ${esc(product.origin)}</p>
+                    <h3><a href="${esc(productHref)}">${esc(product.name)}</a></h3>
+                    <p>${esc(product.description)}</p>
+                    ${product.meaning ? `<p class="culture-feature-detail">${esc(product.meaning)}</p>` : ''}
+                    ${product.material ? `<p class="culture-feature-note"><strong>Chất liệu truyền thống:</strong> ${esc(product.material)}</p>` : ''}
+                  </div>
+                </article>
+              `
+              : ''
+          }
+
+          <article class="culture-feature-row is-reversed">
+            <a class="culture-feature-media" href="${esc(experienceHref)}" aria-label="Tìm hiểu trải nghiệm cùng nghệ nhân ${esc(artist.name)}">
+              <img
+                src="${esc((experience && experience.image) || artist.image)}"
+                alt="Trải nghiệm nghề ${esc(artist.craft.toLowerCase())} cùng nghệ nhân ${esc(artist.name)}"
+                loading="lazy"
+              >
+            </a>
+            <div class="culture-feature-body">
+              <p class="editorial-kicker">Trải nghiệm &amp; Nghệ nhân · ${esc(artist.place)}</p>
+              <h3><a href="${esc(experienceHref)}">Trải nghiệm cùng nghệ nhân ${esc(artist.name)}</a></h3>
+              <p>${esc(expNarrative)}</p>
+              ${
+                experience && experience.summary && experience.summary !== expNarrative
+                  ? `<p class="culture-feature-detail">${esc(experience.summary)}</p>`
+                  : ''
+              }
+            </div>
+          </article>
+        </section>
 
         ${
-          product
+          qaList.length
             ? `
-              <div class="artist-bottom-row artist-product-row" aria-label="Sản phẩm tiêu biểu của nghệ nhân">
-                <div class="artist-experience-box">
-                  <div class="artist-experience-card">
-                    <p class="card-kicker">Tác phẩm đại diện · ${esc(product.origin)}</p>
-                    <h3>${esc(product.name)}</h3>
-                    <div class="artist-exp-pills">
-                      <span class="artist-exp-pill is-price">${esc(product.price || 'Liên hệ nghệ nhân')}</span>
-                      <span class="artist-exp-pill">Chất liệu: ${esc(product.material)}</span>
-                    </div>
-                    <p>${esc(product.description)}</p>
-                    <div class="artist-exp-actions">
-                      <a class="button button-dark" href="${esc(productHref)}">
-                        Xem chi tiết &amp; đặt mua <span aria-hidden="true">↗</span>
-                      </a>
-                      <a class="button button-outline-warm" href="${esc(storyHref)}">
-                        Đọc câu chuyện nghề <span aria-hidden="true">↗</span>
-                      </a>
-                    </div>
-                  </div>
+              <section class="editorial-qa-section" aria-label="Chia sẻ từ nghệ nhân">
+                <div class="artist-section-head">
+                  <p class="editorial-kicker">Góc trò chuyện</p>
+                  <h3>Chia sẻ từ nghệ nhân</h3>
                 </div>
-
-                <figure class="artist-bottom-photo">
-                  <a href="${esc(productHref)}" class="artist-bottom-photo-link">
-                    <img
-                      src="${esc(product.image)}"
-                      alt="${esc(product.name)}"
-                      loading="lazy"
-                    >
-                  </a>
-                </figure>
-              </div>
+                <div class="editorial-qa-grid">
+                  ${qaList.map(([q, a]) => `
+                    <article class="editorial-qa-item">
+                      <h4>${esc(q)}</h4>
+                      <p>${esc(a)}</p>
+                    </article>
+                  `).join('')}
+                </div>
+              </section>
             `
             : ''
         }
-
-        <div class="artist-bottom-row">
-
-          <figure class="artist-bottom-photo">
-            <img
-              src="${esc(artist.image)}"
-              alt="Minh họa nghề ${esc(artist.craft.toLowerCase())} của ${esc(artist.name)}"
-              loading="lazy"
-            >
-          </figure>
-
-          <div class="artist-experience-box">
-            <div class="artist-experience-card">
-              <p class="card-kicker">Hoạt động gắn kết</p>
-              <h3>Trải nghiệm cùng nghệ nhân</h3>
-              <div class="artist-exp-pills">
-                <span class="artist-exp-pill is-price">${esc(expPrice)}</span>
-                <span class="artist-exp-pill">Thời lượng: ${esc(expDuration)}</span>
-                <span class="artist-exp-pill ${isWorkshopOpen ? 'is-open' : ''}">${esc(ws.openStatus)}</span>
-              </div>
-              <p>${esc(artist.experience)}</p>
-              <div class="artist-exp-actions">
-                <a class="button button-dark" href="${esc(experienceHref)}">
-                  Khám phá trải nghiệm <span aria-hidden="true">↗</span>
-                </a>
-                <a class="button button-outline-warm" href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer">
-                  Chỉ đường tới xưởng <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-        </div>
 
         ${
           relatedArtists.length
             ? `
               <section class="artist-related-section" aria-label="Khám phá nghệ nhân khác">
                 <div class="artist-section-head">
-                  <div>
-                    <p class="card-kicker">Kết nối làng nghề Việt</p>
-                    <h3>Khám phá nghệ nhân khác</h3>
-                  </div>
+                  <p class="editorial-kicker">Kết nối làng nghề Việt</p>
+                  <h3>Khám phá nghệ nhân khác</h3>
                 </div>
                 <div class="related-artists-grid">
                   ${relatedArtists.map(item => `
@@ -955,15 +1043,31 @@
       }
     }
 
-    // 2. KHUNG THÔNG TIN CHI TIẾT (TRÁI) + ALBUM 5 ẢNH KÈM THUMBNAIL (PHẢI)
+    // 1.5. DẢI MẢNH DƯỚI VIDEO (ĐỊA PHƯƠNG + ĐIỂM ĐÁNH GIÁ)
+    const metaRatingEl = document.getElementById('product-meta-rating');
+    if (metaRatingEl) {
+      const scoreText = product.rating || (experience && experience.rating) || '9,8';
+      const revTotal = Number(product.reviewCount || 128);
+      metaRatingEl.innerHTML = `
+        <span class="meta-craft-tag">${esc(product.origin || product.place)}</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="meta-star">★ ${esc(scoreText)}/10</span>
+        <span class="meta-count">(${esc(revTotal)} đánh giá)</span>
+      `;
+    }
+
+    // 2. KHUNG THÔNG TIN PHẲNG TRÊN NỀN TRẮNG (TRÁI) + CỤM 3 ẢNH XẾP CHỒNG KÈM "+2 ẢNH" LIGHTBOX (PHẢI)
+    const secondImg = albumImages[1] || albumImages[0];
+    const thirdImg = albumImages[2] || secondImg;
+    const extraPhotoCount = Math.max(0, albumImages.length - 3);
+
     area.innerHTML = `
       <div class="product-middle-row">
 
         <div class="product-info-col">
-
           <div class="product-price-banner">
             <div class="product-price-top">
-              <span class="product-price-label">Giá thành tham khảo</span>
+              <span class="product-price-label">Giá tham khảo</span>
               <span class="product-stock-pill ${isPreorder ? 'is-preorder' : ''}">
                 ${esc(stockStatus)}
               </span>
@@ -996,7 +1100,7 @@
               type="button"
               id="show-product-order"
             >
-              Đăng ký mua hàng
+              Liên hệ đặt sản phẩm
               <span aria-hidden="true">↗</span>
             </button>
             ${
@@ -1024,52 +1128,61 @@
           </div>
 
           <p class="product-order-notice" id="product-order-notice" hidden></p>
-
         </div>
 
         <div class="product-media-col">
           <div
-            class="product-album"
-            id="product-album"
-            aria-label="Album hình ảnh ${esc(product.shortName)}"
+            class="product-collage"
+            id="product-collage"
+            aria-label="Bộ ảnh sản phẩm ${esc(product.shortName || product.name)}"
           >
-            <div class="product-album-slides">
-              ${albumImages.map((imgSrc, index) => `
-                <figure class="product-album-slide ${index === 0 ? 'is-active' : ''}">
-                  <img
-                    src="${esc(imgSrc)}"
-                    alt="${esc(product.shortName)} - Hình ${index + 1}"
-                    loading="lazy"
-                  >
-                </figure>
-              `).join('')}
+            <button
+              type="button"
+              class="product-collage-main"
+              data-open-lightbox="0"
+              aria-label="Phóng to ảnh 1 trong ${albumImages.length} ảnh sản phẩm"
+            >
+              <img
+                src="${esc(albumImages[0])}"
+                alt="${esc(product.shortName || product.name)} - Hình 1"
+                loading="eager"
+              >
+            </button>
+
+            <div class="product-collage-stack">
+              <button
+                type="button"
+                class="product-collage-tile"
+                data-open-lightbox="1"
+                aria-label="Phóng to ảnh 2 sản phẩm"
+              >
+                <img
+                  src="${esc(secondImg)}"
+                  alt="${esc(product.shortName || product.name)} - Hình 2"
+                  loading="lazy"
+                >
+              </button>
+
+              <button
+                type="button"
+                class="product-collage-tile ${extraPhotoCount > 0 ? 'has-more' : ''}"
+                data-open-lightbox="2"
+                aria-label="Xem tất cả ${albumImages.length} ảnh sản phẩm"
+              >
+                <img
+                  src="${esc(thirdImg)}"
+                  alt="${esc(product.shortName || product.name)} - Hình 3"
+                  loading="lazy"
+                >
+                ${
+                  extraPhotoCount > 0
+                    ? `<span class="collage-more-overlay"><strong>+${extraPhotoCount} ảnh</strong><small>Xem đủ ${albumImages.length} góc chụp</small></span>`
+                    : ''
+                }
+              </button>
             </div>
-
-            <span class="product-album-badge">
-              Album ảnh · <strong class="product-album-counter">1 / ${albumImages.length}</strong>
-            </span>
-
-
           </div>
-
-          ${
-            albumImages.length > 1
-              ? `
-                <div class="product-album-thumbs" id="product-album-thumbs" aria-label="Chọn ảnh xem nhanh">
-                  ${albumImages.map((imgSrc, index) => `
-                    <button
-                      type="button"
-                      class="product-album-thumb ${index === 0 ? 'is-active' : ''}"
-                      data-thumb-index="${index}"
-                      aria-label="Xem hình ${index + 1}"
-                    >
-                      <img src="${esc(imgSrc)}" alt="${esc(product.shortName)} thu nhỏ ${index + 1}" loading="lazy">
-                    </button>
-                  `).join('')}
-                </div>
-              `
-              : ''
-          }
+          <p class="product-collage-hint">Bấm vào bất kỳ hình ảnh nào để xem phóng to đủ ${albumImages.length} góc chụp của tác phẩm.</p>
         </div>
 
       </div>
@@ -1099,77 +1212,125 @@
       });
     }
 
-    // Điều khiển Album ảnh + Dải thumbnail
-    const albumEl = area.querySelector('#product-album');
-    const thumbBtns = Array.from(area.querySelectorAll('.product-album-thumb'));
-    if (albumEl) {
-      const slides = Array.from(albumEl.querySelectorAll('.product-album-slide'));
-      const prevBtn = albumEl.querySelector('.product-album-prev');
-      const nextBtn = albumEl.querySelector('.product-album-next');
-      const counterEl = albumEl.querySelector('.artist-album-counter, .product-album-counter');
-      let currentIndex = 0;
+    // Lightbox xem đủ 5 ảnh phóng to (hỗ trợ mũi tên, phím trái/phải, Escape, chọn nhanh thumbnail)
+    const lightboxEl = document.getElementById('product-lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbCounter = document.getElementById('lightbox-counter');
+    const lbThumbs = document.getElementById('lightbox-thumbs');
+    const lbPrev = document.getElementById('lightbox-prev');
+    const lbNext = document.getElementById('lightbox-next');
+    let lbIndex = 0;
 
-      const showSlide = nextIndex => {
-        if (!slides.length) return;
-        currentIndex = (nextIndex + slides.length) % slides.length;
-        slides.forEach((slide, idx) => {
-          slide.classList.toggle('is-active', idx === currentIndex);
+    function updateLightbox(index) {
+      if (!albumImages.length || !lbImg) return;
+      lbIndex = (index + albumImages.length) % albumImages.length;
+      lbImg.src = albumImages[lbIndex];
+      lbImg.alt = `${product.shortName || product.name} - Ảnh ${lbIndex + 1}`;
+      if (lbTitle) lbTitle.textContent = product.shortName || product.name;
+      if (lbCounter) lbCounter.textContent = `${lbIndex + 1} / ${albumImages.length}`;
+      if (lbThumbs) {
+        lbThumbs.querySelectorAll('.lightbox-thumb-btn').forEach((btn, i) => {
+          btn.classList.toggle('is-active', i === lbIndex);
         });
-        thumbBtns.forEach((btn, idx) => {
-          btn.classList.toggle('is-active', idx === currentIndex);
-        });
-        if (counterEl) {
-          counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
-        }
-      };
+      }
+    }
 
-      if (prevBtn) prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
-      if (nextBtn) nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
-      thumbBtns.forEach(btn => {
-        btn.addEventListener('click', () => showSlide(Number(btn.dataset.thumbIndex || 0)));
+    function openLightbox(index) {
+      if (!lightboxEl) return;
+      if (lbThumbs && !lbThumbs.dataset.built) {
+        lbThumbs.dataset.built = '1';
+        lbThumbs.innerHTML = albumImages.map((src, i) => `
+          <button type="button" class="lightbox-thumb-btn" data-lb-idx="${i}" aria-label="Xem ảnh ${i + 1}">
+            <img src="${esc(src)}" alt="" loading="lazy">
+          </button>
+        `).join('');
+        lbThumbs.addEventListener('click', ev => {
+          const btn = ev.target.closest('[data-lb-idx]');
+          if (btn) updateLightbox(Number(btn.dataset.lbIdx || 0));
+        });
+      }
+      updateLightbox(index);
+      lightboxEl.hidden = false;
+      lightboxEl.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeLightbox() {
+      if (!lightboxEl) return;
+      lightboxEl.hidden = true;
+      lightboxEl.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+    }
+
+    area.querySelectorAll('[data-open-lightbox]').forEach(btn => {
+      btn.addEventListener('click', () => openLightbox(Number(btn.dataset.openLightbox || 0)));
+    });
+
+    if (lightboxEl && !lightboxEl.dataset.bound) {
+      lightboxEl.dataset.bound = '1';
+      lightboxEl.querySelectorAll('[data-lightbox-close]').forEach(el => {
+        el.addEventListener('click', closeLightbox);
+      });
+      lbPrev?.addEventListener('click', () => updateLightbox(lbIndex - 1));
+      lbNext?.addEventListener('click', () => updateLightbox(lbIndex + 1));
+      document.addEventListener('keydown', ev => {
+        if (lightboxEl.hidden) return;
+        if (ev.key === 'Escape') closeLightbox();
+        else if (ev.key === 'ArrowLeft') updateLightbox(lbIndex - 1);
+        else if (ev.key === 'ArrowRight') updateLightbox(lbIndex + 1);
       });
     }
 
-    // 3. KHỐI QUY TRÌNH CHẾ TÁC THỦ CÔNG (TỪ product.steps)
+    // 3. DẢI NỀN NÂU GỤ TRẦM TOÀN CHIỀU NGANG: QUY TRÌNH CHẾ TÁC THỦ CÔNG
     const processSection = document.getElementById('product-process-section');
     if (processSection && Array.isArray(product.steps) && product.steps.length) {
       processSection.innerHTML = `
-        <div class="product-section-head">
-          <div>
-            <p class="product-section-kicker">Giá trị thủ công</p>
-            <h2 class="product-section-title">Quy trình chế tác ${esc(product.shortName || product.name)}</h2>
-            <p class="product-section-sub">Mỗi sản phẩm đều trải qua nhiều công đoạn thủ công tỉ mỉ tại ${esc(product.origin)}, tạo nên nét độc bản khác biệt hoàn toàn với hàng công nghiệp.</p>
+        <div class="container process-band-inner">
+          <div class="process-band-head">
+            <svg class="process-band-emblem" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+              <path d="M18 2 34 18 18 34 2 18 18 2Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M18 7 29 18 18 29 7 18 18 7Z" fill="none" stroke="currentColor" stroke-width="1"/>
+              <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+            </svg>
+            <p class="process-band-kicker">Giá trị thủ công · ${esc(product.origin)}</p>
+            <h2 class="process-band-title">Quy trình chế tác ${esc(product.shortName || product.name)}</h2>
           </div>
+
+          <ol class="process-steps-grid ${product.steps.length === 5 ? 'is-five-steps' : ''}">
+            ${product.steps.map((step, index) => {
+              const heading = step[0] || '';
+              const description = step[1] || '';
+              const stepImg = step[2] || product.album?.[index] || product.image || '';
+              const stepNo = String(index + 1).padStart(2, '0');
+              return `
+                <li class="process-step-card">
+                  <div class="process-step-media">
+                    <img
+                      src="${esc(stepImg)}"
+                      alt="Bước ${index + 1}: ${esc(heading)}"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div class="process-step-num-row">
+                    <span class="process-step-num">${stepNo}</span>
+                    <span class="process-step-arrow" aria-hidden="true"></span>
+                  </div>
+                  <div class="process-step-body">
+                    <h3>${esc(heading)}</h3>
+                    <p>${esc(description)}</p>
+                  </div>
+                </li>
+              `;
+            }).join('')}
+          </ol>
         </div>
-        <ol class="process-steps-grid ${product.steps.length === 5 ? 'is-five-steps' : ''}">
-          ${product.steps.map((step, index) => {
-            const heading = step[0] || '';
-            const description = step[1] || '';
-            const stepImg = step[2] || product.album?.[index] || product.image || '';
-            return `
-              <li class="process-step-card">
-                <div class="process-step-media">
-                  <img
-                    src="${esc(stepImg)}"
-                    alt="Bước ${index + 1}: ${esc(heading)}"
-                    loading="lazy"
-                  >
-                  <span class="process-step-num">Bước ${String(index + 1).padStart(2, '0')}</span>
-                </div>
-                <div class="process-step-body">
-                  <h3>${esc(heading)}</h3>
-                  <p>${esc(description)}</p>
-                </div>
-              </li>
-            `;
-          }).join('')}
-        </ol>
       `;
     } else if (processSection) {
       processSection.hidden = true;
     }
 
-    // 4. KHỐI THÔNG SỐ KỸ THUẬT, QUY CÁCH & HƯỚNG DẪN BẢO QUẢN (ĐỌC TỪ CONTENT-DATA.JS)
+    // 4. KHỐI THÔNG SỐ QUY CÁCH & HƯỚNG DẪN BẢO QUẢN PHẲNG TRÊN NỀN TRẮNG
     const careSection = document.getElementById('product-care-section');
     if (careSection) {
       const specs = product.specs || {};
@@ -1183,7 +1344,7 @@
       if (!specItems.length) {
         specItems.push(
           `<li><strong>Trạng thái hiện tại:</strong> ${esc(stockStatus)}.</li>`,
-          `<li><strong>Xác nhận trực tiếp:</strong> Yêu cầu đặt mua sẽ gửi thẳng tới xưởng của nghệ nhân ${esc(personText)}.</li>`
+          `<li><strong>Xác nhận trực tiếp:</strong> Yêu cầu liên hệ sẽ gửi thẳng tới xưởng của nghệ nhân ${esc(personText)}.</li>`
         );
       }
 
@@ -1197,14 +1358,14 @@
       careSection.innerHTML = `
         <div class="product-care-grid">
           <div class="product-care-card">
-            <h3>Thông số kỹ thuật &amp; quy cách</h3>
+            <h3>Thông số quy cách</h3>
             <ul class="product-care-list">
               ${specItems.join('')}
             </ul>
           </div>
 
           <div class="product-care-card">
-            <h3>Hướng dẫn bảo quản sản phẩm</h3>
+            <h3>Hướng dẫn bảo quản</h3>
             <ul class="product-care-list">
               ${careList.map(tip => `<li>${esc(tip)}</li>`).join('')}
             </ul>
@@ -1213,17 +1374,11 @@
       `;
     }
 
-    // 5. KHỐI KẾT NỐI NGHỆ NHÂN & TRẢI NGHIỆM TẠI XƯỞNG
+    // 5. KHỐI KẾT NỐI NGHỆ NHÂN THANH THOÁT TRÊN NỀN TRẮNG
     const connectSection = document.getElementById('product-artisan-connect');
     if (connectSection && artist) {
-      const ws = workshopSettings[artist.id] || {
-        openStatus: 'Đang mở cửa đón khách',
-        openHours: '08:00 – 17:00 (Thứ 2 – Chủ nhật)'
-      };
-      const isOpen = !String(ws.openStatus || '').includes('Tạm ngưng');
       const expHref = experience ? url('trai-nghiem', experience.id) : './trai-nghiem.html';
       const expTitle = experience ? (experience.shortTitle || experience.title) : 'Tham quan xưởng nghề';
-      const expPrice = experience && experience.price ? experience.price : 'Liên hệ đặt lịch tham quan';
 
       connectSection.innerHTML = `
         <div class="artisan-connect-card">
@@ -1235,22 +1390,17 @@
             <p class="product-section-kicker">Người giữ lửa làng nghề</p>
             <h3>Nghệ nhân ${esc(artist.name)}</h3>
             <p class="artisan-connect-meta">${esc(artist.subtitle || artist.craft)} · ${esc(artist.place)}</p>
-            <div class="artisan-connect-badges">
-              <span class="artisan-connect-pill ${isOpen ? 'is-open' : ''}">${esc(ws.openStatus)}</span>
-              <span class="artisan-connect-pill">Giờ mở cửa: ${esc(ws.openHours)}</span>
-            </div>
             <p class="artisan-connect-exp-note">
-              Muốn tận mắt xem quy trình chế tác <strong>${esc(product.shortName || product.name)}</strong>?
-              Tham gia chương trình <strong>${esc(expTitle)}</strong> (${esc(expPrice)}).
+              Ghé thăm xưởng để tận mắt xem quy trình chế tác <strong>${esc(product.shortName || product.name)}</strong> qua hoạt động <strong>${esc(expTitle)}</strong>.
             </p>
           </div>
 
           <div class="artisan-connect-actions">
-            <a class="button button-dark" href="${esc(expHref)}">
+            <a class="button button-modern-primary" href="${esc(expHref)}">
               Khám phá trải nghiệm <span aria-hidden="true">↗</span>
             </a>
-            <a class="button button-secondary" href="${url('nghe-nhan', artist.id)}">
-              Xem hồ sơ nghệ nhân <span aria-hidden="true">↗</span>
+            <a class="button button-modern-ghost" href="${url('nghe-nhan', artist.id)}">
+              Hồ sơ nghệ nhân <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -1259,7 +1409,7 @@
       connectSection.hidden = true;
     }
 
-    // 6. PHẦN ĐÁNH GIÁ SẢN PHẨM + ĐỒNG BỘ PHẢN HỒI NGHỆ NHÂN & KIỂM DUYỆT ADMIN
+        // 6. PHẦN ĐÁNH GIÁ SẢN PHẨM + ĐỒNG BỘ PHẢN HỒI NGHỆ NHÂN & KIỂM DUYỆT ADMIN
     const reviewsSection = document.getElementById('product-reviews-section');
     if (reviewsSection) {
       const REVIEW_STORAGE_KEY = `ngheNhanViet.reviews.prod.${product.id}`;
@@ -1587,133 +1737,142 @@
     const image1 = story.image;
     const image2 = story.inlineImage || (product ? product.image : story.image);
 
-    let content1HTML = '';
-    let content2HTML = '';
-    let content3HTML = '';
+    const tocHTML = sections.length
+      ? `
+        <nav class="article-toc" aria-label="Mục lục bài viết">
+          <span class="article-rail-label">Trong bài viết</span>
+          <ol class="article-toc-list">
+            ${sections.map((s, idx) => `
+              <li>
+                <a href="#story-sec-${idx}">
+                  <span class="toc-num">${String(idx + 1).padStart(2, '0')}</span>
+                  <span>${esc(s.title)}</span>
+                </a>
+              </li>
+            `).join('')}
+          </ol>
+        </nav>
+      `
+      : '';
 
-    if (sections.length >= 3) {
-      content1HTML = `
-        <div class="story-content-block">
-          <p class="article-lead">${esc(story.lead)}</p>
-          <p>${esc(story.opening)}</p>
+    const openingHTML = story.opening
+      ? `<div class="story-content-block"><p>${esc(story.opening)}</p></div>`
+      : '';
+
+    let sectionsBeforeImg2 = '';
+    let sectionsAfterImg2 = '';
+
+    if (sections.length >= 2) {
+      sectionsBeforeImg2 = `
+        <div class="story-content-block" id="story-sec-0">
           <h3>${esc(sections[0].title)}</h3>
           <p>${esc(sections[0].text)}</p>
         </div>
-      `;
-
-      content2HTML = `
-        <div class="story-content-block">
+        <div class="story-content-block" id="story-sec-1">
           <h3>${esc(sections[1].title)}</h3>
           <p>${esc(sections[1].text)}</p>
         </div>
       `;
-
-      content3HTML = `
-        <div class="story-content-block">
-          ${sections.slice(2).map(s => `
-            <h3>${esc(s.title)}</h3>
-            <p>${esc(s.text)}</p>
-          `).join('')}
+      sectionsAfterImg2 = sections.slice(2).map((s, idx) => `
+        <div class="story-content-block" id="story-sec-${idx + 2}">
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.text)}</p>
+        </div>
+      `).join('');
+    } else if (sections.length === 1) {
+      sectionsBeforeImg2 = `
+        <div class="story-content-block" id="story-sec-0">
+          <h3>${esc(sections[0].title)}</h3>
+          <p>${esc(sections[0].text)}</p>
         </div>
       `;
-    } else {
-      content1HTML = `
-        <div class="story-content-block">
-          <p class="article-lead">${esc(story.lead)}</p>
-          <p>${esc(story.opening)}</p>
-        </div>
-      `;
-
-      content2HTML = sections[0]
-        ? `
-          <div class="story-content-block">
-            <h3>${esc(sections[0].title)}</h3>
-            <p>${esc(sections[0].text)}</p>
-          </div>
-        `
-        : '';
-
-      content3HTML = sections[1]
-        ? `
-          <div class="story-content-block">
-            <h3>${esc(sections[1].title)}</h3>
-            <p>${esc(sections[1].text)}</p>
-          </div>
-        `
-        : '';
     }
 
     const sourcesHTML = Array.isArray(story.sources) && story.sources.length
       ? `
         <div class="story-sources">
           <h3>Nguồn tham khảo</h3>
-          <ul class="story-source-list">
-            ${story.sources.map(src => `
+          <ol class="story-source-list">
+            ${story.sources.map((src, idx) => `
               <li>
-                <a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">
-                  ${esc(src.title)}
-                </a>
-                <span class="story-source-publisher">${esc(src.publisher)}</span>
+                <span class="story-source-num">${String(idx + 1).padStart(2, '0')}</span>
+                <div class="story-source-body">
+                  <a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">
+                    ${esc(src.title)}
+                  </a>
+                  <span class="story-source-publisher">${esc(src.publisher)}</span>
+                </div>
               </li>
             `).join('')}
-          </ul>
+          </ol>
         </div>
       `
       : '';
 
     root.innerHTML = `
-      <header class="article-header">
-        <p class="card-kicker">${esc(story.category)}</p>
-        <h1 class="article-title">${esc(story.title)}</h1>
-        <div class="article-meta">
-          <span class="article-meta-dot" aria-hidden="true"></span>
-          <span>${artist ? `Nghệ nhân ${esc(artist.name)} · ${esc(artist.place)}` : esc(story.category)}</span>
-        </div>
-      </header>
+      <div class="article-hero-split">
+        <header class="article-header">
+          <p class="card-kicker">${esc(story.category)}</p>
+          <h1 class="article-title">${esc(story.title)}</h1>
+          <div class="article-meta">
+            <span class="article-meta-dot" aria-hidden="true"></span>
+            <span>${artist ? `Nghệ nhân ${esc(artist.name)} · ${esc(artist.place)}` : esc(story.category)}</span>
+          </div>
+          ${story.lead ? `<p class="article-lead">${esc(story.lead)}</p>` : ''}
+        </header>
 
-      <div class="article-body">
-        ${content1HTML}
-
-        <figure class="article-figure">
-          <img src="${esc(image1)}" alt="Hình minh họa 1: ${esc(story.title)}" loading="eager">
+        <figure class="article-figure article-hero-figure">
+          <img src="${esc(image1)}" alt="${esc(story.title)}" loading="eager">
           <figcaption>${artist ? `Hình ảnh gắn với câu chuyện nghề của nghệ nhân ${esc(artist.name)}.` : `Hình ảnh minh họa câu chuyện ${esc(story.shortTitle)}.`}</figcaption>
         </figure>
+      </div>
 
-        ${content2HTML}
+      <div class="article-body-split">
+        <aside class="article-side-rail" aria-label="Mục lục và nhân vật">
+          ${tocHTML}
 
-        <figure class="article-figure">
-          <img src="${esc(image2)}" alt="Hình minh họa 2: ${esc(story.title)}" loading="lazy">
-          <figcaption>${product ? `Sản phẩm thủ công tiêu biểu: ${esc(product.name)}.` : `Không gian thực hành và gìn giữ nghề truyền thống.`}</figcaption>
-        </figure>
-
-        ${content3HTML}
-
-        ${story.quote ? `<blockquote class="pull-quote">“${esc(story.quote)}”</blockquote>` : ''}
-
-        ${artist ? `
-          <aside class="story-related" aria-label="Thông tin liên quan">
-            <div>
-              <p class="related-label">Khám phá thêm</p>
-              <h3>Nhân vật trong câu chuyện</h3>
-              <p>Nghệ nhân: <strong>${esc(artist.name)}</strong> · Nghề: ${esc(artist.craft.toLowerCase())}.</p>
+          ${artist ? `
+            <div class="story-rail-artisan">
+              <span class="article-rail-label">Nhân vật trong bài</span>
+              <div class="rail-artisan-top">
+                <img class="story-related-avatar" src="${esc(artist.image)}" alt="${esc(artist.name)}">
+                <div>
+                  <h3>${esc(artist.name)}</h3>
+                  <p>${esc(artist.craft)}</p>
+                </div>
+              </div>
+              <a class="card-link rail-artisan-btn" href="${url('nghe-nhan', artist.id)}">
+                Xem hồ sơ nghệ nhân <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <a class="card-link" href="${url('nghe-nhan', artist.id)}">
-              Xem hồ sơ nghệ nhân <span aria-hidden="true">↗</span>
-            </a>
-          </aside>
-        ` : ''}
+          ` : ''}
 
-        ${sourcesHTML}
+          <p class="back-link rail-back-link">
+            <a href="./cau-chuyen-van-hoa.html">← Danh sách câu chuyện</a>
+          </p>
+        </aside>
 
-        <p class="back-link">
-          <a href="./cau-chuyen-van-hoa.html">← Quay lại danh sách câu chuyện</a>
-        </p>
+        <div class="article-body">
+          ${openingHTML}
+          ${sectionsBeforeImg2}
+
+          <figure class="article-figure article-inline-figure">
+            <img src="${esc(image2)}" alt="Hình minh họa: ${esc(story.title)}" loading="lazy">
+            <figcaption>${product ? `Sản phẩm thủ công tiêu biểu: ${esc(product.name)}.` : `Không gian thực hành và gìn giữ nghề truyền thống.`}</figcaption>
+          </figure>
+
+          ${sectionsAfterImg2}
+
+          ${story.quote ? `<blockquote class="pull-quote">“${esc(story.quote)}”</blockquote>` : ''}
+
+          ${sourcesHTML}
+        </div>
       </div>
     `;
 
     const moreContainer = document.getElementById('story-detail-more');
     if (moreContainer && Array.isArray(data.stories)) {
-      const otherStories = data.stories.filter(item => item.id !== story.id);
+      const otherStories = data.stories.filter(item => item.id !== story.id).slice(0, 3);
       moreContainer.innerHTML = otherStories.map(s => {
         const storyLink = url('cau-chuyen', s.id);
         return `
@@ -2067,7 +2226,19 @@
 
     // Gọn dòng mô tả tiêu đề để tránh lặp ý với đoạn intro bên dưới
     if (heroDescription) {
-      heroDescription.textContent = `${experience.place} · ${experience.duration} · Đánh giá ${experience.rating || '9,7'}/10`;
+      heroDescription.textContent = `${experience.place} · ${experience.duration}`;
+    }
+
+    const expMetaRating = document.getElementById('exp-meta-rating');
+    if (expMetaRating) {
+      const scoreVal = experience.rating || '9,7';
+      const revTotal = experience.reviewCount || 150;
+      expMetaRating.innerHTML = `
+        <span class="meta-craft-tag">${esc(experience.province || experience.place)}</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="meta-star">★ ${esc(scoreVal)}/10</span>
+        <span class="meta-count">(${esc(revTotal)} đánh giá)</span>
+      `;
     }
 
     if (cover) {
@@ -2100,7 +2271,7 @@
     const actionsHTML = `
       <div class="experience-actions">
         <button class="button button-dark" type="button" id="show-booking">
-          Đăng ký trải nghiệm <span aria-hidden="true">↗</span>
+          Đặt lịch trải nghiệm <span aria-hidden="true">↗</span>
         </button>
         <button class="button experience-favorite-button" type="button" id="favorite-experience" aria-pressed="false">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -2198,31 +2369,47 @@
       mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(experience.mapQuery)}`;
     }
 
-    // 2.5. TẦNG 2.5: LỊCH TRÌNH DỰ KIẾN + BAO GỒM & LƯU Ý CHUẨN BỊ (ĐỌC TỪ CONTENT-DATA.JS)
-    if (detailsSection) {
-      const itinerary = Array.isArray(experience.itinerary) ? experience.itinerary : [];
-      const includes = Array.isArray(experience.includes) ? experience.includes : [];
-      const bestTime = experience.bestTime || 'Phù hợp tham quan quanh năm vào khung giờ hành chính.';
+    // 2.5. DẢI NỀN NÂU GỤ TRẦM: LỊCH TRÌNH DỰ KIẾN TẠI XƯỞNG + KHỐI PHẲNG BAO GỒM & CHUẨN BỊ
+    const itineraryBand = document.getElementById('experience-itinerary-band');
+    const itinerary = Array.isArray(experience.itinerary) ? experience.itinerary : [];
+    const includes = Array.isArray(experience.includes) ? experience.includes : [];
+    const bestTime = experience.bestTime || 'Phù hợp tham quan quanh năm vào khung giờ hành chính.';
 
-      detailsSection.innerHTML = `
-        ${
-          itinerary.length
-            ? `
-              <p class="exp-section-kicker">Trải nghiệm thực tế</p>
-              <h2 class="exp-section-title">Lịch trình dự kiến tại xưởng</h2>
-              <ol class="exp-itinerary-grid">
-                ${itinerary.map(([stepTitle, stepDesc], idx) => `
-                  <li class="exp-itinerary-card">
+    if (itineraryBand) {
+      if (itinerary.length) {
+        itineraryBand.hidden = false;
+        itineraryBand.innerHTML = `
+          <div class="container itinerary-band-inner">
+            <div class="itinerary-band-head">
+              <svg class="itinerary-band-emblem" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+                <path d="M18 2 34 18 18 34 2 18 18 2Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M18 7 29 18 18 29 7 18 18 7Z" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+              </svg>
+              <p class="itinerary-band-kicker">Trải nghiệm thực tế · ${esc(experience.place)}</p>
+              <h2 class="itinerary-band-title">Lịch trình dự kiến tại xưởng</h2>
+            </div>
+            <ol class="exp-itinerary-grid">
+              ${itinerary.map(([stepTitle, stepDesc], idx) => `
+                <li class="exp-itinerary-card">
+                  <div class="itinerary-step-num-row">
                     <span class="exp-itinerary-num">${String(idx + 1).padStart(2, '0')}</span>
-                    <h3>${esc(stepTitle)}</h3>
-                    <p>${esc(stepDesc)}</p>
-                  </li>
-                `).join('')}
-              </ol>
-            `
-            : ''
-        }
+                    <span class="itinerary-step-arrow" aria-hidden="true"></span>
+                  </div>
+                  <h3>${esc(stepTitle)}</h3>
+                  <p>${esc(stepDesc)}</p>
+                </li>
+              `).join('')}
+            </ol>
+          </div>
+        `;
+      } else {
+        itineraryBand.hidden = true;
+      }
+    }
 
+    if (detailsSection) {
+      detailsSection.innerHTML = `
         <div class="exp-prep-grid">
           <div class="exp-prep-card">
             <h3>Chi phí bao gồm &amp; dịch vụ</h3>
@@ -2512,7 +2699,7 @@
           <div class="nearby-col">
             <div class="nearby-group">
               <h3 class="nearby-group-title">
-                <span class="nearby-icon" aria-hidden="true">🚶</span>
+                <span class="nearby-icon" aria-hidden="true">◆</span>
                 Xung quanh có gì?
               </h3>
               <ul class="nearby-list">
@@ -2524,7 +2711,7 @@
           <div class="nearby-col">
             <div class="nearby-group">
               <h3 class="nearby-group-title">
-                <span class="nearby-icon" aria-hidden="true">🍴</span>
+                <span class="nearby-icon" aria-hidden="true">◆</span>
                 Nhà hàng &amp; quán cà phê
               </h3>
               <ul class="nearby-list">
@@ -2534,7 +2721,7 @@
 
             <div class="nearby-group">
               <h3 class="nearby-group-title">
-                <span class="nearby-icon" aria-hidden="true">🏛️</span>
+                <span class="nearby-icon" aria-hidden="true">◆</span>
                 Địa điểm tham quan hàng đầu
               </h3>
               <ul class="nearby-list">
@@ -2546,7 +2733,7 @@
           <div class="nearby-col">
             <div class="nearby-group">
               <h3 class="nearby-group-title">
-                <span class="nearby-icon" aria-hidden="true">🌿</span>
+                <span class="nearby-icon" aria-hidden="true">◆</span>
                 Không gian cảnh quan trong khu vực
               </h3>
               <ul class="nearby-list">
@@ -2556,7 +2743,7 @@
 
             <div class="nearby-group">
               <h3 class="nearby-group-title">
-                <span class="nearby-icon" aria-hidden="true">🚌</span>
+                <span class="nearby-icon" aria-hidden="true">◆</span>
                 Phương tiện công cộng &amp; di chuyển
               </h3>
               <ul class="nearby-list">

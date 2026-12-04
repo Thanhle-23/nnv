@@ -209,6 +209,15 @@
       if (avatarPlaceholder) {
         avatarPlaceholder.hidden = hasAvatar;
       }
+      const heroAvatarImg = document.getElementById('hero-avatar-img');
+      const heroAvatarPlaceholder = document.getElementById('hero-avatar-placeholder');
+      if (heroAvatarImg) {
+        heroAvatarImg.src = hasAvatar ? currentProfile.avatar : '';
+        heroAvatarImg.hidden = !hasAvatar;
+      }
+      if (heroAvatarPlaceholder) {
+        heroAvatarPlaceholder.hidden = hasAvatar;
+      }
     }
 
     avatarChangeBtn?.addEventListener('click', () => {
@@ -326,10 +335,11 @@
         el.hidden = count === 0;
       };
 
-      setText('tourist-stat-bookings', bookings.length);
-      setText('tourist-stat-orders', orders.length);
-      setText('tourist-stat-favorites', totalFavs);
-      setText('tourist-stat-reviews', reviews.length);
+      const pad2 = n => String(n).padStart(2, '0');
+      setText('tourist-stat-bookings', pad2(bookings.length));
+      setText('tourist-stat-orders', pad2(orders.length));
+      setText('tourist-stat-favorites', pad2(totalFavs));
+      setText('tourist-stat-reviews', pad2(reviews.length));
       setText('tourist-stat-reviews-sub', `${repliedCount} phản hồi từ nghệ nhân`);
 
       setBadge('nav-count-collection', totalFavs);
@@ -398,97 +408,14 @@
     const historyFilterEmpty = document.getElementById('history-filter-empty');
     let activeHistoryFilter = 'all';
 
+    const myOrdersEl = document.getElementById('my-orders');
+    const myBookingsEl = document.getElementById('my-bookings');
+
     function enhanceAndFilterHistory() {
-      const data = window.NepVietData || {};
       const orders = readJson(ORDER_KEY, []);
       const bookings = readJson(BOOKING_KEY, []);
-      const ordersMap = new Map(orders.map(o => [String(o.orderId), o]));
-      const bookingsMap = new Map(bookings.map(b => [String(b.bookingId), b]));
 
-      const myOrdersEl = document.getElementById('my-orders');
-      const myBookingsEl = document.getElementById('my-bookings');
-
-      if (myOrdersEl) {
-        myOrdersEl.querySelectorAll('.me-card').forEach(card => {
-          const removeBtn = card.querySelector('[data-remove-product-order]');
-          const orderId = removeBtn?.dataset.removeProductOrder || '';
-          const order = ordersMap.get(String(orderId));
-          const isApproved = order ? (order.status === 'confirmed' || order.status === 'crafting') : Boolean(card.querySelector('.booking-status.is-approved'));
-          card.dataset.histStatus = isApproved ? 'approved' : 'pending';
-
-          if (!card.dataset.enhanced && order) {
-            card.dataset.enhanced = '1';
-            const content = card.querySelector('.me-card-content');
-            const kicker = content?.querySelector('.card-kicker');
-            const shortCode = `#SP-${String(order.orderId).slice(-5).toUpperCase()}`;
-            if (kicker) {
-              const meta = document.createElement('div');
-              meta.className = 'history-card-meta-strip';
-              meta.innerHTML = `<span class="history-code-pill">${escapeHtml(shortCode)}</span>`;
-              content.insertBefore(meta, kicker);
-            }
-            const prod = (data.products || []).find(p => Number(p.id) === Number(order.productId));
-            const priceText = prod?.price || window.ToiApp?.DEFAULT_PRODUCT_PRICES?.[order.productId] || '';
-            const statusEl = content?.querySelector('.booking-status');
-            if (priceText && statusEl) {
-              const priceP = document.createElement('p');
-              priceP.className = 'history-price-line';
-              priceP.textContent = `Giá tham khảo: ${priceText}`;
-              content.insertBefore(priceP, statusEl);
-            }
-            const actions = content?.querySelector('.me-card-actions');
-            if (actions && order.productId) {
-              const revLink = document.createElement('a');
-              revLink.className = 'card-review-link';
-              revLink.href = `./chi-tiet-san-pham.html?id=${order.productId}#reviews`;
-              revLink.textContent = 'Viết đánh giá';
-              actions.insertBefore(revLink, removeBtn || null);
-            }
-          }
-        });
-      }
-
-      if (myBookingsEl) {
-        myBookingsEl.querySelectorAll('.me-card').forEach(card => {
-          const removeBtn = card.querySelector('[data-remove-experience-booking]');
-          const bookingId = removeBtn?.dataset.removeExperienceBooking || '';
-          const booking = bookingsMap.get(String(bookingId));
-          const isApproved = booking ? booking.status === 'approved' : Boolean(card.querySelector('.booking-status.is-approved'));
-          card.dataset.histStatus = isApproved ? 'approved' : 'pending';
-
-          if (!card.dataset.enhanced && booking) {
-            card.dataset.enhanced = '1';
-            const content = card.querySelector('.me-card-content');
-            const kicker = content?.querySelector('.card-kicker');
-            const shortCode = `#TN-${String(booking.bookingId).slice(-5).toUpperCase()}`;
-            if (kicker) {
-              const meta = document.createElement('div');
-              meta.className = 'history-card-meta-strip';
-              meta.innerHTML = `<span class="history-code-pill">${escapeHtml(shortCode)}</span>`;
-              content.insertBefore(meta, kicker);
-            }
-            const exp = (data.experiences || []).find(e => Number(e.id) === Number(booking.experienceId));
-            const priceText = exp?.price || window.ToiApp?.DEFAULT_EXP_PRICES?.[booking.experienceId] || '';
-            const statusEl = content?.querySelector('.booking-status');
-            if (priceText && statusEl) {
-              const priceP = document.createElement('p');
-              priceP.className = 'history-price-line';
-              priceP.textContent = `Chi phí: ${priceText}`;
-              content.insertBefore(priceP, statusEl);
-            }
-            const actions = content?.querySelector('.me-card-actions');
-            if (actions && booking.experienceId) {
-              const revLink = document.createElement('a');
-              revLink.className = 'card-review-link';
-              revLink.href = `./chi-tiet-trai-nghiem.html?id=${booking.experienceId}#reviews`;
-              revLink.textContent = 'Viết đánh giá';
-              actions.insertBefore(revLink, removeBtn || null);
-            }
-          }
-        });
-      }
-
-      // Áp dụng bộ lọc trạng thái & tìm kiếm
+      // Áp dụng bộ lọc trạng thái & tìm kiếm (dùng data-search-text để tìm đủ mọi trường dù thẻ gọn)
       const keyword = normalizeText(historySearchInput?.value);
       const isFiltering = activeHistoryFilter !== 'all' || Boolean(keyword);
       let visibleOrders = 0;
@@ -502,7 +429,8 @@
         let count = 0;
         container.querySelectorAll('.me-card').forEach(card => {
           const matchStatus = activeHistoryFilter === 'all' || card.dataset.histStatus === activeHistoryFilter;
-          const matchText = !keyword || normalizeText(card.textContent).includes(keyword);
+          const haystack = normalizeText((card.dataset.searchText || '') + ' ' + card.textContent);
+          const matchText = !keyword || haystack.includes(keyword);
           const show = matchStatus && matchText;
           card.hidden = !show;
           if (show) count += 1;
@@ -514,6 +442,335 @@
       if (historyFilterEmpty) {
         historyFilterEmpty.hidden = !(isFiltering && totalRaw > 0 && (visibleOrders + visibleBookings === 0));
       }
+
+      // Nếu modal chi tiết đang mở, đồng bộ lại nội dung mới nhất
+      if (activeHistoryModalState && historyModal && !historyModal.hidden) {
+        renderHistoryDetailModal(activeHistoryModalState.type, activeHistoryModalState.id);
+      }
+    }
+
+    const historyModal = document.getElementById('history-detail-modal');
+    const historyModalBody = document.getElementById('history-detail-body');
+    let activeHistoryModalState = null;
+
+    function cornerSvg(posClass) {
+      return `
+        <svg class="ticket-corner ${posClass}" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 22V4a2 2 0 0 1 2-2h18" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M6 18V7.5A1.5 1.5 0 0 1 7.5 6H18" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="9.5" cy="9.5" r="1.4" fill="currentColor"/>
+        </svg>
+      `;
+    }
+
+    function heritageEmblemSvg() {
+      return `
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="9" y="9" width="46" height="46" rx="4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
+          <path d="M32 14 48 32 32 50 16 32 32 14Z" fill="none" stroke="#a12228" stroke-width="1.6"/>
+          <circle cx="32" cy="32" r="7" fill="none" stroke="#b57c3a" stroke-width="1.5"/>
+          <circle cx="32" cy="32" r="2.5" fill="#a12228"/>
+          <path d="M32 18v5M32 41v5M18 32h5M41 32h5" stroke="#b57c3a" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function buildBarcodeMarkup(seed) {
+      const str = String(seed || 'NNV00001');
+      const widths = [2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 2, 3, 1, 2, 1, 2, 1];
+      return widths
+        .map((w, i) => {
+          const code = str.charCodeAt(i % str.length) || 65;
+          const barW = ((code + w) % 3) + 1;
+          return `<i style="width:${barW}px"></i>`;
+        })
+        .join('');
+    }
+
+    function formatDisplayDate(raw) {
+      if (!raw) return 'Trao đổi với nghệ nhân';
+      const parts = String(raw).split('-');
+      if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      return String(raw);
+    }
+
+    function openHistoryDetailModal(type, id) {
+      if (!historyModal || !historyModalBody) return;
+      activeHistoryModalState = { type, id: String(id) };
+      const ok = renderHistoryDetailModal(type, String(id));
+      if (!ok) {
+        activeHistoryModalState = null;
+        return;
+      }
+      historyModal.hidden = false;
+      historyModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('heritage-modal-open');
+    }
+
+    function closeHistoryDetailModal() {
+      if (!historyModal) return;
+      historyModal.hidden = true;
+      historyModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('heritage-modal-open');
+      activeHistoryModalState = null;
+    }
+
+    function renderExchangeSection(type, id, record) {
+      const hasArtisan = Boolean(record.artisanNote);
+      const replies = Array.isArray(record.customerReplies) ? record.customerReplies : [];
+      const placeholder = type === 'booking'
+        ? 'Nhắn thêm về giờ đến, số người, lưu ý đoàn...'
+        : 'Nhắn thêm về kích thước, mẫu mã, hẹn giờ gọi...';
+
+      return `
+        <div class="heritage-exchange-panel">
+          <div class="heritage-exchange-head">
+            <h3>Trao đổi trực tiếp với nghệ nhân</h3>
+            <span>${hasArtisan ? 'Nghệ nhân đã phản hồi' : 'Chưa thanh toán · Trao đổi hai chiều'}</span>
+          </div>
+
+          ${
+            !hasArtisan && replies.length === 0
+              ? '<p class="heritage-exchange-empty">Yêu cầu đã được gửi tới xưởng nghệ nhân. Bạn có thể nhắn thêm ghi chú hoặc chờ nghệ nhân xác nhận tại đây.</p>'
+              : ''
+          }
+
+          ${
+            hasArtisan
+              ? `<div class="heritage-reply-bubble is-artisan">
+                  <strong>Phản hồi từ nghệ nhân${record.artisanReplyAt ? ` · ${escapeHtml(record.artisanReplyAt)}` : ''}</strong>
+                  ${escapeHtml(record.artisanNote)}
+                </div>`
+              : ''
+          }
+
+          ${
+            replies.length
+              ? replies.map(r => `
+                  <div class="heritage-reply-bubble is-tourist">
+                    <strong>Bạn đã nhắn thêm${r.time ? ` · ${escapeHtml(r.time)}` : ''}</strong>
+                    ${escapeHtml(r.text)}
+                  </div>
+                `).join('')
+              : ''
+          }
+
+          <form class="heritage-modal-reply-form" data-modal-reply-type="${type}" data-modal-reply-id="${escapeHtml(id)}">
+            <input type="text" name="replyText" placeholder="${placeholder}" required>
+            <button type="submit" class="button button-dark">Gửi tin nhắn</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderHistoryDetailModal(type, id) {
+      if (!historyModalBody) return false;
+      const data = window.NGHE_NHAN_VIET_DATA || {};
+
+      if (type === 'booking') {
+        const bookings = readJson(BOOKING_KEY, []);
+        const booking = bookings.find(item => String(item.bookingId) === String(id));
+        if (!booking) {
+          closeHistoryDetailModal();
+          return false;
+        }
+        const isApproved = booking.status === 'approved';
+        const shortCode = `#TN-${String(booking.bookingId).slice(-5).toUpperCase()}`;
+        const exp = (data.experiences || []).find(e => Number(e.id) === Number(booking.experienceId));
+        const priceText = exp?.price || window.ToiApp?.DEFAULT_EXP_PRICES?.[booking.experienceId] || 'Trao đổi trực tiếp tại xưởng';
+        const detailUrl = `./chi-tiet-trai-nghiem.html?id=${booking.experienceId}`;
+
+        historyModalBody.innerHTML = `
+          <div class="heritage-ticket">
+            ${cornerSvg('tl')}${cornerSvg('tr')}${cornerSvg('bl')}${cornerSvg('br')}
+
+            <div class="ticket-main">
+              <div class="ticket-brand-row">
+                <span class="ticket-brand-eyebrow">Nghệ nhân Việt · Vé Trải Nghiệm Làng Nghề</span>
+                <span class="ticket-nonpay-tag">Đặt lịch trực tiếp · Không thanh toán online</span>
+              </div>
+
+              <div class="ticket-hero-row">
+                <img class="ticket-thumb" src="${escapeHtml(booking.image)}" alt="${escapeHtml(booking.shortTitle || booking.title)}">
+                <div class="ticket-title-wrap">
+                  <h2 id="history-modal-title">${escapeHtml(booking.title || booking.shortTitle)}</h2>
+                  <p class="ticket-place-line">${escapeHtml(booking.place || 'Làng nghề truyền thống')}${booking.artistName ? ` · Nghệ nhân ${escapeHtml(booking.artistName)}` : ''}</p>
+                </div>
+              </div>
+
+              <div class="ticket-info-grid">
+                <div class="ticket-field">
+                  <span>Ngày hẹn tham gia</span>
+                  <strong>${escapeHtml(formatDisplayDate(booking.date))}</strong>
+                </div>
+                <div class="ticket-field">
+                  <span>Khung giờ dự kiến</span>
+                  <strong>${escapeHtml(booking.timeSlot || 'Trao đổi với nghệ nhân')}</strong>
+                </div>
+                <div class="ticket-field">
+                  <span>Số lượng khách</span>
+                  <strong>${escapeHtml(booking.people)} khách</strong>
+                </div>
+                <div class="ticket-field">
+                  <span>Hình thức tham gia</span>
+                  <strong>${escapeHtml(booking.visitType || 'Tham quan & trải nghiệm nghề')}</strong>
+                </div>
+                <div class="ticket-field">
+                  <span>Người đăng ký</span>
+                  <strong>${escapeHtml(booking.customerName || 'Du khách')}</strong>
+                </div>
+                <div class="ticket-field">
+                  <span>Liên hệ &amp; Kênh ưu tiên</span>
+                  <strong>${escapeHtml([booking.phone, booking.contactChannel].filter(Boolean).join(' · ') || 'Đang cập nhật')}</strong>
+                </div>
+                ${
+                  booking.email
+                    ? `<div class="ticket-field">
+                        <span>Email nhận xác nhận</span>
+                        <strong>${escapeHtml(booking.email)}</strong>
+                      </div>`
+                    : ''
+                }
+                <div class="ticket-field ${booking.email ? '' : 'is-full'}">
+                  <span>Chi phí tham khảo tại xưởng</span>
+                  <strong class="is-price">${escapeHtml(priceText)}</strong>
+                </div>
+              </div>
+
+              ${
+                booking.note
+                  ? `<div class="ticket-note-box"><strong>Ghi chú gửi nghệ nhân:</strong> ${escapeHtml(booking.note)}</div>`
+                  : ''
+              }
+
+              <div class="heritage-seal ${isApproved ? 'is-approved' : ''}" aria-label="Trạng thái vé">
+                <strong>${isApproved ? 'Đã xác nhận' : 'Chờ xác nhận'}</strong>
+                <span>${isApproved ? 'Lịch đón khách' : 'Xưởng nghệ nhân'}</span>
+              </div>
+            </div>
+
+            <aside class="ticket-stub" aria-label="Cuống vé trải nghiệm">
+              <span class="ticket-stub-kicker">Cuống vé làng nghề</span>
+              <span class="ticket-stub-code">${escapeHtml(shortCode)}</span>
+              <div class="ticket-stub-meta">
+                <strong>${escapeHtml(formatDisplayDate(booking.date))}</strong>
+                <span>${escapeHtml(booking.people)} khách · ${isApproved ? 'Đã duyệt' : 'Chờ duyệt'}</span>
+              </div>
+              <div class="ticket-stub-emblem">
+                ${heritageEmblemSvg()}
+              </div>
+              <div class="ticket-barcode" aria-hidden="true">${buildBarcodeMarkup(shortCode)}</div>
+              <p class="ticket-stub-foot">Xuất trình mã vé này khi đến xưởng trải nghiệm cùng nghệ nhân.</p>
+            </aside>
+          </div>
+
+          ${renderExchangeSection('booking', booking.bookingId, booking)}
+
+          <div class="heritage-modal-footer">
+            <div class="heritage-modal-footer-left">
+              <a class="button button-outline" href="${detailUrl}">Xem trang trải nghiệm ↗</a>
+              <a class="button button-outline" href="${detailUrl}#reviews">Viết đánh giá</a>
+            </div>
+            <div class="heritage-modal-footer-right">
+              <button type="button" class="button button-outline" data-history-print>In / Lưu vé</button>
+              <button type="button" class="remove-booking" data-modal-delete-type="booking" data-modal-delete-id="${escapeHtml(booking.bookingId)}">Hủy lịch hẹn</button>
+            </div>
+          </div>
+        `;
+        return true;
+      }
+
+      if (type === 'order') {
+        const orders = readJson(ORDER_KEY, []);
+        const order = orders.find(item => String(item.orderId) === String(id));
+        if (!order) {
+          closeHistoryDetailModal();
+          return false;
+        }
+        const isApproved = order.status === 'confirmed' || order.status === 'crafting';
+        const shortCode = `#SP-${String(order.orderId).slice(-5).toUpperCase()}`;
+        const prod = (data.products || []).find(p => Number(p.id) === Number(order.productId));
+        const priceText = prod?.price || window.ToiApp?.DEFAULT_PRODUCT_PRICES?.[order.productId] || 'Nghệ nhân báo giá theo yêu cầu';
+        const detailUrl = `./chi-tiet-san-pham.html?id=${order.productId}`;
+
+        historyModalBody.innerHTML = `
+          <div class="heritage-slip">
+            ${cornerSvg('tl')}${cornerSvg('tr')}${cornerSvg('bl')}${cornerSvg('br')}
+
+            <div class="ticket-brand-row">
+              <span class="ticket-brand-eyebrow">Nghệ nhân Việt · Phiếu Liên Hệ Đặt Chế Tác · ${escapeHtml(shortCode)}</span>
+              <span class="ticket-nonpay-tag">Chưa thanh toán · Trao đổi trực tiếp xưởng</span>
+            </div>
+
+            <div class="ticket-hero-row">
+              <img class="ticket-thumb" src="${escapeHtml(order.image)}" alt="${escapeHtml(order.shortName || order.name)}">
+              <div class="ticket-title-wrap">
+                <h2 id="history-modal-title">${escapeHtml(order.name || order.shortName)}</h2>
+                <p class="ticket-place-line">${escapeHtml([order.craft, order.place].filter(Boolean).join(' · ') || 'Sản phẩm thủ công truyền thống')}</p>
+              </div>
+            </div>
+
+            <div class="ticket-info-grid">
+              <div class="ticket-field">
+                <span>Người liên hệ</span>
+                <strong>${escapeHtml(order.customerName || 'Du khách')}</strong>
+              </div>
+              <div class="ticket-field">
+                <span>Số điện thoại &amp; Email</span>
+                <strong>${escapeHtml([order.phone, order.email].filter(Boolean).join(' · ') || 'Đang cập nhật')}</strong>
+              </div>
+              <div class="ticket-field">
+                <span>Số lượng dự kiến</span>
+                <strong>${escapeHtml(order.quantity)} sản phẩm</strong>
+              </div>
+              <div class="ticket-field">
+                <span>Nhu cầu đặt hàng</span>
+                <strong>${escapeHtml(order.requestType || 'Liên hệ tư vấn & đặt chế tác')}</strong>
+              </div>
+              <div class="ticket-field">
+                <span>Kênh liên hệ ưu tiên</span>
+                <strong>${escapeHtml(order.contactChannel || 'Gọi điện / Zalo qua SĐT')}</strong>
+              </div>
+              <div class="ticket-field">
+                <span>Giá tham khảo</span>
+                <strong class="is-price">${escapeHtml(priceText)}</strong>
+              </div>
+              <div class="ticket-field is-full">
+                <span>Khu vực / Địa chỉ nhận hàng</span>
+                <strong>${escapeHtml(order.address || 'Chưa cung cấp — sẽ trao đổi trực tiếp với nghệ nhân')}</strong>
+              </div>
+            </div>
+
+            ${
+              order.note
+                ? `<div class="ticket-note-box"><strong>Ghi chú gửi nghệ nhân:</strong> ${escapeHtml(order.note)}</div>`
+                : ''
+            }
+
+            <div class="heritage-seal ${isApproved ? 'is-approved' : ''}" aria-label="Trạng thái phiếu">
+              <strong>${isApproved ? 'Đã xác nhận' : 'Chờ phản hồi'}</strong>
+              <span>${escapeHtml(order.statusLabel || (isApproved ? 'Xưởng tiếp nhận' : 'Phiếu liên hệ'))}</span>
+            </div>
+          </div>
+
+          ${renderExchangeSection('order', order.orderId, order)}
+
+          <div class="heritage-modal-footer">
+            <div class="heritage-modal-footer-left">
+              <a class="button button-outline" href="${detailUrl}">Xem sản phẩm ↗</a>
+              <a class="button button-outline" href="${detailUrl}#reviews">Viết đánh giá</a>
+            </div>
+            <div class="heritage-modal-footer-right">
+              <button type="button" class="button button-outline" data-history-print>In phiếu</button>
+              <button type="button" class="remove-order" data-modal-delete-type="order" data-modal-delete-id="${escapeHtml(order.orderId)}">Xóa yêu cầu</button>
+            </div>
+          </div>
+        `;
+        return true;
+      }
+
+      return false;
     }
 
     historyFilterBtns.forEach(btn => {
@@ -525,6 +782,91 @@
     });
 
     historySearchInput?.addEventListener('input', enhanceAndFilterHistory);
+
+    // Mở popup Vé trải nghiệm / Phiếu đặt chế tác khi bấm vào thẻ gọn hoặc nút Xem vé / Xem phiếu
+    [myOrdersEl, myBookingsEl].forEach(container => {
+      container?.addEventListener('click', event => {
+        if (event.target.closest('.remove-order, .remove-booking')) return;
+        const trigger = event.target.closest('[data-open-history-detail]');
+        if (!trigger) return;
+        openHistoryDetailModal(trigger.dataset.openHistoryDetail, trigger.dataset.recordId);
+      });
+
+      container?.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        if (event.target.closest('button')) return;
+        const card = event.target.closest('.history-compact-card[data-open-history-detail]');
+        if (!card) return;
+        event.preventDefault();
+        openHistoryDetailModal(card.dataset.openHistoryDetail, card.dataset.recordId);
+      });
+    });
+
+    // Đóng modal khi bấm nền mờ, nút X hoặc phím Escape
+    historyModal?.addEventListener('click', event => {
+      if (event.target.closest('[data-history-modal-close]')) {
+        closeHistoryDetailModal();
+        return;
+      }
+      if (event.target.closest('[data-history-print]')) {
+        window.print();
+        return;
+      }
+      const delBtn = event.target.closest('[data-modal-delete-type]');
+      if (delBtn) {
+        const type = delBtn.dataset.modalDeleteType;
+        const id = delBtn.dataset.modalDeleteId;
+        if (type === 'order') {
+          const next = readJson(ORDER_KEY, []).filter(item => String(item.orderId) !== String(id));
+          writeJson(ORDER_KEY, next);
+          document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
+        } else if (type === 'booking') {
+          const next = readJson(BOOKING_KEY, []).filter(item => String(item.bookingId) !== String(id));
+          writeJson(BOOKING_KEY, next);
+          document.dispatchEvent(new CustomEvent('ngheNhanViet:experienceBookingsChanged'));
+        }
+        closeHistoryDetailModal();
+      }
+    });
+
+    // Gửi tin nhắn trao đổi thêm ngay trong modal Vé / Phiếu
+    historyModal?.addEventListener('submit', event => {
+      const formEl = event.target.closest('.heritage-modal-reply-form');
+      if (!formEl) return;
+      event.preventDefault();
+      const type = formEl.dataset.modalReplyType;
+      const id = formEl.dataset.modalReplyId;
+      const inp = formEl.querySelector('input[name="replyText"]');
+      const text = String(inp?.value || '').trim();
+      if (!id || !text) return;
+
+      if (type === 'order') {
+        const list = readJson(ORDER_KEY, []).map(item => {
+          if (String(item.orderId) !== String(id)) return item;
+          const replies = Array.isArray(item.customerReplies) ? [...item.customerReplies] : [];
+          replies.push({ text, time: formatDateTime(new Date()) });
+          return { ...item, customerReplies: replies };
+        });
+        writeJson(ORDER_KEY, list);
+        document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
+      } else if (type === 'booking') {
+        const list = readJson(BOOKING_KEY, []).map(item => {
+          if (String(item.bookingId) !== String(id)) return item;
+          const replies = Array.isArray(item.customerReplies) ? [...item.customerReplies] : [];
+          replies.push({ text, time: formatDateTime(new Date()) });
+          return { ...item, customerReplies: replies };
+        });
+        writeJson(BOOKING_KEY, list);
+        document.dispatchEvent(new CustomEvent('ngheNhanViet:experienceBookingsChanged'));
+      }
+      renderHistoryDetailModal(type, id);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && historyModal && !historyModal.hidden) {
+        closeHistoryDetailModal();
+      }
+    });
 
     /* -------------------------------------------------------
        5. TAB ĐÁNH GIÁ CỦA TÔI (ĐỒNG BỘ PHẢN HỒI NGHỆ NHÂN)
@@ -1224,8 +1566,23 @@
       if (artisanDashboard) artisanDashboard.hidden = !isArtisan;
       if (adminDashboard) adminDashboard.hidden = !isAdmin;
 
+      document.body.classList.toggle('role-artisan', isArtisan);
+      document.body.classList.toggle('role-admin', isAdmin);
+      document.body.classList.toggle('role-tourist', !isArtisan && !isAdmin);
+
       if (verifiedPill) verifiedPill.hidden = !isArtisan;
       if (adminPill) adminPill.hidden = !isAdmin;
+
+      const heroStatsEl = document.getElementById('tourist-hero-stats');
+      const roleKickerEl = document.getElementById('me-role-kicker');
+      if (heroStatsEl) heroStatsEl.hidden = isArtisan || isAdmin;
+      if (roleKickerEl) {
+        roleKickerEl.textContent = isAdmin
+          ? 'Quản trị hệ thống'
+          : isArtisan
+          ? 'Không gian nghệ nhân'
+          : 'Không gian du khách';
+      }
 
       if (isLogged) {
         if (isAdmin) {
@@ -1266,10 +1623,7 @@
             welcomeDesc.textContent = 'Không gian lưu giữ bộ sưu tập yêu thích và lịch trình trải nghiệm làng nghề của bạn.';
           }
           authActions.innerHTML = `
-            <span class="me-status" style="margin-top:0; padding:8px 14px; font-size:12px;">
-              🧳 Du khách: ${escapeHtml(displayName)}
-            </span>
-            <button class="button button-dark" type="button" id="demo-logout-btn">
+            <button class="button button-outline" type="button" id="demo-logout-btn">
               Đăng xuất
             </button>
           `;
@@ -1394,6 +1748,70 @@
     });
 
     document.addEventListener('submit', event => {
+      const bookingReplyForm = event.target.closest('.artisan-booking-reply-form');
+      if (bookingReplyForm) {
+        event.preventDefault();
+        const bid = bookingReplyForm.dataset.bookingReplyId;
+        const inp = bookingReplyForm.querySelector('input[name="artisanBookingNote"]');
+        const noteText = String(inp?.value || '').trim();
+        if (!bid || !noteText) return;
+        const nowStr = new Intl.DateTimeFormat('vi-VN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        }).format(new Date());
+        const list = readJson(BOOKING_KEY, []).map(item =>
+          String(item.bookingId) === String(bid)
+            ? {
+                ...item,
+                artisanNote: noteText,
+                artisanReplyAt: nowStr,
+                status: 'approved',
+                statusLabel: '✓ Nghệ nhân đã duyệt lịch & phản hồi'
+              }
+            : item
+        );
+        writeJson(BOOKING_KEY, list);
+        pushAdminLog(`Nghệ nhân đã gửi phản hồi & xác nhận lịch trải nghiệm mã #${bid}.`);
+        document.dispatchEvent(new CustomEvent('ngheNhanViet:experienceBookingsChanged'));
+        refreshActiveRoleDashboard();
+        return;
+      }
+
+      const orderReplyForm = event.target.closest('.artisan-order-reply-form');
+      if (orderReplyForm) {
+        event.preventDefault();
+        const oid = orderReplyForm.dataset.orderReplyId;
+        const inp = orderReplyForm.querySelector('input[name="artisanOrderNote"]');
+        const noteText = String(inp?.value || '').trim();
+        if (!oid || !noteText) return;
+        const nowStr = new Intl.DateTimeFormat('vi-VN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        }).format(new Date());
+        const list = readJson(ORDER_KEY, []).map(item =>
+          String(item.orderId) === String(oid)
+            ? {
+                ...item,
+                artisanNote: noteText,
+                artisanReplyAt: nowStr,
+                status: item.status === 'pending' ? 'confirmed' : item.status,
+                statusLabel: item.status === 'crafting' ? '🏺 Đang chế tác & đóng gói' : '✓ Nghệ nhân đã phản hồi & xác nhận'
+              }
+            : item
+        );
+        writeJson(ORDER_KEY, list);
+        pushAdminLog(`Nghệ nhân đã gửi báo giá / phản hồi cho yêu cầu đặt sản phẩm mã #${oid}.`);
+        document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
+        refreshActiveRoleDashboard();
+        return;
+      }
+
       const replyForm = event.target.closest('.artisan-reply-form');
       if (!replyForm) return;
       event.preventDefault();

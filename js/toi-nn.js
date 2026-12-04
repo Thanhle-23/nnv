@@ -193,271 +193,223 @@
       const pendingBookingsList = myBookings.filter(b => b.status !== 'approved');
       const approvedExpCount = myBookings.length - pendingBookingsList.length;
 
+      // Cập nhật số đếm gọn trên thanh mục lục dọc bên trái
+      const setArtNavCount = (id, count) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = `(${count})`;
+        el.hidden = count === 0;
+      };
+      setArtNavCount('art-nav-orders-count', myOrders.length);
+      setArtNavCount('art-nav-bookings-count', myBookings.length);
+      setArtNavCount('art-nav-reviews-count', combinedReviews.length);
+
+      const pad2 = n => String(n).padStart(2, '0');
+      const prodScore = myProduct?.rating || '9,8';
+      const expScore = myExp?.rating || '9,7';
+
+      // TẦNG 1: ĐẦU TRANG XƯỞNG NGHỀ GỌN NHẸ (KHÔNG DÙNG BANNER TỐI)
       const overviewHeroEl = document.getElementById('artisan-overview-hero');
       if (overviewHeroEl) {
-        const isPaused = mySettings.openStatus.includes('Tạm ngưng');
         overviewHeroEl.innerHTML = `
-          <div class="artisan-overview-avatar-wrap">
-            <img
-              class="artisan-overview-avatar"
-              src="${escapeHtml(artist.image)}"
-              alt="Nghệ nhân ${escapeHtml(artist.name)}"
-            >
-            <span class="admin-badge ${isPaused ? 'is-warn' : 'is-ok'}">
-              ${escapeHtml(mySettings.openStatus)}
-            </span>
-          </div>
-
-          <div class="artisan-overview-summary">
-            <div class="artisan-overview-head">
-              <div>
+          <div class="artisan-studio-header">
+            <div class="artisan-studio-identity">
+              <img
+                class="artisan-studio-avatar"
+                src="${escapeHtml(artist.image)}"
+                alt="Nghệ nhân ${escapeHtml(artist.name)}"
+              >
+              <div class="artisan-studio-meta">
                 <h2>${escapeHtml(artist.name)}</h2>
-                <p>${escapeHtml(artist.subtitle || artist.craft)} · ${escapeHtml(artist.place)}</p>
-              </div>
-              <div class="artisan-hero-public-links">
-                <a class="artisan-public-link" href="./chi-tiet-nghe-nhan.html?id=${artist.id}">Hồ sơ công khai ↗</a>
-                ${myProduct ? `<a class="artisan-public-link" href="./chi-tiet-san-pham.html?id=${myProduct.id}">Trang sản phẩm ↗</a>` : ''}
-                ${myExp ? `<a class="artisan-public-link" href="./chi-tiet-trai-nghiem.html?id=${myExp.id}">Trang trải nghiệm ↗</a>` : ''}
+                <p>${escapeHtml(artist.subtitle || 'Nghệ nhân truyền thống')} · ${escapeHtml(artist.craft)} · ${escapeHtml(artist.place)}</p>
               </div>
             </div>
 
-            <div class="artisan-hero-quick-bar">
-              <div class="artisan-hero-quick-controls">
-                <label for="artisan-quick-open-status">Trạng thái đón khách hôm nay:</label>
-                <select id="artisan-quick-open-status" class="admin-select" style="min-width:215px;height:34px;font-size:12.5px;">
-                  <option value="Đang mở cửa đón khách" ${mySettings.openStatus === 'Đang mở cửa đón khách' ? 'selected' : ''}>Đang mở cửa đón khách</option>
-                  <option value="Chỉ nhận đoàn đặt lịch trước" ${mySettings.openStatus === 'Chỉ nhận đoàn đặt lịch trước' ? 'selected' : ''}>Chỉ nhận đoàn đặt lịch trước</option>
-                  <option value="Đang bận mùa vụ / Tạm ngưng đón đoàn" ${mySettings.openStatus.includes('Tạm ngưng') ? 'selected' : ''}>Đang bận mùa vụ / Tạm ngưng đón đoàn</option>
-                </select>
-                <input
-                  type="text"
-                  id="artisan-quick-open-hours"
-                  class="admin-input"
-                  value="${escapeHtml(mySettings.openHours)}"
-                  placeholder="Khung giờ mở cửa..."
-                  style="min-width:190px;height:34px;font-size:12.5px;"
-                >
-                <button type="button" class="admin-mini-btn is-approve" id="btn-artisan-quick-status-save" style="height:34px;padding:0 12px;">
-                  Cập nhật nhanh
-                </button>
+            <div class="artisan-studio-actions">
+              <div class="artisan-hero-public-links">
+                <a class="artisan-public-link" href="./chi-tiet-nghe-nhan.html?id=${artist.id}">Hồ sơ ↗</a>
+                ${myProduct ? `<span class="artisan-link-dot" aria-hidden="true">·</span><a class="artisan-public-link" href="./chi-tiet-san-pham.html?id=${myProduct.id}">Sản phẩm ↗</a>` : ''}
+                ${myExp ? `<span class="artisan-link-dot" aria-hidden="true">·</span><a class="artisan-public-link" href="./chi-tiet-trai-nghiem.html?id=${myExp.id}">Trải nghiệm ↗</a>` : ''}
               </div>
-              <span class="admin-cell-sub">Quy mô đón đoàn: <strong>${escapeHtml(mySettings.maxGuests)}</strong></span>
+              <button type="button" class="artisan-logout-btn" data-artisan-logout>Đăng xuất</button>
             </div>
           </div>
         `;
       }
 
-      // TẦNG 2: 4 Thẻ chỉ số khách đăng ký & đánh giá (bấm vào chuyển thẳng tới mục tương ứng)
+      // TẦNG 2: DẢI 4 CHỈ SỐ KẺ CHỈ MẢNH KHÔNG KHUNG HỘP + THANH TRẠNG THÁI ĐÓN KHÁCH
       const ratingStripEl = document.getElementById('artisan-rating-alert-strip');
       if (ratingStripEl) {
-        const prodScore = myProduct?.rating || '9,8';
-        const prodCount = Number(myProduct?.reviewCount || 140) + savedProdRevs.length;
-        const expScore = myExp?.rating || '9,7';
-        const expCount = Number(myExp?.reviewCount || 155) + savedExpRevs.length;
-
         ratingStripEl.innerHTML = `
-          <button type="button" class="artisan-kpi-card ${pendingOrdersList.length > 0 ? 'is-highlight' : ''}" data-artisan-jump-tab="orders">
-            <div class="artisan-kpi-card-top">
-              <span class="artisan-kpi-card-label">Khách đặt mua sản phẩm</span>
-              <span class="artisan-kpi-card-icon">🏺</span>
-            </div>
-            <div class="artisan-kpi-card-main">
-              <strong>${myOrders.length} đơn đặt mua</strong>
-              <span>${
-                myOrders.length > 0
-                  ? `Tổng ${totalProdQtyOverview} sản phẩm (${pendingOrdersList.length} chờ duyệt)`
-                  : 'Chưa có đơn đặt mua mới'
+          <div class="artisan-metric-strip" aria-label="Tổng quan số liệu xưởng nghề">
+            <button type="button" class="artisan-metric-col" data-artisan-jump-tab="bookings">
+              <span class="artisan-metric-label">Lịch trải nghiệm</span>
+              <strong class="artisan-metric-num">${pad2(pendingBookingsList.length > 0 ? pendingBookingsList.length : myBookings.length)}</strong>
+              <span class="artisan-metric-sub">${
+                pendingBookingsList.length > 0
+                  ? `lịch chờ duyệt · ${totalExpGuestsOverview} khách`
+                  : `đoàn đã đăng ký · ${totalExpGuestsOverview} khách`
               }</span>
-              <small>${confirmedProdCount} đơn đã xác nhận / đang chế tác</small>
-            </div>
-            <span class="artisan-kpi-card-foot">Quản lý đơn mua tại mục 5 →</span>
-          </button>
+              <span class="artisan-metric-link">Xem danh sách →</span>
+            </button>
 
-          <button type="button" class="artisan-kpi-card ${pendingBookingsList.length > 0 ? 'is-highlight' : ''}" data-artisan-jump-tab="bookings">
-            <div class="artisan-kpi-card-top">
-              <span class="artisan-kpi-card-label">Khách đăng ký trải nghiệm</span>
-              <span class="artisan-kpi-card-icon">🗓️</span>
-            </div>
-            <div class="artisan-kpi-card-main">
-              <strong>${myBookings.length} đoàn đăng ký</strong>
-              <span>${
-                myBookings.length > 0
-                  ? `Tổng ${totalExpGuestsOverview} lượt khách (${pendingBookingsList.length} chờ duyệt)`
-                  : 'Chưa có lịch hẹn đoàn mới'
+            <button type="button" class="artisan-metric-col" data-artisan-jump-tab="orders">
+              <span class="artisan-metric-label">Yêu cầu đặt sản phẩm</span>
+              <strong class="artisan-metric-num">${pad2(pendingOrdersList.length > 0 ? pendingOrdersList.length : myOrders.length)}</strong>
+              <span class="artisan-metric-sub">${
+                pendingOrdersList.length > 0
+                  ? `yêu cầu chờ phản hồi · ${totalProdQtyOverview} SP`
+                  : `yêu cầu đặt chế tác · ${totalProdQtyOverview} SP`
               }</span>
-              <small>${approvedExpCount} lịch hẹn đã được duyệt</small>
-            </div>
-            <span class="artisan-kpi-card-foot">Duyệt lịch đón đoàn tại mục 6 →</span>
-          </button>
+              <span class="artisan-metric-link">Xem danh sách →</span>
+            </button>
 
-          <button type="button" class="artisan-kpi-card ${unrepliedReviewsCount > 0 ? 'is-highlight' : ''}" data-artisan-jump-tab="reviews">
-            <div class="artisan-kpi-card-top">
-              <span class="artisan-kpi-card-label">Bình luận &amp; Đánh giá</span>
-              <span class="artisan-kpi-card-icon">🔔</span>
-            </div>
-            <div class="artisan-kpi-card-main">
-              <strong>${unrepliedReviewsCount} chờ phản hồi</strong>
-              <span>Tổng cộng ${combinedReviews.length} bình luận từ du khách</span>
-              <small>${
-                newUserReviewsCount > 0
-                  ? `Có ${newUserReviewsCount} đánh giá mới vừa gửi`
-                  : `${combinedReviews.length - unrepliedReviewsCount} bình luận đã trả lời`
-              }</small>
-            </div>
-            <span class="artisan-kpi-card-foot">Xem &amp; trả lời tại mục 7 →</span>
-          </button>
+            <button type="button" class="artisan-metric-col" data-artisan-jump-tab="reviews">
+              <span class="artisan-metric-label">Bình luận chưa trả lời</span>
+              <strong class="artisan-metric-num">${pad2(unrepliedReviewsCount)}</strong>
+              <span class="artisan-metric-sub">${
+                unrepliedReviewsCount > 0 ? `nhận xét mới cần phản hồi` : `đã phản hồi đủ ${combinedReviews.length} nhận xét`
+              }</span>
+              <span class="artisan-metric-link">Xem &amp; trả lời →</span>
+            </button>
 
-          <button type="button" class="artisan-kpi-card" data-artisan-jump-tab="report">
-            <div class="artisan-kpi-card-top">
-              <span class="artisan-kpi-card-label">Điểm uy tín của xưởng</span>
-              <span class="artisan-kpi-card-icon">★</span>
+            <div class="artisan-metric-col is-static">
+              <span class="artisan-metric-label">Điểm đánh giá</span>
+              <strong class="artisan-metric-num">${escapeHtml(prodScore)} <small>/ 10</small></strong>
+              <span class="artisan-metric-sub">SP ${escapeHtml(prodScore)} · Trải nghiệm ${escapeHtml(expScore)}</span>
+              <span class="artisan-metric-stars" aria-label="Đánh giá xuất sắc">★★★★★</span>
             </div>
-            <div class="artisan-kpi-card-main">
-              <strong>SP ${escapeHtml(prodScore)} · TN ${escapeHtml(expScore)}</strong>
-              <span>Đánh giá chung: ${escapeHtml(myProduct?.reviewLabel || 'Xuất sắc')} (thang 10)</span>
-              <small>${prodCount} lượt chấm SP · ${expCount} lượt chấm TN</small>
+          </div>
+
+          <div class="artisan-hero-quick-bar">
+            <div class="artisan-hero-quick-controls">
+              <label for="artisan-quick-open-status">Đón khách hôm nay:</label>
+              <select id="artisan-quick-open-status" class="admin-select">
+                <option value="Đang mở cửa đón khách" ${mySettings.openStatus === 'Đang mở cửa đón khách' ? 'selected' : ''}>Đang mở cửa đón khách</option>
+                <option value="Chỉ nhận đoàn đặt lịch trước" ${mySettings.openStatus === 'Chỉ nhận đoàn đặt lịch trước' ? 'selected' : ''}>Chỉ nhận đoàn đặt lịch trước</option>
+                <option value="Đang bận mùa vụ / Tạm ngưng đón đoàn" ${mySettings.openStatus.includes('Tạm ngưng') ? 'selected' : ''}>Đang bận mùa vụ / Tạm ngưng đón đoàn</option>
+              </select>
+              <input
+                type="text"
+                id="artisan-quick-open-hours"
+                class="admin-input"
+                value="${escapeHtml(mySettings.openHours)}"
+                placeholder="Khung giờ mở cửa..."
+              >
+              <button type="button" class="artisan-save-status-btn" id="btn-artisan-quick-status-save">
+                Lưu trạng thái
+              </button>
             </div>
-            <span class="artisan-kpi-card-foot">Xem thống kê &amp; báo cáo mục 8 →</span>
-          </button>
+          </div>
         `;
       }
 
-      // TẦNG 3: Khung việc cần xử lý ngay hôm nay + 3 Thẻ tóm tắt trạng thái gian hàng của xưởng
+      // TẦNG 3: SỔ GHI CHÉP PHẲNG "SẮP TỚI TẠI XƯỞNG & YÊU CẦU GẦN ĐÂY"
       const workCardsEl = document.getElementById('artisan-overview-work-cards');
       if (workCardsEl) {
         const pendingTotal = pendingOrdersList.length + pendingBookingsList.length;
-        const pendingTaskCardsHtml = [];
 
-        pendingOrdersList.slice(0, 4).forEach(o => {
-          pendingTaskCardsHtml.push(`
-            <div class="artisan-task-card">
-              <div class="artisan-task-card-info">
-                <span class="admin-badge is-warn" style="margin-bottom:4px;">Đơn mua sản phẩm chờ xác nhận</span>
-                <strong>${escapeHtml(o.customerName)} · Đặt ${escapeHtml(o.quantity)} × ${escapeHtml(o.shortName || o.name)}</strong>
-                <span>SĐT: ${escapeHtml(o.phone)} · Nhận tại: ${escapeHtml(o.address || 'Tại xưởng')}</span>
-                ${o.note ? `<small>Ghi chú: ${escapeHtml(o.note)}</small>` : ''}
+        const formatShortDate = raw => {
+          if (!raw) return 'Trao đổi sau';
+          const p = String(raw).split('-');
+          return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : String(raw);
+        };
+
+        const timelineRows = [];
+
+        pendingBookingsList.slice(0, 3).forEach(b => {
+          timelineRows.push(`
+            <div class="artisan-ledger-row">
+              <div class="artisan-ledger-main">
+                <span class="artisan-ledger-time">${escapeHtml(formatShortDate(b.date))}${b.timeSlot ? ` · ${escapeHtml(b.timeSlot)}` : ''}</span>
+                <div class="artisan-ledger-title">
+                  <i class="status-dot is-warn" aria-hidden="true"></i>
+                  <strong>Lịch trải nghiệm · Chờ duyệt</strong>
+                </div>
+                <p>${escapeHtml(b.customerName || b.name || 'Du khách')} (${escapeHtml(b.people)} khách) — ${escapeHtml(b.shortTitle || b.title)}${b.phone ? ` · SĐT: ${escapeHtml(b.phone)}` : ''}</p>
               </div>
-              <div class="admin-row-actions">
-                <button type="button" class="admin-mini-btn is-approve" data-artisan-confirm-order="${escapeHtml(o.orderId)}">Xác nhận ngay</button>
-                <button type="button" class="admin-mini-btn" data-artisan-jump-tab="orders">Mục 5 →</button>
+              <div class="artisan-ledger-actions">
+                <button type="button" class="admin-mini-btn is-approve" data-artisan-approve-booking="${escapeHtml(b.bookingId)}">Duyệt lịch</button>
+                <button type="button" class="artisan-ledger-link" data-artisan-jump-tab="bookings">Xem lịch →</button>
               </div>
             </div>
           `);
         });
 
-        pendingBookingsList.slice(0, 4).forEach(b => {
-          pendingTaskCardsHtml.push(`
-            <div class="artisan-task-card">
-              <div class="artisan-task-card-info">
-                <span class="admin-badge is-warn" style="margin-bottom:4px;">Lịch trải nghiệm chờ duyệt</span>
-                <strong>Đoàn ${escapeHtml(b.name)} · ${escapeHtml(b.people)} khách (Ngày ${escapeHtml(b.date)})</strong>
-                <span>SĐT: ${escapeHtml(b.phone)} · Chương trình: ${escapeHtml(b.shortTitle || b.title)}</span>
-                ${b.note ? `<small>Ghi chú: ${escapeHtml(b.note)}</small>` : ''}
+        pendingOrdersList.slice(0, 3).forEach(o => {
+          timelineRows.push(`
+            <div class="artisan-ledger-row">
+              <div class="artisan-ledger-main">
+                <span class="artisan-ledger-time">Số lượng: ${escapeHtml(o.quantity)}</span>
+                <div class="artisan-ledger-title">
+                  <i class="status-dot is-warn" aria-hidden="true"></i>
+                  <strong>Đặt chế tác · Chờ phản hồi</strong>
+                </div>
+                <p>${escapeHtml(o.customerName || 'Du khách')} — ${escapeHtml(o.shortName || o.name)}${o.phone ? ` · SĐT: ${escapeHtml(o.phone)}` : ''}</p>
               </div>
-              <div class="admin-row-actions">
-                <button type="button" class="admin-mini-btn is-approve" data-artisan-approve-booking="${escapeHtml(b.bookingId)}">Duyệt lịch ngay</button>
-                <button type="button" class="admin-mini-btn" data-artisan-jump-tab="bookings">Mục 6 →</button>
+              <div class="artisan-ledger-actions">
+                <button type="button" class="admin-mini-btn is-approve" data-artisan-confirm-order="${escapeHtml(o.orderId)}">Xác nhận</button>
+                <button type="button" class="artisan-ledger-link" data-artisan-jump-tab="orders">Xem đơn →</button>
+              </div>
+            </div>
+          `);
+        });
+
+        const approvedBookingsList = myBookings.filter(b => b.status === 'approved');
+        const confirmedOrdersList = myOrders.filter(o => o.status === 'confirmed' || o.status === 'crafting');
+
+        approvedBookingsList.forEach(b => {
+          if (timelineRows.length >= 4) return;
+          timelineRows.push(`
+            <div class="artisan-ledger-row">
+              <div class="artisan-ledger-main">
+                <span class="artisan-ledger-time">${escapeHtml(formatShortDate(b.date))}${b.timeSlot ? ` · ${escapeHtml(b.timeSlot)}` : ''}</span>
+                <div class="artisan-ledger-title">
+                  <i class="status-dot is-ok" aria-hidden="true"></i>
+                  <strong>Lịch đón khách · Đã duyệt</strong>
+                </div>
+                <p>${escapeHtml(b.customerName || b.name || 'Du khách')} (${escapeHtml(b.people)} khách) — ${escapeHtml(b.shortTitle || b.title)}${b.phone ? ` · SĐT: ${escapeHtml(b.phone)}` : ''}</p>
+              </div>
+              <div class="artisan-ledger-actions">
+                <button type="button" class="artisan-ledger-link" data-artisan-jump-tab="bookings">Xem lịch →</button>
+              </div>
+            </div>
+          `);
+        });
+
+        confirmedOrdersList.forEach(o => {
+          if (timelineRows.length >= 4) return;
+          timelineRows.push(`
+            <div class="artisan-ledger-row">
+              <div class="artisan-ledger-main">
+                <span class="artisan-ledger-time">Số lượng: ${escapeHtml(o.quantity)}</span>
+                <div class="artisan-ledger-title">
+                  <i class="status-dot is-gold" aria-hidden="true"></i>
+                  <strong>Đặt chế tác · ${escapeHtml(o.statusLabel || 'Nghệ nhân đã xác nhận')}</strong>
+                </div>
+                <p>${escapeHtml(o.customerName || 'Du khách')} — ${escapeHtml(o.shortName || o.name)}${o.phone ? ` · SĐT: ${escapeHtml(o.phone)}` : ''}</p>
+              </div>
+              <div class="artisan-ledger-actions">
+                <button type="button" class="artisan-ledger-link" data-artisan-jump-tab="orders">Xem đơn →</button>
               </div>
             </div>
           `);
         });
 
         workCardsEl.innerHTML = `
-          <div class="admin-sub-box">
-            <div class="admin-sub-head">
-              <h3>Đăng ký mới cần nghệ nhân xử lý hôm nay</h3>
-              <span>${
-                pendingTotal > 0
-                  ? `${pendingOrdersList.length} đơn mua SP · ${pendingBookingsList.length} lịch hẹn đang chờ duyệt`
-                  : 'Tất cả đăng ký đã được xử lý'
+          <div class="artisan-ledger-section">
+            <div class="artisan-ledger-head">
+              <h3>Sắp tới tại xưởng &amp; Yêu cầu gần đây</h3>
+              <span class="artisan-ledger-summary">${
+                pendingTotal > 0 ? `${pendingTotal} mục đang chờ xác nhận` : 'Mọi yêu cầu hiện tại đã được xử lý'
               }</span>
             </div>
+
             ${
-              pendingTaskCardsHtml.length > 0
-                ? `<div class="artisan-task-cards-list">${pendingTaskCardsHtml.join('')}</div>`
-                : `
-                  <div class="artisan-task-cards-list">
-                    <div class="artisan-task-card">
-                      <div class="artisan-task-card-info">
-                        <strong>✓ Chưa có đơn đặt hàng hoặc lịch hẹn nào đang tồn đọng</strong>
-                        <span>Khi du khách đăng ký mua <em>${escapeHtml(myProduct?.shortName || 'sản phẩm')}</em> hoặc đặt lịch <em>${escapeHtml(myExp?.shortTitle || 'trải nghiệm')}</em>, thẻ thông báo sẽ hiện ngay tại đây để bạn duyệt nhanh.</span>
-                      </div>
-                      <div class="admin-row-actions">
-                        <button type="button" class="admin-mini-btn" data-artisan-jump-tab="orders">Xem DS đơn hàng</button>
-                        <button type="button" class="admin-mini-btn" data-artisan-jump-tab="bookings">Xem DS lịch hẹn</button>
-                      </div>
-                    </div>
-                    <div class="artisan-task-card">
-                      <div class="artisan-task-card-info">
-                        <strong>💬 Tương tác với du khách tại xưởng</strong>
-                        <span>Hiện có <strong>${unrepliedReviewsCount} bình luận</strong> của du khách chưa được phản hồi trên tổng số ${combinedReviews.length} đánh giá.</span>
-                      </div>
-                      <div class="admin-row-actions">
-                        <button type="button" class="admin-mini-btn is-craft" data-artisan-jump-tab="reviews">Trả lời bình luận →</button>
-                      </div>
-                    </div>
-                  </div>
-                `
+              timelineRows.length > 0
+                ? `<div class="artisan-ledger-list">${timelineRows.join('')}</div>`
+                : `<p class="artisan-feed-empty">Hiện chưa có lịch hẹn trải nghiệm hay yêu cầu đặt sản phẩm nào. Khi du khách gửi yêu cầu mới, thông tin sẽ hiện ngay tại đây.</p>`
             }
-          </div>
-
-          <div class="admin-sub-box">
-            <div class="admin-sub-head">
-              <h3>Trạng thái 3 nội dung đang giới thiệu trên website của xưởng</h3>
-              <span>Bấm vào từng thẻ để chỉnh sửa nhanh thông tin</span>
-            </div>
-            <div class="artisan-readiness-grid">
-              <div class="artisan-readiness-card">
-                <div>
-                  <div class="artisan-readiness-head">
-                    <span class="artisan-readiness-kicker">1. Hồ sơ nghệ nhân</span>
-                    <span class="admin-badge is-ok">✓ Đang hiển thị</span>
-                  </div>
-                  <div class="artisan-readiness-body" style="margin-top:8px;">
-                    <strong>${escapeHtml(artist.name)} — ${escapeHtml(artist.craft)}</strong>
-                    <p>Địa phương: ${escapeHtml(artist.place)} · Truyền dạy ${Array.isArray(artist.skills) ? artist.skills.length : 5} nhóm kỹ năng nghề.</p>
-                  </div>
-                </div>
-                <div class="artisan-readiness-actions">
-                  <span class="admin-cell-sub">Mục 2</span>
-                  <button type="button" class="admin-mini-btn" data-artisan-jump-tab="profile">Quản lý hồ sơ →</button>
-                </div>
-              </div>
-
-              <div class="artisan-readiness-card">
-                <div>
-                  <div class="artisan-readiness-head">
-                    <span class="artisan-readiness-kicker">2. Sản phẩm thủ công</span>
-                    <span class="admin-badge is-ok">${escapeHtml(myProduct?.stockStatus ? 'Đang mở bán' : 'Có sẵn tại xưởng')}</span>
-                  </div>
-                  <div class="artisan-readiness-body" style="margin-top:8px;">
-                    <strong>${escapeHtml(myProduct ? myProduct.name : 'Đang cập nhật')}</strong>
-                    <p>Giá niêm yết: <strong>${escapeHtml(myProduct ? myProduct.price : 'Liên hệ')}</strong> · Đã có ${myOrders.length} đơn đăng ký mua.</p>
-                  </div>
-                </div>
-                <div class="artisan-readiness-actions">
-                  <span class="admin-cell-sub">Mục 3</span>
-                  <button type="button" class="admin-mini-btn" data-artisan-jump-tab="products">Quản lý sản phẩm →</button>
-                </div>
-              </div>
-
-              <div class="artisan-readiness-card">
-                <div>
-                  <div class="artisan-readiness-head">
-                    <span class="artisan-readiness-kicker">3. Chuyến trải nghiệm</span>
-                    <span class="admin-badge is-ok">✓ Nhận đặt lịch</span>
-                  </div>
-                  <div class="artisan-readiness-body" style="margin-top:8px;">
-                    <strong>${escapeHtml(myExp ? myExp.title : 'Đang cập nhật')}</strong>
-                    <p>Chi phí: <strong>${escapeHtml(myExp ? myExp.price : 'Miễn phí tham quan')}</strong> · Đã có ${myBookings.length} đoàn đăng ký.</p>
-                  </div>
-                </div>
-                <div class="artisan-readiness-actions">
-                  <span class="admin-cell-sub">Mục 4</span>
-                  <button type="button" class="admin-mini-btn" data-artisan-jump-tab="experiences">Quản lý trải nghiệm →</button>
-                </div>
-              </div>
-            </div>
           </div>
         `;
       }
@@ -727,7 +679,7 @@
                 </div>
                 <div>
                   <dt>Giá thành niêm yết</dt>
-                  <dd style="color:#9e2a2f;">${escapeHtml(myProduct.price || DEFAULT_PRODUCT_PRICES[myProduct.id] || 'Liên hệ nghệ nhân')}</dd>
+                  <dd class="artisan-read-price">${escapeHtml(myProduct.price || DEFAULT_PRODUCT_PRICES[myProduct.id] || 'Liên hệ nghệ nhân')}</dd>
                 </div>
                 <div>
                   <dt>Nguồn gốc xuất xứ</dt>
@@ -803,7 +755,7 @@
                 </div>
                 <div>
                   <dt>Chi phí / Giá trải nghiệm</dt>
-                  <dd style="color:#9e2a2f;">${escapeHtml(myExp.price || DEFAULT_EXP_PRICES[myExp.id] || 'Miễn phí tham quan')}</dd>
+                  <dd class="artisan-read-price">${escapeHtml(myExp.price || DEFAULT_EXP_PRICES[myExp.id] || 'Miễn phí tham quan')}</dd>
                 </div>
                 <div>
                   <dt>Người hướng dẫn</dt>
@@ -900,8 +852,36 @@
                     <span class="admin-cell-title">${escapeHtml(o.quantity)} sản phẩm</span>
                     <span class="admin-cell-sub">${escapeHtml(myProduct?.price || DEFAULT_PRODUCT_PRICES[o.productId] || 'Theo giá xưởng')}</span>
                   </td>
-                  <td>${escapeHtml(o.address || 'Nhận tại xưởng')}</td>
-                  <td><span class="admin-cell-sub">${escapeHtml(o.note || '—')}</span></td>
+                  <td>
+                    <div>${escapeHtml(o.address || 'Chưa cung cấp / Trao đổi sau')}</div>
+                    ${o.requestType ? `<span class="admin-cell-sub"><strong>Nhu cầu:</strong> ${escapeHtml(o.requestType)}</span>` : ''}
+                    ${o.contactChannel ? `<span class="admin-cell-sub"><strong>Kênh:</strong> ${escapeHtml(o.contactChannel)}</span>` : ''}
+                  </td>
+                  <td>
+                    <span class="admin-cell-sub">${escapeHtml(o.note || '—')}</span>
+                    ${
+                      Array.isArray(o.customerReplies) && o.customerReplies.length
+                        ? `<div class="admin-cell-sub" style="margin-top:5px;color:#573e32;"><strong>Khách nhắn thêm:</strong> ${escapeHtml(o.customerReplies[o.customerReplies.length - 1].text)}</div>`
+                        : ''
+                    }
+                    ${
+                      o.artisanNote
+                        ? `<div class="admin-artisan-reply-note" style="margin-top:6px;"><strong>Bạn đã phản hồi:</strong> ${escapeHtml(o.artisanNote)}</div>`
+                        : ''
+                    }
+                    <form class="artisan-order-reply-form" data-order-reply-id="${escapeHtml(o.orderId)}" style="display:flex;gap:6px;margin-top:8px;">
+                      <input
+                        type="text"
+                        name="artisanOrderNote"
+                        class="admin-input"
+                        value="${escapeHtml(o.artisanNote || '')}"
+                        placeholder="Nhập báo giá / hẹn trao đổi với khách..."
+                        style="height:30px;min-width:170px;font-size:12px;"
+                        required
+                      >
+                      <button type="submit" class="admin-mini-btn is-approve">Gửi</button>
+                    </form>
+                  </td>
                   <td>
                     <span class="admin-badge ${isConfirmed || isCrafting ? 'is-ok' : 'is-warn'}">
                       ${escapeHtml(statusBadge)}
@@ -962,9 +942,40 @@
                     <a class="admin-cell-title" href="./chi-tiet-trai-nghiem.html?id=${encodeURIComponent(b.experienceId)}">${escapeHtml(b.shortTitle || b.title)}</a>
                     <span class="admin-cell-sub">${escapeHtml(myExp?.price || DEFAULT_EXP_PRICES[b.experienceId] || b.place)}</span>
                   </td>
-                  <td><strong>${escapeHtml(b.date)}</strong></td>
-                  <td>${escapeHtml(b.people)} người</td>
-                  <td><span class="admin-cell-sub">${escapeHtml(b.note || '—')}</span></td>
+                  <td>
+                    <strong>${escapeHtml(b.date)}</strong>
+                    ${b.timeSlot ? `<span class="admin-cell-sub">${escapeHtml(b.timeSlot)}</span>` : ''}
+                  </td>
+                  <td>
+                    <div>${escapeHtml(b.people)} người</div>
+                    ${b.visitType ? `<span class="admin-cell-sub">${escapeHtml(b.visitType)}</span>` : ''}
+                    ${b.contactChannel ? `<span class="admin-cell-sub"><strong>Kênh:</strong> ${escapeHtml(b.contactChannel)}</span>` : ''}
+                  </td>
+                  <td>
+                    <span class="admin-cell-sub">${escapeHtml(b.note || '—')}</span>
+                    ${
+                      Array.isArray(b.customerReplies) && b.customerReplies.length
+                        ? `<div class="admin-cell-sub" style="margin-top:5px;color:#573e32;"><strong>Khách nhắn thêm:</strong> ${escapeHtml(b.customerReplies[b.customerReplies.length - 1].text)}</div>`
+                        : ''
+                    }
+                    ${
+                      b.artisanNote
+                        ? `<div class="admin-artisan-reply-note" style="margin-top:6px;"><strong>Bạn đã phản hồi:</strong> ${escapeHtml(b.artisanNote)}</div>`
+                        : ''
+                    }
+                    <form class="artisan-booking-reply-form" data-booking-reply-id="${escapeHtml(b.bookingId)}" style="display:flex;gap:6px;margin-top:8px;">
+                      <input
+                        type="text"
+                        name="artisanBookingNote"
+                        class="admin-input"
+                        value="${escapeHtml(b.artisanNote || '')}"
+                        placeholder="Nhập xác nhận giờ đón / lưu ý cho đoàn..."
+                        style="height:30px;min-width:170px;font-size:12px;"
+                        required
+                      >
+                      <button type="submit" class="admin-mini-btn is-approve">Gửi</button>
+                    </form>
+                  </td>
                   <td>
                     <span class="admin-badge ${isApproved ? 'is-ok' : 'is-warn'}">
                       ${isApproved ? 'Đã duyệt lịch' : 'Chờ duyệt'}
@@ -1307,6 +1318,9 @@
     });
 
 
+    const artisanReportTextarea = document.getElementById('artisan-report-textarea');
+    const artisanReportStatus = document.getElementById('artisan-report-status');
+
     document.getElementById('btn-artisan-copy-report')?.addEventListener('click', async () => {
       const content = String(artisanReportTextarea?.value || '');
       if (!content) return;
@@ -1425,6 +1439,13 @@
           pushAdminLog('Nghệ nhân đã xóa phản hồi đánh giá để cập nhật lại.');
           refreshActiveRoleDashboard();
         }
+        return;
+      }
+
+      const artisanLogoutBtn = event.target.closest('[data-artisan-logout]');
+      if (artisanLogoutBtn) {
+        ToiApp.clearSession?.();
+        window.location.reload();
         return;
       }
 

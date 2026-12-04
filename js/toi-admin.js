@@ -93,16 +93,24 @@
       const pendingOrders = scopedOrders.filter(o => o.status !== 'confirmed' && o.status !== 'crafting').length;
       const pendingBookings = scopedBookings.filter(b => b.status !== 'approved').length;
 
-      if (statArtists) statArtists.textContent = String(scopedArtists.length);
+      const pad2 = n => String(n).padStart(2, '0');
+      if (statArtists) statArtists.textContent = pad2(scopedArtists.length);
       if (statArtistsSub) {
         statArtistsSub.textContent = selectedArtist
           ? `${selectedArtist.craft} · ${selectedArtist.province}`
           : `${products.length} sản phẩm · ${experiences.length} trải nghiệm`;
       }
-      if (statOrders) statOrders.textContent = String(scopedOrders.length);
+      if (statOrders) statOrders.textContent = pad2(scopedOrders.length);
       if (statOrdersSub) statOrdersSub.textContent = `${pendingOrders} đơn chờ xử lý`;
-      if (statBookings) statBookings.textContent = String(scopedBookings.length);
+      if (statBookings) statBookings.textContent = pad2(scopedBookings.length);
       if (statBookingsSub) statBookingsSub.textContent = `${pendingBookings} lịch chờ duyệt`;
+
+      const navOrdersCountEl = document.getElementById('admin-nav-orders-count');
+      if (navOrdersCountEl) {
+        const txTotal = scopedOrders.length + scopedBookings.length;
+        navOrdersCountEl.textContent = `(${txTotal})`;
+        navOrdersCountEl.hidden = txTotal === 0;
+      }
 
       const moderationMap = readJson(MODERATION_KEY, {});
       const allReviews = [];
@@ -160,8 +168,15 @@
 
       const activeReviews = allReviews.filter(r => !moderationMap[r.key]?.deleted);
 
-      if (statFeedback) statFeedback.textContent = String(activeReviews.length + savedQuestions.length);
+      const fbTotal = activeReviews.length + savedQuestions.length;
+      if (statFeedback) statFeedback.textContent = pad2(fbTotal);
       if (statFeedbackSub) statFeedbackSub.textContent = `${activeReviews.length} đánh giá · ${savedQuestions.length} câu hỏi`;
+
+      const navRevCountEl = document.getElementById('admin-nav-reviews-count');
+      if (navRevCountEl) {
+        navRevCountEl.textContent = `(${fbTotal})`;
+        navRevCountEl.hidden = fbTotal === 0;
+      }
 
       const workshopsListEl = document.getElementById('admin-workshops-list');
       if (workshopsListEl) {
@@ -211,6 +226,9 @@
               .replace(/- Vai trò: artisan/gi, '— Vai trò: Nghệ nhân')
               .replace(/- Vai trò: tourist/gi, '— Vai trò: Du khách')
               .replace(/\[([a-z]{2}-\d+-\d+)\]/gi, '')
+              .replace(/(đơn[^#\n]{0,30}mã\s*)#(\d{6,}-\d+)/gi, (_, p, code) => `${p}#SP-${code.slice(-5)}`)
+              .replace(/(lịch[^#\n]{0,35}mã\s*)#(\d{6,}-\d+)/gi, (_, p, code) => `${p}#TN-${code.slice(-5)}`)
+              .replace(/#(\d{8,}-\d+)/g, (_, code) => `#${code.slice(-5)}`)
           }));
 
         if (cleanedLogs.length !== activityLogs.length) {
@@ -403,14 +421,14 @@
                   <span class="admin-cell-sub">${escapeHtml(exp?.price || 'Miễn phí tham quan')}</span>
                 </td>
                 <td>
-                  <select class="admin-select" data-admin-ws-status="${art.id}" style="min-width:170px;height:32px;font-size:12px;">
+                  <select class="admin-select" data-admin-ws-status="${art.id}" style="min-width:148px;height:32px;font-size:12px;">
                     <option value="Đang mở cửa đón khách" ${ws.openStatus === 'Đang mở cửa đón khách' ? 'selected' : ''}>Đang mở cửa đón khách</option>
                     <option value="Chỉ nhận đoàn đặt lịch trước" ${ws.openStatus === 'Chỉ nhận đoàn đặt lịch trước' ? 'selected' : ''}>Chỉ nhận đoàn đặt lịch trước</option>
                     <option value="Đang bận mùa vụ / Tạm ngưng đón đoàn" ${ws.openStatus.includes('Tạm ngưng') ? 'selected' : ''}>Tạm ngưng đón đoàn</option>
                   </select>
                 </td>
                 <td>
-                  <input type="text" class="admin-input" data-admin-ws-hours="${art.id}" value="${escapeHtml(ws.openHours)}" style="min-width:155px;height:32px;font-size:12px;">
+                  <input type="text" class="admin-input" data-admin-ws-hours="${art.id}" value="${escapeHtml(ws.openHours)}" style="min-width:136px;height:32px;font-size:12px;">
                 </td>
                 <td>
                   <button type="button" class="admin-mini-btn is-approve" data-admin-save-ws="${art.id}">Lưu</button>
@@ -705,6 +723,13 @@
     adminTabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         activateAdminTab(btn.dataset.adminTab);
+      });
+    });
+
+    document.querySelectorAll('[data-admin-jump-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.adminJumpTab;
+        if (target) activateAdminTab(target);
       });
     });
 
@@ -1064,6 +1089,13 @@
     });
 
     document.addEventListener('click', event => {
+      const adminLogoutBtn = event.target.closest('[data-admin-logout]');
+      if (adminLogoutBtn) {
+        ToiApp.clearSession?.();
+        window.location.reload();
+        return;
+      }
+
       const filterArtistBtn = event.target.closest('[data-admin-filter-artist]');
       if (filterArtistBtn && adminArtistFilter) {
         adminArtistFilter.value = String(filterArtistBtn.dataset.adminFilterArtist);

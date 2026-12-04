@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Những câu chuyện về nghệ nhân, làng nghề và tri thức văn hóa được lưu truyền qua nhiều thế hệ.">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#ffffff">
 <title>Câu chuyện văn hóa | Nghệ nhân Việt</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,61 +84,76 @@ onclick="if (history.length > 1) { history.back(); } else { window.location.href
 
 <main id="main">
 
+<!-- ĐẦU TRANG KIỂU TẠP CHÍ DI SẢN -->
+<header class="story-masthead">
+  <div class="container story-masthead-inner">
+    <p class="story-masthead-kicker">Tạp chí di sản &amp; làng nghề</p>
+    <h1 id="story-page-title">Câu chuyện văn hóa</h1>
+    <div style="width:100%;height:1px;background:#ece7df;margin-top:22px;" aria-hidden="true"></div>
+  </div>
+</header>
+
 <section class="story-page-section" aria-labelledby="story-page-title">
-<div class="container">
+  <div class="container" id="story-grid">
 
+    <!-- TẦNG 1: 2 CỘT KHÍT CHIỀU CAO (TRÁI: 1 BÀI NỔI BẬT LỚN | PHẢI: 5 BÀI ĐỌC THÊM) -->
+    <div class="story-newspaper-layout" id="story-top-tier">
+      <div class="story-col-featured">
+        <div class="story-section-bar">
+          <h2 class="story-col-heading">
+            <span class="story-star" aria-hidden="true">◆</span>
+            Nổi bật
+          </h2>
+        </div>
+        <div id="story-featured-main"></div>
+      </div>
 
+      <aside class="story-col-more" id="story-col-more" aria-label="Đọc thêm câu chuyện văn hóa">
+        <div class="story-section-bar">
+          <h2 class="story-col-heading">Đọc thêm</h2>
+        </div>
+        <div class="story-more-list" id="story-more-list"></div>
+      </aside>
+    </div>
 
-<!-- BỐ CỤC 2 CỘT: CỘT 1 (NỔI BẬT) & CỘT 2 (ĐỌC THÊM) -->
-<div class="story-newspaper-layout" id="story-grid">
+    <!-- TẦNG 2: 3 BÀI CÒN LẠI DÀN ĐỀU TOÀN CHIỀU NGANG (KHÔNG DƯ CHỖ TRỐNG) -->
+    <div class="story-sub-tier" id="story-sub-tier">
+      <div class="story-section-bar">
+        <h2 class="story-col-heading">
+          <span class="story-star" aria-hidden="true">◆</span>
+          Tuyển chọn làng nghề
+        </h2>
+      </div>
+      <div class="story-sub-grid" id="story-featured-sub"></div>
+    </div>
 
-<!-- CỘT 1: NỔI BẬT (1 BÀI LỚN Ở TRÊN + 3 BÀI XẾP NGANG Ở DƯỚI) -->
-<div class="story-col-featured">
-<div class="story-section-bar">
-<h2 class="story-col-heading">
-<span class="story-star" aria-hidden="true">★</span>
-NỔI BẬT
-</h2>
-</div>
+    <noscript>
+      Bật JavaScript để hiển thị danh sách và liên kết chi tiết.
+    </noscript>
+  </div>
+</section>
 
-<div id="story-featured-main"></div>
-<div class="story-sub-grid" id="story-featured-sub"></div>
-</div>
+<!-- DẢI TRÍCH DẪN TÂM HUYẾT TOÀN CHIỀU NGANG: MỖI CÂU NÓI 1 ẢNH NỀN PHỦ KÍN + TỰ CHUYỂN MƯỢT -->
+<section
+  class="story-quote-banner"
+  id="story-quote-box"
+  aria-label="Lời tâm huyết từ nghệ nhân"
+></section>
 
-<!-- CỘT 2: ĐỌC THÊM + TRÍCH DẪN NGHỆ NHÂN + KẾT NỐI TRẢI NGHIỆM -->
-<aside class="story-col-more" aria-label="Đọc thêm câu chuyện văn hóa">
-<div class="story-section-bar">
-<h2 class="story-col-heading">ĐỌC THÊM</h2>
-</div>
-
-<div class="story-more-list" id="story-more-list"></div>
-
-<!-- HỘP TRÍCH DẪN TÂM HUYẾT TỪ NGHỆ NHÂN (LẤY TỪ CONTENT-DATA.JS) -->
-<div class="story-quote-widget" id="story-quote-box" aria-label="Lời tâm huyết từ nghệ nhân"></div>
-
-<!-- HỘP KẾT NỐI NHANH TỪ CÂU CHUYỆN ĐẾN TRẢI NGHIỆM -->
-<div class="story-connect-widget" aria-label="Khám phá thêm">
-<p class="story-kicker">Từ câu chuyện đến trải nghiệm</p>
-<h3>Gặp gỡ nghệ nhân ngoài đời thực</h3>
-<p>Ghé thăm không gian làng nghề hoặc khám phá các tác phẩm thủ công được kể trong từng câu chuyện.</p>
-<div class="story-connect-links">
-<a class="story-connect-btn is-primary" href="./trai-nghiem.html">Khám phá trải nghiệm ↗</a>
-<a class="story-connect-btn" href="./san-pham.html">Xem sản phẩm &amp; nghề ↗</a>
-</div>
-</div>
-</aside>
-
-</div>
-
-<noscript>
-Bật JavaScript để hiển thị danh sách và liên kết chi tiết.
-</noscript>
-
-<p class="demo-note">
-* Nội dung các câu chuyện được tổng hợp từ các nguồn báo chí và tư liệu văn hóa chính thống.
-</p>
-
-</div>
+<!-- KHỐI KẾT NỐI TRẢI NGHIỆM CĂN GIỮA TRÊN NỀN TRẮNG -->
+<section class="story-closing-cta" aria-label="Khám phá trải nghiệm và sản phẩm">
+  <div class="container story-closing-inner">
+    <p class="story-closing-kicker">Từ câu chuyện đến trải nghiệm</p>
+    <h2>Gặp gỡ nghệ nhân ngoài đời thực</h2>
+    <p class="story-closing-desc">Ghé thăm không gian làng nghề hoặc khám phá các tác phẩm thủ công được kể trong từng câu chuyện.</p>
+    <div class="story-closing-actions">
+      <a class="button-pill-primary" href="./trai-nghiem.html">Khám phá trải nghiệm <span aria-hidden="true">↗</span></a>
+      <a class="button-pill-ghost" href="./san-pham.html">Xem sản phẩm &amp; nghề <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="demo-note">
+      * Nội dung các câu chuyện được tổng hợp từ các nguồn báo chí và tư liệu văn hóa chính thống.
+    </p>
+  </div>
 </section>
 
 </main>

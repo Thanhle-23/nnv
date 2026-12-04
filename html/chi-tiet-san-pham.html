@@ -17,7 +17,7 @@ content="Chi tiết sản phẩm thủ công, chất liệu và quy trình làm 
 
 <meta
 name="theme-color"
-content="#faf7f1"
+content="#ffffff"
 >
 
 <title>
@@ -326,115 +326,88 @@ playsinline
 </section>
 
 <!-- =====================================================
-     BREADCRUMB
+     DẢI MẢNH DƯỚI VIDEO: BREADCRUMB + ĐIỂM ĐÁNH GIÁ
 ===================================================== -->
-
-<nav
-class="breadcrumb container"
-aria-label="Đường dẫn trang"
->
-
-<a href="../index.html">
-Trang chủ
-</a>
-
-<span aria-hidden="true">
-›
-</span>
-
-<a href="./san-pham.html">
-Sản phẩm &amp; Nghề
-</a>
-
-<span aria-hidden="true">
-›
-</span>
-
-<span aria-current="page">
-Chi tiết sản phẩm
-</span>
-
-</nav>
-
-<!-- =====================================================
-     PHẦN DƯỚI CHI TIẾT SẢN PHẨM (GIỮ NGUYÊN)
-===================================================== -->
-
-<section
-class="section-pad"
-aria-label="Chi tiết sản phẩm"
->
-
-<div class="container">
-
-<!--
-content-pages.js sẽ tự động render cho từng sản phẩm (?id=1..9):
-- Khung thông tin chi tiết & 3 nút bấm trên 1 hàng (trái) + Album 5 ảnh có nút < > (phải)
--->
-<div class="product-detail"></div>
-
-<!-- =================================================
-     QUY TRÌNH CHẾ TÁC THỦ CÔNG
-================================================== -->
-<section
-class="product-process-section"
-id="product-process-section"
-aria-label="Quy trình chế tác thủ công"
-></section>
-
-<!-- =================================================
-     THÔNG TIN ĐẶT CHẾ TÁC & HƯỚNG DẪN BẢO QUẢN
-================================================== -->
-<section
-class="product-care-section"
-id="product-care-section"
-aria-label="Thông tin đặt hàng và hướng dẫn bảo quản"
-></section>
-
-<!-- =================================================
-     KẾT NỐI NGHỆ NHÂN & TRẢI NGHIỆM TẠI XƯỞNG
-================================================== -->
-<section
-class="product-artisan-connect"
-id="product-artisan-connect"
-aria-label="Nghệ nhân chế tác và trải nghiệm tại xưởng"
-></section>
-
-<!-- =================================================
-     ĐÁNH GIÁ SẢN PHẨM
-================================================== -->
-<section
-class="product-reviews-section"
-id="product-reviews-section"
-aria-label="Đánh giá sản phẩm"
-></section>
-
-<!-- =================================================
-     SẢN PHẨM THỦ CÔNG KHÁC
-================================================== -->
-<section
-class="product-related-section"
-id="product-related-section"
-aria-label="Khám phá sản phẩm thủ công khác"
-></section>
-
-<!-- =================================================
-     QUAY LẠI
-================================================== -->
-
-<p class="back-link">
-
-<a href="./san-pham.html">
-
-← Quay lại bộ sưu tập sản phẩm
-
-</a>
-
-</p>
-
+<div class="product-meta-bar">
+  <div class="container product-meta-bar-inner">
+    <nav class="breadcrumb" aria-label="Đường dẫn trang">
+      <a href="../index.html">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <a href="./san-pham.html">Sản phẩm &amp; Nghề</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Chi tiết sản phẩm</span>
+    </nav>
+    <div class="product-meta-rating" id="product-meta-rating" aria-label="Đánh giá sản phẩm"></div>
+  </div>
 </div>
 
+<!-- =====================================================
+     PHẦN NỘI DUNG CHÍNH NỀN TRẮNG + DẢI QUY TRÌNH NÂU TRẦM
+===================================================== -->
+<section class="section-pad product-editorial-main" aria-label="Chi tiết sản phẩm">
+  <div class="container">
+    <div class="product-detail"></div>
+  </div>
+
+  <!-- Dải nền nâu gụ trầm toàn chiều ngang: Quy trình chế tác thủ công -->
+  <section
+    class="product-process-band"
+    id="product-process-section"
+    aria-label="Quy trình chế tác thủ công"
+  ></section>
+
+  <div class="container">
+    <!-- Thông số quy cách & Hướng dẫn bảo quản -->
+    <section
+      class="product-care-section"
+      id="product-care-section"
+      aria-label="Thông tin đặt hàng và hướng dẫn bảo quản"
+    ></section>
+
+    <!-- Kết nối nghệ nhân & trải nghiệm tại xưởng -->
+    <section
+      class="product-artisan-connect"
+      id="product-artisan-connect"
+      aria-label="Nghệ nhân chế tác và trải nghiệm tại xưởng"
+    ></section>
+
+    <!-- Đánh giá sản phẩm -->
+    <section
+      class="product-reviews-section"
+      id="product-reviews-section"
+      aria-label="Đánh giá sản phẩm"
+    ></section>
+
+    <!-- Sản phẩm thủ công khác -->
+    <section
+      class="product-related-section"
+      id="product-related-section"
+      aria-label="Khám phá sản phẩm thủ công khác"
+    ></section>
+
+    <p class="back-link">
+      <a href="./san-pham.html">← Quay lại bộ sưu tập sản phẩm</a>
+    </p>
+  </div>
 </section>
+
+<!-- LIGHTBOX XEM ĐỦ 5 ẢNH SẢN PHẨM PHÓNG TO -->
+<div class="product-lightbox" id="product-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Xem ảnh sản phẩm phóng to">
+  <div class="product-lightbox-backdrop" data-lightbox-close></div>
+  <div class="product-lightbox-stage">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Đóng khung xem ảnh">×</button>
+    <button type="button" class="lightbox-nav is-prev" id="lightbox-prev" aria-label="Ảnh trước">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption class="lightbox-caption">
+        <span id="lightbox-title"></span>
+        <span id="lightbox-counter">1 / 5</span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav is-next" id="lightbox-next" aria-label="Ảnh tiếp theo">›</button>
+    <div class="lightbox-thumbs" id="lightbox-thumbs" aria-label="Chọn nhanh ảnh sản phẩm"></div>
+  </div>
+</div>
 
 </main>
 
@@ -468,13 +441,23 @@ data-order-close
 ×
 </button>
 
-<p class="form-kicker">SẢN PHẨM THỦ CÔNG</p>
+<p class="form-kicker">LIÊN HỆ TRỰC TIẾP VỚI XƯỞNG NGHỆ NHÂN</p>
 
 <h2 id="order-modal-title">
-Đăng ký mua hàng
+Liên hệ đặt sản phẩm
 </h2>
 
 <p class="booking-experience-name" id="order-product-name"></p>
+
+<div class="order-inquiry-box" id="order-product-summary">
+  <div class="order-inquiry-meta">
+    <span id="order-artisan-meta">Nghệ nhân phụ trách: Đang cập nhật</span>
+    <span id="order-price-meta">Giá tham khảo: Liên hệ nghệ nhân</span>
+  </div>
+  <p class="order-inquiry-note">
+    Đây là yêu cầu trao đổi đặt hàng trực tiếp, chưa phát sinh thanh toán. Nghệ nhân sẽ liên hệ lại để thống nhất mẫu mã, chi phí cụ thể và thời gian hoàn thiện.
+  </p>
+</div>
 
 <form class="booking-form" id="product-order-form">
 
@@ -508,13 +491,13 @@ required
 type="tel"
 name="phone"
 autocomplete="tel"
-placeholder="Số điện thoại"
+placeholder="Số điện thoại / Zalo"
 required
 >
 </label>
 
 <label>
-<span>Số lượng</span>
+<span>Số lượng dự kiến</span>
 <input
 type="number"
 name="quantity"
@@ -525,23 +508,40 @@ required
 >
 </label>
 
+<label>
+<span>Nhu cầu của bạn</span>
+<select name="requestType">
+  <option value="Mua mẫu có sẵn tại xưởng">Mua mẫu có sẵn tại xưởng</option>
+  <option value="Đặt chế tác riêng theo kích thước / mẫu">Đặt chế tác riêng theo kích thước / mẫu</option>
+  <option value="Cần nghệ nhân tư vấn thêm trước khi chốt">Cần nghệ nhân tư vấn thêm trước khi chốt</option>
+</select>
+</label>
+
+<label>
+<span>Kênh liên hệ ưu tiên</span>
+<select name="contactChannel">
+  <option value="Gọi điện / Zalo qua SĐT">Gọi điện / Zalo qua SĐT</option>
+  <option value="Trao đổi qua Email">Trao đổi qua Email</option>
+  <option value="Trao đổi trực tiếp tại xưởng">Trao đổi trực tiếp tại xưởng</option>
+</select>
+</label>
+
 <label class="booking-note-field">
-<span>Địa chỉ nhận hàng</span>
+<span>Khu vực / Địa chỉ nhận dự kiến (không bắt buộc)</span>
 <input
 type="text"
 name="address"
 autocomplete="street-address"
-placeholder="Nhập địa chỉ nhận sản phẩm"
-required
+placeholder="Có thể để trống nếu bạn chỉ cần tư vấn trước"
 >
 </label>
 
 <label class="booking-note-field">
-<span>Ghi chú</span>
+<span>Nội dung trao đổi với nghệ nhân</span>
 <textarea
 name="note"
 rows="3"
-placeholder="Ghi chú thêm cho nghệ nhân (không bắt buộc)"
+placeholder="Ví dụ: kích thước, màu sắc/hoa văn mong muốn, dịp tặng quà hoặc khung giờ tiện nghe máy..."
 ></textarea>
 </label>
 
@@ -560,7 +560,7 @@ Hủy
 class="button button-dark"
 type="submit"
 >
-Gửi đăng ký
+Gửi yêu cầu cho nghệ nhân
 </button>
 </div>
 

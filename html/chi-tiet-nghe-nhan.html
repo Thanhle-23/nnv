@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Hồ sơ nghệ nhân và hành trình gìn giữ nghề truyền thống tại Nghệ nhân Việt.">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#ffffff">
 <title>Hồ sơ nghệ nhân | Nghệ nhân Việt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,26 +107,31 @@ playsinline
 <div class="container artist-hero-content" id="artist-hero-content"></div>
 </section>
 
-<nav aria-label="Đường dẫn trang" class="breadcrumb container">
-<a href="../index.html">Trang chủ</a>
-<span aria-hidden="true">›</span>
-<a href="./nghe-nhan.html">Nghệ nhân</a>
-<span aria-hidden="true">›</span>
-<span aria-current="page">Hồ sơ nghệ nhân</span>
-</nav>
-
-<section aria-label="Hồ sơ nghệ nhân" class="section-pad">
-<!-- Dải thông tin nhanh về xưởng nghệ nhân -->
-<div class="container artist-fact-strip" id="artist-fact-strip"></div>
-
-<!-- Hàng 1: Trái = Hành trình & Kỹ năng (.detail-content) | Phải = Album 5 ảnh kèm thumbnail + nút hành động (.detail-side) -->
-<div class="container detail-layout">
-<article class="detail-content"></article>
-<aside class="detail-side"></aside>
+<div class="artist-meta-bar">
+  <div class="container artist-meta-bar-inner">
+    <nav aria-label="Đường dẫn trang" class="breadcrumb">
+      <a href="../index.html">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <a href="./nghe-nhan.html">Nghệ nhân</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Hồ sơ nghệ nhân</span>
+    </nav>
+    <div class="artist-meta-rating" id="artist-meta-rating" aria-label="Đánh giá từ du khách"></div>
+  </div>
 </div>
 
-<!-- Hàng 2 & 3: Video YouTube + Ảnh nghệ nhân (trái) & Trải nghiệm cùng nghệ nhân (phải) -->
-<div class="container artist-extra-sections" id="artist-extra-sections"></div>
+<section aria-label="Hồ sơ nghệ nhân" class="section-pad artist-editorial-main">
+  <!-- Hàng 1: Trái = Câu chuyện & Dấu ấn tay nghề (.detail-content) | Phải = Cụm ảnh tạp chí + Nút hiện đại (.detail-side) -->
+  <div class="container detail-layout">
+    <article class="detail-content"></article>
+    <aside class="detail-side"></aside>
+  </div>
+
+  <!-- Dải nền nâu gụ trầm toàn chiều ngang: Trích dẫn tâm huyết & Trục cột mốc hành trình -->
+  <section class="artist-quote-band" id="artist-quote-band" aria-label="Trích dẫn và cột mốc hành trình"></section>
+
+  <!-- Phần mở rộng trên nền trắng thanh lịch: Video YouTube + Tác phẩm & Trải nghiệm tối giản + Trò chuyện + Nghệ nhân khác -->
+  <div class="container artist-extra-sections" id="artist-extra-sections"></div>
 </section>
 
 </main>

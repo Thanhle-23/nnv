@@ -628,10 +628,16 @@
       email: String(formData.get('email') || '').trim(),
       phone: String(formData.get('phone') || '').trim(),
       date: String(formData.get('date') || ''),
+      timeSlot: String(formData.get('timeSlot') || 'Buổi sáng (08:30 – 11:30)').trim(),
       people: Math.max(1, Number(formData.get('people') || 1)),
+      visitType: String(formData.get('visitType') || 'Tham quan & tự tay thực hành nghề').trim(),
+      contactChannel: String(formData.get('contactChannel') || 'Gọi điện / Zalo qua SĐT').trim(),
       note: String(formData.get('note') || '').trim(),
+      artisanNote: '',
+      artisanReplyAt: '',
+      customerReplies: [],
       status: 'pending',
-      statusLabel: 'Đã đăng ký · Chờ nghệ nhân duyệt',
+      statusLabel: 'Đã gửi lịch hẹn · Chờ nghệ nhân xác nhận',
       createdAt: new Date().toISOString()
     };
 
@@ -699,8 +705,52 @@
       `;
     }
 
+    function populateBookingModalMeta() {
+      const artist = experience.artistId ? findArtist(experience.artistId) : null;
+      const artisanMeta = document.getElementById('booking-artisan-meta');
+      const priceMeta = document.getElementById('booking-price-meta');
+      const workshopMeta = document.getElementById('booking-workshop-meta');
+      const priceText = experience.price || window.NgheNhanVietSync?.DEFAULT_EXP_PRICES?.[experience.id] || 'Miễn phí tham quan';
+      if (artisanMeta) {
+        artisanMeta.textContent = `Nghệ nhân hướng dẫn: ${artist ? artist.name : 'Đang cập nhật'}`;
+      }
+      if (priceMeta) {
+        priceMeta.textContent = `Chi phí tham khảo: ${priceText}`;
+      }
+      if (workshopMeta && artist) {
+        try {
+          const wsMap = JSON.parse(localStorage.getItem('ngheNhanViet.artisanWorkshopSettings') || '{}');
+          const ws = wsMap[artist.id];
+          const openStatus = ws?.openStatus || 'Đang mở cửa đón khách';
+          const openHours = ws?.openHours || '08:00 – 17:00 (Thứ 2 – Chủ nhật)';
+          workshopMeta.textContent = `Trạng thái xưởng: ${openStatus} · ${openHours}`;
+        } catch {
+          workshopMeta.textContent = '';
+        }
+      }
+    }
+
+    function autoFillBookingFromProfile() {
+      if (!form) return;
+      try {
+        const settings = JSON.parse(localStorage.getItem('ngheNhanViet.userSettings') || '{}');
+        if (settings && settings.autoFillProfile === false) return;
+        const profile = JSON.parse(localStorage.getItem('ngheNhanViet.userProfile') || '{}');
+        if (!profile || typeof profile !== 'object') return;
+        const setIfEmpty = (fieldName, val) => {
+          const inp = form.querySelector(`[name="${fieldName}"]`);
+          if (inp && !inp.value.trim() && val) inp.value = String(val).trim();
+        };
+        setIfEmpty('name', profile.name);
+        setIfEmpty('email', profile.email);
+        setIfEmpty('phone', profile.phone);
+      } catch {}
+    }
+
     function openBookingModal() {
       if (!modal) return;
+      populateBookingModalMeta();
+      autoFillBookingFromProfile();
       modal.hidden = false;
       document.body.classList.add('modal-open');
       requestAnimationFrame(() => {
@@ -754,47 +804,76 @@
       }
 
       closeBookingModal();
-      showNotice('Đăng ký đã được lưu. Xem lại trong mục Tôi → Lịch sử đăng ký.');
+      showNotice('Đã gửi yêu cầu đặt lịch trải nghiệm tới nghệ nhân. Theo dõi xác nhận tại mục Tôi → Lịch sử đăng ký.');
     });
 
     renderFavoriteButton();
   }
 
   function bookingCard(booking) {
-    const url = experienceDetailUrl(booking.experienceId);
     const isApproved = booking.status === 'approved';
-    const statusText = booking.statusLabel || (isApproved ? '✓ Nghệ nhân đã duyệt lịch' : 'Đã đăng ký');
+    const statusText = booking.statusLabel || (isApproved ? 'Đã duyệt lịch' : 'Chờ xác nhận');
+    const shortCode = `#TN-${String(booking.bookingId || '').slice(-5).toUpperCase()}`;
+    const hasReply = Boolean(booking.artisanNote);
+    const searchBlob = [
+      shortCode,
+      booking.shortTitle || booking.title,
+      booking.place,
+      booking.artistName,
+      booking.customerName,
+      booking.phone,
+      booking.date,
+      booking.timeSlot,
+      booking.visitType,
+      booking.contactChannel,
+      booking.note,
+      statusText
+    ].filter(Boolean).join(' ');
 
     return `
-      <article class="me-card booking-experience-card">
-        <a class="me-card-image" href="${url}">
+      <article
+        class="me-card booking-experience-card history-compact-card is-ticket-card"
+        data-open-history-detail="booking"
+        data-record-id="${escapeHtml(booking.bookingId)}"
+        data-hist-status="${isApproved ? 'approved' : 'pending'}"
+        data-search-text="${escapeHtml(searchBlob)}"
+        tabindex="0"
+        role="button"
+        aria-label="Mở vé trải nghiệm ${escapeHtml(booking.shortTitle || booking.title)}"
+      >
+        <div class="me-card-image history-compact-thumb">
           <img
             src="${escapeHtml(booking.image)}"
             alt="${escapeHtml(booking.shortTitle || booking.title)}"
             loading="lazy"
           >
-        </a>
-        <div class="me-card-content">
-          <p class="card-kicker">${escapeHtml(booking.place)}</p>
-          <h3>
-            <a href="${url}">${escapeHtml(booking.shortTitle || booking.title)}</a>
-          </h3>
-          <p><strong>Ngày:</strong> ${escapeHtml(formatDate(booking.date))}</p>
-          <p><strong>Số người:</strong> ${escapeHtml(booking.people)}</p>
-          ${booking.artistName ? `<p><strong>Nghệ nhân:</strong> ${escapeHtml(booking.artistName)}</p>` : ''}
-          <span class="me-status booking-status ${isApproved ? 'is-approved' : ''}">
+          <span class="history-thumb-code">${escapeHtml(shortCode)}</span>
+          ${hasReply ? '<span class="history-thumb-reply">Có phản hồi</span>' : ''}
+        </div>
+        <div class="me-card-content history-compact-body">
+          <p class="card-kicker">${escapeHtml(booking.place || 'Trải nghiệm làng nghề')}</p>
+          <h3>${escapeHtml(booking.shortTitle || booking.title)}</h3>
+          <p class="history-compact-summary">
+            ${escapeHtml(formatDate(booking.date))} · ${escapeHtml(booking.people)} khách
+          </p>
+          <span class="me-status booking-status ${isApproved ? 'is-approved' : 'is-pending'}">
             ${escapeHtml(statusText)}
           </span>
-          <div class="me-card-actions">
-            <a class="card-link" href="${url}">
-              Xem trải nghiệm <span aria-hidden="true">↗</span>
-            </a>
+          <div class="me-card-actions history-compact-actions">
+            <button
+              class="history-open-btn is-ticket"
+              type="button"
+              data-open-history-detail="booking"
+              data-record-id="${escapeHtml(booking.bookingId)}"
+            >
+              Xem vé <span aria-hidden="true">↗</span>
+            </button>
             <button
               class="remove-booking"
               type="button"
               data-remove-experience-booking="${escapeHtml(booking.bookingId)}"
             >
-              Xóa đăng ký
+              Xóa
             </button>
           </div>
         </div>
@@ -860,7 +939,8 @@
     if (list) {
       list.innerHTML = bookings.map(bookingCard).join('');
       list.querySelectorAll('[data-remove-experience-booking]').forEach(button => {
-        button.addEventListener('click', () => {
+        button.addEventListener('click', event => {
+          event.stopPropagation();
           removeBooking(button.dataset.removeExperienceBooking);
         });
       });
@@ -1018,10 +1098,15 @@
       email: String(formData.get('email') || '').trim(),
       phone: String(formData.get('phone') || '').trim(),
       quantity: Math.max(1, Number(formData.get('quantity') || 1)),
+      requestType: String(formData.get('requestType') || 'Mua mẫu có sẵn tại xưởng').trim(),
+      contactChannel: String(formData.get('contactChannel') || 'Gọi điện / Zalo qua SĐT').trim(),
       address: String(formData.get('address') || '').trim(),
       note: String(formData.get('note') || '').trim(),
+      artisanNote: '',
+      artisanReplyAt: '',
+      customerReplies: [],
       status: 'pending',
-      statusLabel: 'Đã đăng ký mua',
+      statusLabel: 'Đã gửi yêu cầu · Chờ nghệ nhân phản hồi',
       createdAt: new Date().toISOString()
     };
 
@@ -1071,11 +1156,44 @@
       notice.hidden = false;
     }
 
+    function populateOrderModalMeta() {
+      const artist = product.artistId ? findArtist(product.artistId) : null;
+      const artisanMeta = document.getElementById('order-artisan-meta');
+      const priceMeta = document.getElementById('order-price-meta');
+      const priceText = product.price || window.NgheNhanVietSync?.DEFAULT_PRODUCT_PRICES?.[product.id] || 'Liên hệ trực tiếp nghệ nhân';
+      if (artisanMeta) {
+        artisanMeta.textContent = `Nghệ nhân phụ trách: ${artist ? artist.name : 'Đang cập nhật'}`;
+      }
+      if (priceMeta) {
+        priceMeta.textContent = `Giá tham khảo: ${priceText}`;
+      }
+    }
+
+    function autoFillFromProfile() {
+      if (!form) return;
+      try {
+        const settings = JSON.parse(localStorage.getItem('ngheNhanViet.userSettings') || '{}');
+        if (settings && settings.autoFillProfile === false) return;
+        const profile = JSON.parse(localStorage.getItem('ngheNhanViet.userProfile') || '{}');
+        if (!profile || typeof profile !== 'object') return;
+        const setIfEmpty = (fieldName, val) => {
+          const inp = form.querySelector(`[name="${fieldName}"]`);
+          if (inp && !inp.value.trim() && val) inp.value = String(val).trim();
+        };
+        setIfEmpty('name', profile.name);
+        setIfEmpty('email', profile.email);
+        setIfEmpty('phone', profile.phone);
+        setIfEmpty('address', profile.address);
+      } catch {}
+    }
+
     function openOrderModal() {
       if (!modal) return;
       if (modalName) {
         modalName.textContent = product.shortName || product.name;
       }
+      populateOrderModalMeta();
+      autoFillFromProfile();
       modal.hidden = false;
       document.body.classList.add('modal-open');
       requestAnimationFrame(() => {
@@ -1120,45 +1238,74 @@
       saveProductOrder(product, form);
       form.reset();
       closeOrderModal();
-      showNotice('Đăng ký mua hàng đã được lưu. Xem lại trong mục Tôi → Lịch sử đăng ký.');
+      showNotice('Đã gửi yêu cầu liên hệ đặt sản phẩm tới nghệ nhân. Theo dõi phản hồi tại mục Tôi → Lịch sử đăng ký.');
     });
   }
 
   function productOrderCard(order) {
-    const url = productDetailUrl(order.productId);
     const isApproved = order.status === 'confirmed' || order.status === 'crafting';
-    const statusText = order.statusLabel || 'Đã đăng ký mua';
+    const statusText = order.statusLabel || (isApproved ? 'Đã xác nhận' : 'Chờ phản hồi');
+    const shortCode = `#SP-${String(order.orderId || '').slice(-5).toUpperCase()}`;
+    const hasReply = Boolean(order.artisanNote);
+    const searchBlob = [
+      shortCode,
+      order.shortName || order.name,
+      order.craft,
+      order.place,
+      order.artistName,
+      order.customerName,
+      order.phone,
+      order.requestType,
+      order.contactChannel,
+      order.address,
+      order.note,
+      statusText
+    ].filter(Boolean).join(' ');
 
     return `
-      <article class="me-card booking-experience-card">
-        <a class="me-card-image" href="${url}">
+      <article
+        class="me-card booking-experience-card history-compact-card is-order-card"
+        data-open-history-detail="order"
+        data-record-id="${escapeHtml(order.orderId)}"
+        data-hist-status="${isApproved ? 'approved' : 'pending'}"
+        data-search-text="${escapeHtml(searchBlob)}"
+        tabindex="0"
+        role="button"
+        aria-label="Mở phiếu đặt sản phẩm ${escapeHtml(order.shortName || order.name)}"
+      >
+        <div class="me-card-image history-compact-thumb">
           <img
             src="${escapeHtml(order.image)}"
             alt="${escapeHtml(order.shortName || order.name)}"
             loading="lazy"
           >
-        </a>
-        <div class="me-card-content">
-          <p class="card-kicker">${escapeHtml(order.craft || order.place)}</p>
-          <h3>
-            <a href="${url}">${escapeHtml(order.shortName || order.name)}</a>
-          </h3>
-          <p><strong>Người đặt:</strong> ${escapeHtml(order.customerName)}</p>
-          <p><strong>Số lượng:</strong> ${escapeHtml(order.quantity)} sản phẩm</p>
-          ${order.address ? `<p><strong>Nhận tại:</strong> ${escapeHtml(order.address)}</p>` : ''}
-          <span class="me-status booking-status ${isApproved ? 'is-approved' : ''}">
+          <span class="history-thumb-code">${escapeHtml(shortCode)}</span>
+          ${hasReply ? '<span class="history-thumb-reply">Có phản hồi</span>' : ''}
+        </div>
+        <div class="me-card-content history-compact-body">
+          <p class="card-kicker">${escapeHtml(order.craft || order.place || 'Sản phẩm thủ công')}</p>
+          <h3>${escapeHtml(order.shortName || order.name)}</h3>
+          <p class="history-compact-summary">
+            SL: ${escapeHtml(order.quantity)} · ${escapeHtml(order.requestType || 'Liên hệ đặt chế tác')}
+          </p>
+          <span class="me-status booking-status ${isApproved ? 'is-approved' : 'is-pending'}">
             ${escapeHtml(statusText)}
           </span>
-          <div class="me-card-actions">
-            <a class="card-link" href="${url}">
-              Xem sản phẩm <span aria-hidden="true">↗</span>
-            </a>
+          <div class="me-card-actions history-compact-actions">
             <button
-              class="remove-booking"
+              class="history-open-btn"
+              type="button"
+              data-open-history-detail="order"
+              data-record-id="${escapeHtml(order.orderId)}"
+            >
+              Xem phiếu <span aria-hidden="true">↗</span>
+            </button>
+            <button
+              class="remove-order"
               type="button"
               data-remove-product-order="${escapeHtml(order.orderId)}"
             >
-              Xóa đăng ký
+              Xóa
             </button>
           </div>
         </div>
@@ -1203,7 +1350,8 @@
     if (list) {
       list.innerHTML = orders.map(productOrderCard).join('');
       list.querySelectorAll('[data-remove-product-order]').forEach(button => {
-        button.addEventListener('click', () => {
+        button.addEventListener('click', event => {
+          event.stopPropagation();
           removeProductOrder(button.dataset.removeProductOrder);
         });
       });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Khám phá các hoạt động trải nghiệm làng nghề gắn với nghệ nhân và di sản thủ công Việt Nam.">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#ffffff">
 <title>Trải nghiệm cùng nghệ nhân | Nghệ nhân Việt</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,55 +85,43 @@ onclick="if (history.length > 1) { history.back(); } else { window.location.href
 <main id="main">
 
 <!-- =========================
-     BỐ CỤC 2 CỘT: DANH SÁCH TRẢI NGHIỆM (TRÁI) + BẢN ĐỒ VIỆT NAM (PHẢI)
+     BỐ CỤC 2 CỘT: TIÊU ĐỀ & DANH SÁCH (TRÁI) + BẢN ĐỒ VIỆT NAM CÓ KHUNG (PHẢI)
 ========================== -->
 <section class="experience-map-section" aria-label="Bản đồ và danh sách hoạt động trải nghiệm làng nghề">
 <div class="container experience-explorer-layout">
 
-<!-- CỘT TRÁI: KHUNG DANH SÁCH TRẢI NGHIỆM -->
+<!-- CỘT TRÁI: TIÊU ĐỀ + THANH SẮP XẾP + DANH SÁCH TRẢI NGHIỆM -->
 <div class="experience-list-panel">
 
+<header class="exp-masthead exp-masthead-in-col">
+  <p class="exp-masthead-kicker">Hành trình di sản đất Việt</p>
+  <h1 id="experience-page-title">Trải nghiệm làng nghề</h1>
+</header>
+
 <div class="experience-panel-header">
-<div class="experience-panel-title-wrap">
-<h1 id="experience-page-title">Điểm đến trải nghiệm làng nghề</h1>
-<p class="experience-filter-status" id="experience-filter-status">
-Đang hiển thị: <strong>Tất cả địa điểm (9 trải nghiệm)</strong>
-</p>
-</div>
+  <div class="experience-panel-title-wrap">
+    <h2 class="experience-panel-heading">Điểm đến trải nghiệm</h2>
+    <p class="experience-filter-status" id="experience-filter-status">
+      Đang hiển thị: <strong>Tất cả địa điểm (9 trải nghiệm)</strong>
+    </p>
+  </div>
 
-<button
-class="experience-reset-btn"
-id="experience-reset-map"
-type="button"
-hidden
->
-Xem tất cả (9)
-</button>
-</div>
+  <div class="experience-panel-actions">
+    <button
+      class="experience-reset-btn"
+      id="experience-reset-map"
+      type="button"
+      hidden
+    >
+      Xem tất cả (9)
+    </button>
 
-<!-- THANH TÌM KIẾM, SẮP XẾP & LỌC NHANH THEO 3 MIỀN -->
-<div class="experience-controls" aria-label="Tìm kiếm và lọc trải nghiệm">
-<div class="experience-controls-row">
-<input
-type="search"
-id="experience-search"
-class="experience-search-input"
-placeholder="Tìm làng nghề, hoạt động, nghệ nhân..."
-aria-label="Tìm kiếm trải nghiệm làng nghề"
->
-<select id="experience-sort" class="experience-sort-select" aria-label="Sắp xếp trải nghiệm">
-<option value="default">Sắp xếp: Mặc định</option>
-<option value="rating-desc">Đánh giá cao nhất</option>
-<option value="price-asc">Chi phí thấp đến cao</option>
-</select>
-</div>
-
-<div class="experience-region-tabs" role="group" aria-label="Lọc theo vùng miền">
-<button type="button" class="region-tab-btn is-active" data-region="all">Tất cả (9)</button>
-<button type="button" class="region-tab-btn" data-region="bac">Miền Bắc (4)</button>
-<button type="button" class="region-tab-btn" data-region="trung">Miền Trung (3)</button>
-<button type="button" class="region-tab-btn" data-region="nam">Miền Nam (2)</button>
-</div>
+    <select id="experience-sort" class="experience-sort-select" aria-label="Sắp xếp trải nghiệm">
+      <option value="default">Sắp xếp: Mặc định</option>
+      <option value="rating-desc">Đánh giá cao nhất</option>
+      <option value="price-asc">Chi phí thấp đến cao</option>
+    </select>
+  </div>
 </div>
 
 <div class="content-grid" id="experience-grid"></div>
@@ -150,6 +138,8 @@ Chưa có hoạt động trải nghiệm tại địa điểm này.
 
 <!-- CỘT PHẢI: BẢN ĐỒ VIỆT NAM & 8 MỐC ĐỊA ĐIỂM -->
 <div class="experience-map-panel" aria-label="Bản đồ các làng nghề tại Việt Nam">
+
+<div class="vietnam-map-frame">
 
 <p class="map-guide-hint">
 Bấm vào mốc vị trí trên bản đồ để xem trải nghiệm tại làng nghề đó
@@ -289,16 +279,6 @@ aria-label="Xem trải nghiệm tại Hà Giang"
 
 </div>
 
-<!-- CHỌN NHANH 8 ĐỊA PHƯƠNG DƯỚI BẢN ĐỒ (HỖ TRỢ TỐT CẢ ĐIỆN THOẠI) -->
-<div class="map-quick-provinces" aria-label="Chọn nhanh theo địa phương">
-<button type="button" class="map-province-chip" data-province-chip="Hà Giang">Hà Giang</button>
-<button type="button" class="map-province-chip" data-province-chip="Hà Nội">Hà Nội</button>
-<button type="button" class="map-province-chip" data-province-chip="Bắc Ninh">Bắc Ninh</button>
-<button type="button" class="map-province-chip" data-province-chip="Huế">Huế</button>
-<button type="button" class="map-province-chip" data-province-chip="Đà Nẵng">Đà Nẵng</button>
-<button type="button" class="map-province-chip" data-province-chip="Khánh Hòa">Khánh Hòa</button>
-<button type="button" class="map-province-chip" data-province-chip="An Giang">An Giang</button>
-<button type="button" class="map-province-chip" data-province-chip="Vĩnh Long">Vĩnh Long</button>
 </div>
 
 </div>
@@ -347,10 +327,7 @@ aria-label="Xem trải nghiệm tại Hà Giang"
 
 </div>
 
-<div class="container footer-bottom">
-<span>© 2026 Nghệ nhân Việt. Bản demo phục vụ mục đích học tập.</span>
-<a href="#top">Lên đầu trang ↑</a>
-</div>
+
 </footer>
 
 <button class="back-to-top" type="button" aria-label="Lên đầu trang">↑</button>

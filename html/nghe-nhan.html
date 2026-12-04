@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Khám phá nghệ nhân và nghề truyền thống Việt Nam.">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#ffffff">
 <title>Nghệ nhân | Nghệ nhân Việt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
 <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
 <header class="site-header" id="top">
 <div class="container header-inner">
-<a class="brand" href="./index.html" aria-label="Nghệ nhân Việt - Trang chủ">
+<a class="brand" href="../index.html" aria-label="Nghệ nhân Việt - Trang chủ">
 <img class="brand-mark-image" src="../images/logo-nghe-nhan.jpg" alt="" aria-hidden="true">
 <span class="brand-copy"><strong>Nghệ nhân Việt</strong><small>Di sản &amp; làng nghề</small></span>
 </a>
@@ -57,7 +57,7 @@
   class="floating-back"
   type="button"
   aria-label="Quay lại trang trước"
-  onclick="if (history.length > 1) { history.back(); } else { window.location.href='./index.html'; }"
+  onclick="if (history.length > 1) { history.back(); } else { window.location.href='../index.html'; }"
 >
   <span aria-hidden="true">←</span>
   <span></span>
@@ -120,125 +120,14 @@
     <div class="container">
 
 
-      <!-- BỘ LỌC -->
-
-      <div
-        class="filter-bar"
-        role="search"
-        aria-label="Lọc danh sách nghệ nhân"
+      <!-- DẢI CHỌN NGÀNH NGHỀ ĐỒNG BỘ PHONG CÁCH TRANG CÂU CHUYỆN -->
+      <nav
+        class="artist-craft-tabs"
+        id="artist-craft-tabs"
+        aria-label="Lọc nghệ nhân theo ngành nghề"
       >
-
-        <label for="artist-search">
-
-          <input
-            id="artist-search"
-            type="search"
-            autocomplete="off"
-            placeholder="Nhập tên nghệ nhân hoặc làng nghề..."
-          >
-
-        </label>
-
-
-        <label for="artist-craft">
-
-          <select id="artist-craft">
-
-            <option value="">
-              Tất cả nghề
-            </option>
-
-            <option value="Dệt lụa tơ tằm và tơ sen">
-              Dệt lụa &amp; tơ sen
-            </option>
-
-            <option value="Sơn mài">
-              Sơn mài
-            </option>
-
-            <option value="Tranh dân gian Đông Hồ">
-              Tranh dân gian Đông Hồ
-            </option>
-
-            <option value="Mộc và chạm khắc gỗ">
-              Mộc &amp; chạm khắc gỗ
-            </option>
-
-            <option value="Hoa giấy Thanh Tiên">
-              Hoa giấy
-            </option>
-
-            <option value="Chạm bạc truyền thống Chăm">
-              Chạm bạc Chăm
-            </option>
-
-            <option value="Dệt thổ cẩm Chăm">
-              Dệt thổ cẩm Chăm
-            </option>
-
-            <option value="Chế tác mão, mặt nạ và hiện vật Khmer">
-              Chế tác mặt nạ Khmer
-            </option>
-
-            <option value="Tranh kiếng Khmer">
-              Tranh kiếng Khmer
-            </option>
-
-            <option value="Mây tre đan Khmer">
-              Mây tre đan
-            </option>
-
-          </select>
-
-        </label>
-
-
-        <label for="artist-place">
-
-          <select id="artist-place">
-
-            <option value="">
-              Tất cả địa phương
-            </option>
-
-            <option value="Hà Nội">
-              Hà Nội
-            </option>
-
-            <option value="Bắc Ninh">
-              Bắc Ninh
-            </option>
-
-            <option value="Đà Nẵng">
-              Đà Nẵng
-            </option>
-
-            <option value="Huế">
-              Huế
-            </option>
-
-            <option value="Khánh Hòa">
-              Khánh Hòa
-            </option>
-
-            <option value="An Giang">
-              An Giang
-            </option>
-
-            <option value="Vĩnh Long">
-              Vĩnh Long
-            </option>
-
-            <option value="Cần Thơ">
-              Cần Thơ
-            </option>
-
-          </select>
-
-        </label>
-
-      </div>
-
+        <button type="button" class="artist-craft-tab is-active" data-craft-value="">Tất cả</button>
+      </nav>
 
       <!-- DANH SÁCH -->
 
@@ -272,7 +161,7 @@
 <footer class="site-footer" id="footer">
 <div class="container footer-main">
 <div class="footer-brand">
-<a class="brand brand-light" href="./index.html">
+<a class="brand brand-light" href="../index.html">
 <img class="brand-mark-image" src="../images/logo-nghe-nhan.jpg" alt="" aria-hidden="true">
 <span class="brand-copy"><strong>Nghệ nhân Việt</strong><small>Di sản &amp; làng nghề</small></span>
 </a>
@@ -290,11 +179,11 @@
 <h3>Thông tin</h3>
 <a href="./trai-nghiem.html">Địa điểm trải nghiệm</a>
 <a href="./thong-tin-chi-tiet.html">Thông tin chi tiết</a>
-<a href="./index.html#about">Giới thiệu</a>
+<a href="../index.html#about">Giới thiệu</a>
 </div>
 <div class="footer-column footer-contact">
 <h3>Kết nối</h3>
-<a href="mailto:hello@nepviet.example">hello@nepviet.example</a>
+<a href="mailto:hello@nghenhanviet.example">hello@nghenhanviet.example</a>
 <span>Đại học Trà Vinh</span>
 <span>Trà Vinh, Việt Nam</span>
 </div>

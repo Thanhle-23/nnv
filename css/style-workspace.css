@@ -1681,3 +1681,1601 @@ body.artisan-modal-open {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================================
+   20. TINH GỌN TỔNG QUAN NGHỆ NHÂN (PHONG CÁCH TRUYỀN THỐNG & THOÁNG MẮT)
+========================================================= */
+#artisan-dashboard .artisan-clean-sidebar {
+    border: 1px solid #e4d6c2;
+    border-radius: 16px;
+    background: #fffdf9;
+    padding: 8px;
+    box-shadow: 0 8px 24px rgba(45, 32, 20, 0.045);
+}
+
+#artisan-dashboard .admin-nav-btn {
+    border-radius: 10px;
+    min-height: 44px;
+    padding: 9px 13px;
+    font-size: 13.5px;
+    color: #3d3128;
+}
+
+#artisan-dashboard .admin-nav-btn.is-active {
+    border-color: #8f2227;
+    background: linear-gradient(135deg, #a12228 0%, #861b20 100%);
+    color: #ffffff;
+    box-shadow:
+        inset 0 0 0 1px rgba(242, 211, 162, 0.35),
+        0 6px 16px rgba(134, 27, 32, 0.16);
+}
+
+#artisan-dashboard .admin-panel-box {
+    border: 1px solid #e4d6c2;
+    border-top: 3px solid #a12228;
+    border-radius: 18px;
+    padding: 26px 28px;
+    background: #fffdf9;
+    box-shadow: 0 12px 30px rgba(46, 33, 21, 0.05);
+}
+
+/* Phần 1: Hero chào & trạng thái xưởng */
+#artisan-dashboard .artisan-overview-hero {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    padding: 0 0 22px;
+    border-bottom: 1px dashed #e2d3bc;
+}
+
+#artisan-dashboard .artisan-overview-avatar {
+    width: 88px;
+    height: 88px;
+    border: 2.5px solid #c99b5b;
+    box-shadow: 0 6px 16px rgba(56, 40, 24, 0.12);
+}
+
+.artisan-overview-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#artisan-dashboard .artisan-overview-head h2 {
+    font: 600 24px/1.2 "Playfair Display", Georgia, serif;
+    color: #261d17;
+}
+
+#artisan-dashboard .artisan-hero-quick-bar {
+    padding: 11px 14px;
+    border: 1px solid #e6d8c3;
+    border-radius: 12px;
+    background: #faf5ec;
+}
+
+#artisan-dashboard .artisan-hero-quick-controls {
+    width: 100%;
+    gap: 10px;
+}
+
+#artisan-dashboard .artisan-hero-quick-controls .admin-select,
+#artisan-dashboard .artisan-hero-quick-controls .admin-input {
+    height: 36px;
+    border-color: #d8c8b1;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+#artisan-dashboard .artisan-hero-quick-controls .admin-input {
+    flex: 1 1 180px;
+    min-width: 160px;
+}
+
+#artisan-dashboard #btn-artisan-quick-status-save {
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 8px;
+    font-size: 12.5px;
+}
+
+/* Phần 2: 3 thẻ Việc cần xử lý thoáng mắt, chữ to dễ đọc */
+#artisan-dashboard .artisan-kpi-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.artisan-today-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    padding: 18px 20px;
+    border: 1px solid #e5d8c5;
+    border-top: 2.5px solid #c99b5b;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fffdf9 0%, #faf4e9 100%);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.artisan-today-card:hover {
+    border-color: #b57c3a;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(61, 41, 21, 0.08);
+}
+
+.artisan-today-card.is-urgent {
+    border-color: #e4bfb8;
+    border-top-color: #a12228;
+    background: linear-gradient(180deg, #fffcfa 0%, #fdf3f1 100%);
+}
+
+.artisan-today-card.is-urgent:hover {
+    border-color: #a12228;
+}
+
+.artisan-today-label {
+    color: #7c644e;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.artisan-today-number {
+    color: #241b15;
+    font: 700 20px/1.25 "Playfair Display", Georgia, serif;
+}
+
+.artisan-today-card.is-urgent .artisan-today-number {
+    color: #9e2a2f;
+}
+
+.artisan-today-sub {
+    color: #6b5e53;
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.artisan-today-link {
+    margin-top: 6px;
+    color: #8c2d26;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Phần 3: Danh sách Sắp tới tại xưởng & Yêu cầu gần đây */
+.artisan-feed-box {
+    border: 1px solid #e5d8c5;
+    border-radius: 14px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.artisan-feed-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 20px;
+    border-bottom: 1px solid #efe6d8;
+    background: #faf5ec;
+}
+
+.artisan-feed-head h3 {
+    margin: 0;
+    color: #261d17;
+    font: 600 18px/1.25 "Playfair Display", Georgia, serif;
+}
+
+.artisan-feed-head h3::before {
+    content: "◆";
+    display: inline-block;
+    margin-right: 8px;
+    color: #c99b5b;
+    font-size: 10px;
+    vertical-align: 2px;
+}
+
+.artisan-feed-head p {
+    margin: 3px 0 0;
+    color: #736559;
+    font-size: 12.5px;
+}
+
+.artisan-feed-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.artisan-feed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 20px;
+    border-left: 3.5px solid transparent;
+    border-bottom: 1px solid #f2ebe0;
+    transition: background 0.16s ease;
+}
+
+.artisan-feed-row:last-child {
+    border-bottom: 0;
+}
+
+.artisan-feed-row:hover {
+    background: #fcfaf5;
+}
+
+.artisan-feed-row.is-pending {
+    border-left-color: #c99b5b;
+}
+
+.artisan-feed-row.is-approved {
+    border-left-color: #2f7a44;
+}
+
+.artisan-feed-main {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.artisan-feed-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.artisan-feed-time {
+    color: #7c6a58;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.artisan-feed-main strong {
+    display: block;
+    color: #241b15;
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+.artisan-feed-main p {
+    margin: 3px 0 0;
+    color: #665a50;
+    font-size: 12.5px;
+}
+
+.artisan-feed-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.artisan-feed-empty {
+    margin: 0;
+    padding: 22px 20px;
+    color: #76685c;
+    font-size: 13.5px;
+}
+
+@media (max-width: 900px) {
+    #artisan-dashboard .artisan-kpi-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #artisan-dashboard .artisan-overview-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .artisan-feed-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* =========================================================
+   21. ĐỒNG BỘ NHẸ NHẬN DIỆN TRUYỀN THỐNG CHO BAN QUẢN LÝ (#admin-dashboard)
+========================================================= */
+#admin-dashboard .admin-work-sidebar {
+    border: 1px solid #e4d6c2;
+    border-radius: 16px;
+    background: #fffdf9;
+    box-shadow: 0 8px 24px rgba(45, 32, 20, 0.045);
+}
+
+#admin-dashboard .admin-work-brand {
+    background: linear-gradient(135deg, #faf3e6 0%, #f4e8d4 100%);
+    border-bottom: 1px solid #e5d5be;
+}
+
+#admin-dashboard .admin-nav-btn {
+    border-radius: 10px;
+    min-height: 42px;
+    padding: 8px 12px;
+    color: #3d3128;
+}
+
+#admin-dashboard .admin-nav-btn.is-active {
+    border-color: #8f2227;
+    background: linear-gradient(135deg, #a12228 0%, #861b20 100%);
+    color: #ffffff;
+    box-shadow:
+        inset 0 0 0 1px rgba(242, 211, 162, 0.35),
+        0 6px 14px rgba(134, 27, 32, 0.16);
+}
+
+#admin-dashboard .admin-toolbar {
+    border: 1px solid #e4d6c2;
+    border-radius: 14px;
+    background: #faf5ec;
+}
+
+#admin-dashboard .admin-panel-box {
+    border: 1px solid #e4d6c2;
+    border-top: 3px solid #a12228;
+    border-radius: 16px;
+    background: #fffdf9;
+    box-shadow: 0 10px 28px rgba(46, 33, 21, 0.045);
+}
+
+#admin-dashboard .admin-kpi-box.is-clickable {
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    border: 1px solid #e4d6c2;
+    border-top: 2.5px solid #c99b5b;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #fffdf9 0%, #faf4ea 100%);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+#admin-dashboard .admin-kpi-box.is-clickable:hover {
+    border-color: #a12228;
+    border-top-color: #a12228;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(61, 41, 21, 0.08);
+}
+
+#admin-dashboard .admin-sub-box {
+    border: 1px solid #e6dac8;
+    border-radius: 12px;
+}
+
+#admin-dashboard .admin-sub-head {
+    background: #faf5ec;
+}
+
+/* =========================================================
+   22. KHÔNG GIAN NGHỆ NHÂN — TỐI GIẢN KIỂU TẠP CHÍ & HỆ THỐNG THỰC TẾ
+       (Nền trắng tinh #ffffff, kẻ chỉ mảnh 1px #e8e4dd, mực #171412 & vàng đồng #9a6528)
+========================================================= */
+body.role-artisan .me-top-bar {
+    display: none !important;
+}
+
+body.role-artisan .me-page-main {
+    padding-top: 0;
+    padding-bottom: 84px;
+    background: #ffffff;
+}
+
+#artisan-dashboard.artisan-dashboard-section {
+    padding-top: 0;
+    background: #ffffff;
+}
+
+#artisan-dashboard .admin-work-layout {
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+}
+
+/* MỤC LỤC DỌC BÊN TRÁI (KHÔNG KHUNG HỘP, KHÔNG ĐỔ BÓNG) */
+#artisan-dashboard .artisan-clean-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-height: calc(100vh - 90px);
+    padding: 32px 20px 32px 0;
+    border: 0;
+    border-right: 1px solid #e8e4dd;
+    border-radius: 0;
+    background: #ffffff;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#artisan-dashboard .admin-work-nav {
+    padding: 0;
+    gap: 2px;
+}
+
+.artisan-nav-group-label {
+    display: block;
+    margin: 22px 0 8px 12px;
+    color: #9b9288;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.artisan-nav-group-label:first-child {
+    margin-top: 0;
+}
+
+#artisan-dashboard .admin-nav-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 10px 7px 14px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #5c534c;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: none;
+    transition: color 0.15s ease;
+}
+
+#artisan-dashboard .admin-nav-btn::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 2.5px;
+    background: transparent;
+    transition: background 0.15s ease;
+}
+
+#artisan-dashboard .admin-nav-btn:hover {
+    background: transparent;
+    color: #171412;
+}
+
+#artisan-dashboard .admin-nav-btn.is-active {
+    border: 0;
+    background: transparent;
+    color: #171412;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+#artisan-dashboard .admin-nav-btn.is-active::before {
+    background: #9a6528;
+}
+
+.artisan-nav-count {
+    color: #8f857b;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+#artisan-dashboard .admin-nav-btn.is-active .artisan-nav-count {
+    color: #9a6528;
+    font-weight: 700;
+}
+
+.artisan-sidebar-foot {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid #ece8e1;
+}
+
+.artisan-sidebar-logout {
+    padding: 6px 14px;
+    border: 0;
+    background: transparent;
+    color: #7c7268;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    transition: color 0.15s ease;
+}
+
+.artisan-sidebar-logout:hover {
+    color: #171412;
+}
+
+/* VÙNG LÀM VIỆC CHÍNH BÊN PHẢI: PHẲNG HOÀN TOÀN TRÊN NỀN TRẮNG */
+#artisan-dashboard .admin-work-main {
+    padding: 32px 0 16px clamp(28px, 3.8vw, 48px);
+}
+
+#artisan-dashboard .admin-panel-box {
+    padding: 0;
+    border: 0;
+    border-top: 0;
+    border-radius: 0;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+#artisan-dashboard .admin-panel-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e8e4dd;
+}
+
+#artisan-dashboard .admin-panel-header h2 {
+    font: 600 clamp(24px, 2.4vw, 30px)/1.2 "Playfair Display", Georgia, serif;
+    color: #171412;
+    letter-spacing: -0.3px;
+}
+
+#artisan-dashboard .admin-panel-header p {
+    margin-top: 6px;
+    color: #6b625a;
+    font-size: 13.5px;
+}
+
+/* MỤC 1: ĐẦU TRANG XƯỞNG NGHỀ (ẢNH VUÔNG BO NHẸ + TÊN + ĐĂNG XUẤT) */
+#artisan-dashboard .artisan-overview-hero {
+    display: block;
+    padding: 0 0 24px;
+    border-bottom: 1px solid #e8e4dd;
+}
+
+.artisan-studio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+}
+
+.artisan-studio-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.artisan-studio-avatar {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #e6e0d6;
+    background: #f5f2ed;
+}
+
+.artisan-studio-meta h2 {
+    margin: 0;
+    color: #171412;
+    font: 600 clamp(24px, 2.5vw, 30px)/1.18 "Playfair Display", Georgia, serif;
+    letter-spacing: -0.3px;
+}
+
+.artisan-studio-meta p {
+    margin: 4px 0 0;
+    color: #6b625a;
+    font-size: 13.5px;
+}
+
+.artisan-studio-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+#artisan-dashboard .artisan-hero-public-links {
+    gap: 8px;
+}
+
+#artisan-dashboard .artisan-public-link {
+    color: #4b423b;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+#artisan-dashboard .artisan-public-link:hover {
+    color: #9a6528;
+    text-decoration: underline;
+}
+
+.artisan-link-dot {
+    color: #c5bdb3;
+}
+
+.artisan-logout-btn {
+    height: 34px;
+    padding: 0 16px;
+    border: 1px solid #d4cdc3;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #171412;
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.artisan-logout-btn:hover {
+    border-color: #171412;
+    background: #faf8f5;
+}
+
+/* DẢI 4 CHỈ SỐ KẺ CHỈ MẢNH KHÔNG KHUNG HỘP (KIỂU STRIPE / MỤC LỤC BÁO IN) */
+#artisan-dashboard .artisan-kpi-cards-grid {
+    display: block;
+    margin-top: 0;
+}
+
+.artisan-metric-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid #e8e4dd;
+}
+
+.artisan-metric-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 24px 20px 22px;
+    border: 0;
+    border-left: 1px solid #ece8e1;
+    background: transparent;
+    text-align: left;
+    transition: background 0.15s ease;
+}
+
+.artisan-metric-col:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.artisan-metric-col:not(.is-static):hover {
+    background: #fcfbf9;
+}
+
+.artisan-metric-label {
+    color: #6b625a;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.artisan-metric-num {
+    margin-top: 4px;
+    color: #171412;
+    font: 600 clamp(32px, 3vw, 40px)/1.05 "Playfair Display", Georgia, serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.artisan-metric-num small {
+    font-size: 16px;
+    font-weight: 500;
+    color: #6b625a;
+}
+
+.artisan-metric-sub {
+    margin-top: 4px;
+    color: #3a342e;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.artisan-metric-link {
+    margin-top: 6px;
+    color: #9a6528;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.artisan-metric-col:hover .artisan-metric-link {
+    text-decoration: underline;
+}
+
+.artisan-metric-stars {
+    margin-top: 4px;
+    color: #b57c3a;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* THANH ĐỔI NHANH TRẠNG THÁI ĐÓN KHÁCH */
+#artisan-dashboard .artisan-hero-quick-bar {
+    margin-top: 22px;
+    padding: 12px 16px;
+    border: 1px solid #ece8e1;
+    border-radius: 8px;
+    background: #faf9f7;
+}
+
+#artisan-dashboard .artisan-hero-quick-controls label {
+    color: #171412;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#artisan-dashboard .artisan-hero-quick-controls .admin-select,
+#artisan-dashboard .artisan-hero-quick-controls .admin-input {
+    border-color: #dcd6cc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #171412;
+}
+
+.artisan-save-status-btn {
+    height: 36px;
+    padding: 0 18px;
+    border: 1px solid #171412;
+    border-radius: 6px;
+    background: #171412;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.artisan-save-status-btn:hover {
+    border-color: #9a6528;
+    background: #9a6528;
+}
+
+/* SỔ GHI CHÉP PHẲNG "SẮP TỚI TẠI XƯỞNG & YÊU CẦU GẦN ĐÂY" */
+#artisan-dashboard .artisan-overview-bottom-section {
+    margin-top: 28px;
+}
+
+.artisan-ledger-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e8e4dd;
+}
+
+.artisan-ledger-head h3 {
+    margin: 0;
+    color: #171412;
+    font: 600 21px/1.25 "Playfair Display", Georgia, serif;
+}
+
+.artisan-ledger-summary {
+    color: #7c7268;
+    font-size: 12.5px;
+}
+
+.artisan-ledger-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #ece8e1;
+}
+
+.artisan-ledger-time {
+    display: block;
+    margin-bottom: 4px;
+    color: #7c7268;
+    font-size: 12.5px;
+}
+
+.artisan-ledger-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.artisan-ledger-title strong {
+    color: #171412;
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: 0 0 8px;
+}
+
+.status-dot.is-ok {
+    background: #2f7a44;
+}
+
+.status-dot.is-warn {
+    background: #b57c3a;
+}
+
+.status-dot.is-gold {
+    background: #9a6528;
+}
+
+.artisan-ledger-main p {
+    margin: 4px 0 0 16px;
+    color: #5c534c;
+    font-size: 13.5px;
+}
+
+.artisan-ledger-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+}
+
+.artisan-ledger-link {
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
+    color: #171412;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.artisan-ledger-link:hover {
+    color: #9a6528;
+    text-decoration: underline;
+}
+
+/* ĐỒNG BỘ CÁC TAB 2–8: NÚT ĐEN THAN #171412 + VÀNG ĐỒNG #9A6528 + BẢNG & READ-VIEW PHẲNG */
+#artisan-dashboard .admin-btn-primary {
+    border-color: #171412;
+    background: #171412;
+    color: #ffffff;
+    border-radius: 6px;
+}
+
+#artisan-dashboard .admin-btn-primary:hover {
+    border-color: #9a6528;
+    background: #9a6528;
+}
+
+#artisan-dashboard .admin-btn-outline {
+    border-color: #d4cdc3;
+    background: #ffffff;
+    color: #171412;
+    border-radius: 6px;
+}
+
+#artisan-dashboard .admin-btn-outline:hover {
+    border-color: #9a6528;
+    background: #faf8f5;
+    color: #9a6528;
+}
+
+#artisan-dashboard .admin-mini-btn {
+    border-color: #d4cdc3;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #171412;
+}
+
+#artisan-dashboard .admin-mini-btn:hover {
+    border-color: #171412;
+    background: #171412;
+    color: #ffffff;
+}
+
+#artisan-dashboard .admin-mini-btn.is-approve {
+    border-color: #171412;
+    background: #171412;
+    color: #ffffff;
+}
+
+#artisan-dashboard .admin-mini-btn.is-approve:hover {
+    border-color: #9a6528;
+    background: #9a6528;
+}
+
+#artisan-dashboard .admin-mini-btn.is-craft {
+    border-color: #d4c4ac;
+    background: #faf7f1;
+    color: #7d5222;
+}
+
+#artisan-dashboard .admin-mini-btn.is-craft:hover {
+    border-color: #9a6528;
+    background: #9a6528;
+    color: #ffffff;
+}
+
+#artisan-dashboard .admin-mini-btn.is-delete {
+    border-color: #dcd4c9;
+    color: #6b625a;
+}
+
+#artisan-dashboard .admin-mini-btn.is-delete:hover {
+    border-color: #171412;
+    background: #171412;
+    color: #ffffff;
+}
+
+#artisan-dashboard .artisan-quick-chip {
+    border-color: #e2dbd1;
+    background: #faf9f7;
+    color: #5c534c;
+}
+
+#artisan-dashboard .artisan-quick-chip:hover {
+    border-color: #9a6528;
+    background: #faf5ec;
+    color: #9a6528;
+}
+
+/* READ-VIEW TRONG MỤC 2, 3, 4: BỎ KHUNG NỀN KEM, DÙNG ĐƯỜNG KẺ MẢNH */
+#artisan-dashboard .artisan-read-top {
+    padding: 0 0 22px;
+    border: 0;
+    border-bottom: 1px solid #e8e4dd;
+    border-radius: 0;
+    background: transparent;
+}
+
+#artisan-dashboard .artisan-read-thumb {
+    border-radius: 8px;
+    border-color: #e8e4dd;
+}
+
+#artisan-dashboard .artisan-read-dl div {
+    border-bottom: 1px solid #f0ece5;
+}
+
+#artisan-dashboard .artisan-read-dl dt {
+    color: #8f857b;
+}
+
+#artisan-dashboard .artisan-read-price {
+    color: #9a6528;
+    font-weight: 700;
+}
+
+#artisan-dashboard .artisan-read-block {
+    padding: 18px 0 0;
+    border: 0;
+    border-top: 1px solid #ece8e1;
+    border-radius: 0;
+    background: transparent;
+}
+
+#artisan-dashboard .artisan-read-block:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+}
+
+#artisan-dashboard .artisan-read-block h3 {
+    color: #8f857b;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* BẢNG TRONG MỤC 5, 6, 7, 8 */
+#artisan-dashboard .admin-sub-box {
+    border: 1px solid #e8e4dd;
+    border-radius: 8px;
+}
+
+#artisan-dashboard .admin-sub-head {
+    background: #faf9f7;
+    border-bottom: 1px solid #e8e4dd;
+}
+
+#artisan-dashboard .admin-table th {
+    background: #faf9f7;
+    color: #6b625a;
+}
+
+#artisan-dashboard .admin-report-stat {
+    border: 0;
+    border-left: 1px solid #e8e4dd;
+    border-radius: 0;
+    background: transparent;
+    padding: 8px 16px;
+}
+
+#artisan-dashboard .admin-report-stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+#artisan-dashboard .admin-report-summary-grid {
+    padding: 14px 0;
+    border-top: 1px solid #e8e4dd;
+    border-bottom: 1px solid #e8e4dd;
+    gap: 0;
+}
+
+#artisan-dashboard .admin-report-stat strong {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px;
+}
+
+@media (max-width: 1080px) {
+    #artisan-dashboard .admin-work-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #artisan-dashboard .artisan-clean-sidebar {
+        position: static;
+        min-height: auto;
+        padding: 18px 0 14px;
+        border-right: 0;
+        border-bottom: 1px solid #e8e4dd;
+    }
+
+    .artisan-nav-group-label,
+    .artisan-sidebar-foot {
+        display: none;
+    }
+
+    #artisan-dashboard .admin-work-nav {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 6px;
+    }
+
+    #artisan-dashboard .admin-work-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    #artisan-dashboard .admin-nav-btn {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        border-bottom: 2px solid transparent;
+    }
+
+    #artisan-dashboard .admin-nav-btn::before {
+        display: none;
+    }
+
+    #artisan-dashboard .admin-nav-btn.is-active {
+        border-bottom-color: #9a6528;
+    }
+
+    #artisan-dashboard .admin-work-main {
+        padding: 24px 0 16px;
+    }
+
+    .artisan-metric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .artisan-metric-col:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .artisan-metric-col:nth-child(3),
+    .artisan-metric-col:nth-child(4) {
+        border-top: 1px solid #ece8e1;
+    }
+}
+
+@media (max-width: 640px) {
+    .artisan-studio-actions {
+        align-items: flex-start;
+    }
+
+    .artisan-metric-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .artisan-metric-col {
+        padding: 16px 0;
+        border-left: 0;
+        border-top: 1px solid #ece8e1;
+    }
+
+    .artisan-metric-col:first-child {
+        border-top: 0;
+    }
+
+    .artisan-ledger-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* =========================================================
+   23. KHÔNG GIAN QUẢN LÝ (ADMIN) — ĐỒNG BỘ TỐI GIẢN TẠP CHÍ & TỐI ƯU VẬN HÀNH
+       (Ẩn banner tối, dùng lưới kẻ chỉ mảnh 1px trên nền trắng, mở rộng chiều ngang bảng)
+========================================================= */
+body.role-admin .me-top-bar {
+    display: none !important;
+}
+
+body.role-admin .me-page-main {
+    padding-top: 0;
+    padding-bottom: 84px;
+    background: #ffffff;
+}
+
+#admin-dashboard.admin-dashboard-section {
+    padding-top: 0;
+    background: #ffffff;
+}
+
+#admin-dashboard .admin-work-layout {
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+}
+
+/* MỤC LỤC DỌC 3 NHÓM BÊN TRÁI (ĐỒNG BỘ TUYỆT ĐỐI VỚI NGHỆ NHÂN) */
+#admin-dashboard .admin-work-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    min-height: calc(100vh - 90px);
+    padding: 32px 20px 32px 0;
+    border: 0;
+    border-right: 1px solid #e8e4dd;
+    border-radius: 0;
+    background: #ffffff;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#admin-dashboard .admin-work-nav {
+    padding: 0;
+    gap: 2px;
+}
+
+#admin-dashboard .admin-nav-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 10px 7px 14px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #5c534c;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: none;
+    transition: color 0.15s ease;
+}
+
+#admin-dashboard .admin-nav-btn::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 2.5px;
+    background: transparent;
+    transition: background 0.15s ease;
+}
+
+#admin-dashboard .admin-nav-btn:hover {
+    background: transparent;
+    color: #171412;
+}
+
+#admin-dashboard .admin-nav-btn.is-active {
+    border: 0;
+    background: transparent;
+    color: #171412;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+#admin-dashboard .admin-nav-btn.is-active::before {
+    background: #9a6528;
+}
+
+#admin-dashboard .admin-nav-btn.is-active .artisan-nav-count {
+    color: #9a6528;
+    font-weight: 700;
+}
+
+/* VÙNG LÀM VIỆC CHÍNH BÊN PHẢI */
+#admin-dashboard .admin-work-main {
+    padding: 28px 0 16px clamp(26px, 3.4vw, 44px);
+    gap: 24px;
+}
+
+/* ĐẦU TRANG ĐIỀU HÀNH TÍCH HỢP LỌC PHẠM VI XƯỞNG + ĐĂNG XUẤT */
+#admin-dashboard .admin-toolbar.admin-studio-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    padding: 0 0 20px;
+    border: 0;
+    border-bottom: 1px solid #e8e4dd;
+    border-radius: 0;
+    background: transparent;
+}
+
+.admin-studio-kicker {
+    display: block;
+    color: #9a6528;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.admin-studio-heading-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 3px;
+}
+
+.admin-studio-heading-row h2 {
+    margin: 0;
+    color: #171412;
+    font: 600 clamp(22px, 2.3vw, 28px)/1.18 "Playfair Display", Georgia, serif;
+    letter-spacing: -0.3px;
+}
+
+.admin-live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #4f6b56;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-live-dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2f7a44;
+}
+
+.admin-toolbar-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#admin-dashboard .admin-toolbar-label {
+    color: #6b625a;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+#admin-dashboard .admin-select,
+#admin-dashboard .admin-input {
+    border-color: #dcd6cc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #171412;
+}
+
+/* PANEL PHẲNG KHÔNG HỘP LỒNG HỘP */
+#admin-dashboard .admin-panel-box {
+    padding: 0;
+    border: 0;
+    border-top: 0;
+    border-radius: 0;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+#admin-dashboard .admin-panel-header {
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #ece8e1;
+}
+
+#admin-dashboard .admin-panel-header h2 {
+    font: 600 clamp(20px, 2vw, 24px)/1.25 "Playfair Display", Georgia, serif;
+    color: #171412;
+}
+
+#admin-dashboard .admin-panel-header p {
+    margin-top: 4px;
+    color: #6b625a;
+    font-size: 13px;
+}
+
+#admin-dashboard .admin-status-tag.is-online {
+    border-color: #dce6de;
+    background: #f5faf6;
+    color: #265c34;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+/* DẢI 4 KPI KẺ CHỈ MẢNH KHÔNG KHUNG HỘP (GIỐNG NGHỆ NHÂN) */
+#admin-dashboard .admin-kpi-row {
+    gap: 0;
+    margin-bottom: 24px;
+    border-top: 1px solid #e8e4dd;
+    border-bottom: 1px solid #e8e4dd;
+}
+
+#admin-dashboard .admin-kpi-box.is-clickable {
+    padding: 18px 18px 16px;
+    border: 0;
+    border-left: 1px solid #ece8e1;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    transition: background 0.15s ease;
+}
+
+#admin-dashboard .admin-kpi-box.is-clickable:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+#admin-dashboard .admin-kpi-box.is-clickable:hover {
+    border: 0;
+    border-left: 1px solid #ece8e1;
+    background: #fcfbf9;
+    transform: none;
+    box-shadow: none;
+}
+
+#admin-dashboard .admin-kpi-box.is-clickable:first-child:hover {
+    border-left: 0;
+}
+
+#admin-dashboard .admin-kpi-title {
+    color: #6b625a;
+    font-size: 10.5px;
+    letter-spacing: 0.9px;
+}
+
+#admin-dashboard .admin-kpi-num {
+    margin-top: 4px;
+    color: #171412;
+    font: 600 34px/1.05 "Playfair Display", Georgia, serif;
+    font-variant-numeric: tabular-nums;
+}
+
+#admin-dashboard .admin-kpi-box small {
+    margin-top: 4px;
+    color: #7c7268;
+    font-size: 12px;
+}
+
+/* BẢNG DỮ LIỆU & NHẬT KÝ TỐI ƯU BỀ NGANG */
+#admin-dashboard .admin-sub-box {
+    border: 1px solid #e8e4dd;
+    border-radius: 8px;
+}
+
+#admin-dashboard .admin-sub-head {
+    background: #faf9f7;
+    border-bottom: 1px solid #e8e4dd;
+    padding: 11px 14px;
+}
+
+#admin-dashboard .admin-sub-head h3 {
+    color: #171412;
+    font-size: 13.5px;
+}
+
+#admin-dashboard .admin-table th,
+#admin-dashboard .admin-table td {
+    padding: 9px 10px;
+}
+
+#admin-dashboard .admin-table th {
+    background: #faf9f7;
+    color: #6b625a;
+}
+
+#admin-dashboard .admin-link-btn {
+    color: #9a6528;
+    font-weight: 600;
+}
+
+#admin-dashboard .admin-inline-form {
+    border: 1px solid #e8e4dd;
+    border-radius: 8px;
+    background: #faf9f7;
+}
+
+/* HỆ NÚT ĐỒNG NHẤT ĐEN THAN #171412 + VÀNG ĐỒNG #9A6528 */
+#admin-dashboard .admin-btn-primary {
+    border-color: #171412;
+    background: #171412;
+    color: #ffffff;
+    border-radius: 6px;
+}
+
+#admin-dashboard .admin-btn-primary:hover {
+    border-color: #9a6528;
+    background: #9a6528;
+}
+
+#admin-dashboard .admin-btn-outline {
+    border-color: #d4cdc3;
+    background: #ffffff;
+    color: #171412;
+    border-radius: 6px;
+}
+
+#admin-dashboard .admin-btn-outline:hover {
+    border-color: #9a6528;
+    background: #faf8f5;
+    color: #9a6528;
+}
+
+#admin-dashboard .admin-mini-btn {
+    border-color: #d4cdc3;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #171412;
+}
+
+#admin-dashboard .admin-mini-btn:hover {
+    border-color: #171412;
+    background: #171412;
+    color: #ffffff;
+}
+
+#admin-dashboard .admin-mini-btn.is-approve {
+    border-color: #171412;
+    background: #171412;
+    color: #ffffff;
+}
+
+#admin-dashboard .admin-mini-btn.is-approve:hover {
+    border-color: #9a6528;
+    background: #9a6528;
+}
+
+#admin-dashboard .admin-mini-btn.is-craft {
+    border-color: #d4c4ac;
+    background: #faf7f1;
+    color: #7d5222;
+}
+
+#admin-dashboard .admin-mini-btn.is-craft:hover {
+    border-color: #9a6528;
+    background: #9a6528;
+    color: #ffffff;
+}
+
+#admin-dashboard .admin-mini-btn.is-delete {
+    border-color: #dcd4c9;
+    color: #6b625a;
+}
+
+#admin-dashboard .admin-mini-btn.is-delete:hover {
+    border-color: #171412;
+    background: #171412;
+    color: #ffffff;
+}
+
+/* MODULE 6: 4 THỐNG KÊ BÁO CÁO KẺ CHỈ MẢNH */
+#admin-dashboard .admin-report-summary-grid {
+    padding: 14px 0;
+    border-top: 1px solid #e8e4dd;
+    border-bottom: 1px solid #e8e4dd;
+    gap: 0;
+}
+
+#admin-dashboard .admin-report-stat {
+    border: 0;
+    border-left: 1px solid #e8e4dd;
+    border-radius: 0;
+    background: transparent;
+    padding: 6px 16px;
+}
+
+#admin-dashboard .admin-report-stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+#admin-dashboard .admin-report-stat strong {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px;
+}
+
+@media (max-width: 1080px) {
+    #admin-dashboard .admin-work-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #admin-dashboard .admin-work-sidebar {
+        position: static;
+        min-height: auto;
+        padding: 18px 0 14px;
+        border-right: 0;
+        border-bottom: 1px solid #e8e4dd;
+    }
+
+    #admin-dashboard .admin-work-nav {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 6px;
+    }
+
+    #admin-dashboard .admin-work-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    #admin-dashboard .admin-nav-btn {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        border-bottom: 2px solid transparent;
+    }
+
+    #admin-dashboard .admin-nav-btn::before {
+        display: none;
+    }
+
+    #admin-dashboard .admin-nav-btn.is-active {
+        border-bottom-color: #9a6528;
+    }
+
+    #admin-dashboard .admin-work-main {
+        padding: 22px 0 16px;
+    }
+
+    #admin-dashboard .admin-kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #admin-dashboard .admin-kpi-box.is-clickable:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    #admin-dashboard .admin-kpi-box.is-clickable:nth-child(3),
+    #admin-dashboard .admin-kpi-box.is-clickable:nth-child(4) {
+        border-top: 1px solid #ece8e1;
+    }
+}
+
+@media (max-width: 640px) {
+    #admin-dashboard .admin-kpi-row {
+        grid-template-columns: 1fr;
+    }
+
+    #admin-dashboard .admin-kpi-box.is-clickable {
+        padding: 14px 0;
+        border-left: 0;
+        border-top: 1px solid #ece8e1;
+    }
+
+    #admin-dashboard .admin-kpi-box.is-clickable:first-child {
+        border-top: 0;
+    }
+}
