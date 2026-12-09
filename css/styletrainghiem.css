@@ -1705,3 +1705,106 @@ body,
         flex: 1 1 auto;
     }
 }
+
+
+/* =========================================================
+   11. TỐI ƯU RESPONSIVE MOBILE & TABLET (XẾP 1 CỘT + BẢN ĐỒ GỌN)
+========================================================= */
+@media (max-width: 1080px) {
+    .experience-map-section {
+        padding: 18px 0 64px;
+    }
+
+    .experience-explorer-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .experience-map-panel {
+        position: static;
+        top: auto;
+        order: -1;
+        width: 100%;
+    }
+
+    .vietnam-map-frame {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 16px 14px 18px;
+    }
+
+    .vietnam-map-stage {
+        width: 100%;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+
+    .map-guide-hint {
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    .experience-list-panel {
+        min-height: auto;
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    .experience-panel-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding-bottom: 14px;
+    }
+
+    .experience-panel-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .experience-panel-actions > button,
+    .experience-panel-actions > select {
+        flex: 1 1 140px;
+        justify-content: center;
+    }
+
+    .experience-card {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-card .content-card-image {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+    }
+
+    .experience-card .content-card-body {
+        padding: 16px 16px 18px;
+    }
+
+    .exp-card-top-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 8px;
+    }
+
+    .map-pin {
+        width: 26px;
+        height: 34px;
+    }
+
+    .map-pin-tooltip {
+        font-size: 11px;
+        padding: 3px 7px;
+    }
+}

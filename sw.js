@@ -2,7 +2,7 @@
    SERVICE WORKER — NGHỆ NHÂN VIỆT (PWA CƠ BẢN & XEM NGOẠI TUYẾN)
    Đặt tệp này ở thư mục gốc website (cùng cấp index.html)
    ========================================================= */
-const CACHE_NAME = 'nnv-pwa-v2';
+const CACHE_NAME = 'nnv-pwa-v3';
 
 const CORE_ASSETS = [
   './',

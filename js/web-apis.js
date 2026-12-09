@@ -72,17 +72,24 @@
         color: #6b5d4f;
         margin-left: auto;
       }
+      .exp-card-top-meta {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
       .nnv-distance-badge {
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        padding: 3px 9px;
+        padding: 4px 10px;
         border-radius: 999px;
         background: #f4ebde;
+        border: 1px solid #e3d1b7;
         color: #7c4d18;
         font-size: 12px;
         font-weight: 600;
-        margin-left: 6px;
+        line-height: 1.2;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
       .map-pin.is-nearest-geo {
         transform: translate(-50%, -100%) scale(1.22);
@@ -372,7 +379,47 @@
     btn.textContent = 'Làng nghề gần tôi';
     actionsBar.insertBefore(btn, actionsBar.firstChild);
 
+    let geoActive = false;
+    let originalOrder = [];
+
+    function clearGeoMode(restoreOrder = true) {
+      geoActive = false;
+      btn.classList.remove('is-primary');
+      btn.textContent = 'Làng nghề gần tôi';
+      btn.setAttribute('aria-pressed', 'false');
+
+      document.querySelectorAll('.nnv-distance-badge').forEach(el => el.remove());
+      document.querySelectorAll('.map-pin.is-nearest-geo').forEach(pin => pin.classList.remove('is-nearest-geo'));
+
+      if (restoreOrder && originalOrder.length) {
+        const container = originalOrder[0]?.parentElement;
+        if (container) {
+          originalOrder.forEach(card => container.appendChild(card));
+        }
+        const statusEl = document.getElementById('experience-filter-status');
+        if (statusEl) {
+          const total = originalOrder.filter(c => !c.hidden).length || originalOrder.length;
+          statusEl.innerHTML = `Đang hiển thị: <strong>Tất cả địa điểm (${total} trải nghiệm)</strong>`;
+        }
+      }
+    }
+
+    // Tự tắt chế độ lọc gần tôi nếu người dùng đổi sắp xếp hoặc bấm Xem tất cả
+    document.getElementById('experience-sort')?.addEventListener('change', () => {
+      if (geoActive) clearGeoMode(false);
+    });
+    document.getElementById('experience-reset-map')?.addEventListener('click', () => {
+      if (geoActive) clearGeoMode(true);
+    });
+
     btn.addEventListener('click', () => {
+      // Nếu đang bật -> bấm lại để hủy ngay mà không cần tải lại trang
+      if (geoActive) {
+        clearGeoMode(true);
+        showToast('Đã hủy sắp xếp theo vị trí.');
+        return;
+      }
+
       if (!('geolocation' in navigator)) {
         showToast('Trình duyệt của bạn không hỗ trợ định vị GPS.');
         return;
@@ -383,11 +430,16 @@
       navigator.geolocation.getCurrentPosition(
         pos => {
           btn.disabled = false;
-          btn.textContent = 'Làng nghề gần tôi';
-
           const { latitude, longitude } = pos.coords;
           const cards = Array.from(document.querySelectorAll('.experience-card'));
-          if (!cards.length) return;
+          if (!cards.length) {
+            btn.textContent = 'Làng nghề gần tôi';
+            return;
+          }
+
+          if (!originalOrder.length) {
+            originalOrder = cards.slice();
+          }
 
           const container = cards[0].parentElement;
           let nearestProv = null;
@@ -401,13 +453,21 @@
               nearestKm = km;
               nearestProv = coord.name;
             }
-            // Gắn huy hiệu khoảng cách lên thẻ trải nghiệm
+            // Đặt badge gọn gàng ngay trong dòng tiêu đề meta của thẻ (trước sao đánh giá)
             let badge = card.querySelector('.nnv-distance-badge');
             if (!badge) {
               badge = document.createElement('span');
               badge.className = 'nnv-distance-badge';
-              const targetSlot = card.querySelector('.experience-card-meta, .experience-card-location, h3') || card;
-              targetSlot.appendChild(badge);
+              const topMeta = card.querySelector('.exp-card-top-meta');
+              const ratingPill = topMeta?.querySelector('.exp-rating-pill');
+              if (topMeta && ratingPill) {
+                topMeta.insertBefore(badge, ratingPill);
+              } else if (topMeta) {
+                topMeta.appendChild(badge);
+              } else {
+                const body = card.querySelector('.content-card-body') || card;
+                body.insertBefore(badge, body.firstChild);
+              }
             }
             badge.textContent = km < 99999 ? `Cách bạn ~${km.toLocaleString('vi-VN')} km` : '';
             return { card, km };
@@ -416,13 +476,17 @@
           ranked.sort((a, b) => a.km - b.km);
           ranked.forEach(item => container.appendChild(item.card));
 
-          // Đánh dấu ghim bản đồ gần nhất
           document.querySelectorAll('.map-pin').forEach(pin => {
             pin.classList.toggle(
               'is-nearest-geo',
               normalizeProvince(pin.dataset.province) === normalizeProvince(nearestProv)
             );
           });
+
+          geoActive = true;
+          btn.classList.add('is-primary');
+          btn.textContent = 'Gần tôi nhất ×';
+          btn.setAttribute('aria-pressed', 'true');
 
           const statusEl = document.getElementById('experience-filter-status');
           if (statusEl && nearestProv) {
