@@ -178,6 +178,93 @@
         navRevCountEl.hidden = fbTotal === 0;
       }
 
+      // 2 BIỂU ĐỒ HỆ THỐNG TẠI TAB TỔNG QUAN ADMIN
+      const adminChartsEl = document.getElementById('admin-overview-charts');
+      if (adminChartsEl) {
+        const openWorkshops = scopedArtists.filter(art => {
+          const st = allWorkshopSettings[art.id]?.openStatus || 'Đang mở cửa đón khách';
+          return !st.includes('Tạm ngưng');
+        }).length;
+        const openPct = scopedArtists.length ? Math.round((openWorkshops / scopedArtists.length) * 100) : 100;
+
+        const totalTx = scopedOrders.length + scopedBookings.length;
+        const doneTx =
+          scopedOrders.filter(o => o.status === 'confirmed' || o.status === 'crafting').length +
+          scopedBookings.filter(b => b.status === 'approved').length;
+        const txPct = totalTx ? Math.round((doneTx / totalTx) * 100) : 100;
+
+        const repliedRevCount = activeReviews.filter(r => Boolean(repliesMap[r.key])).length;
+        const revReplyPct = activeReviews.length ? Math.round((repliedRevCount / activeReviews.length) * 100) : 100;
+
+        const workshopStats = scopedArtists.map(art => {
+          const oCnt = allOrders.filter(o => isOrderOfArtist(o, art)).length;
+          const bCnt = allBookings.filter(b => isBookingOfArtist(b, art)).length;
+          const rCnt = activeReviews.filter(r => r.artistName === art.name).length;
+          return { name: art.name, tx: oCnt + bCnt, reviews: rCnt };
+        });
+        const useTxMetric = workshopStats.some(w => w.tx > 0);
+        const topWorkshops = [...workshopStats]
+          .sort((a, b) => (useTxMetric ? b.tx - a.tx : b.reviews - a.reviews))
+          .slice(0, 5);
+        const maxVal = Math.max(1, ...topWorkshops.map(w => (useTxMetric ? w.tx : w.reviews)));
+
+        adminChartsEl.innerHTML = `
+          <article class="artisan-chart-card">
+            <div class="artisan-chart-head">
+              <h3>Hiệu suất vận hành hệ thống</h3>
+              <span>${selectedArtist ? escapeHtml(selectedArtist.name) : 'Toàn hệ thống'}</span>
+            </div>
+            <div class="artisan-progress-list">
+              <div class="artisan-prog-item">
+                <div class="artisan-prog-top">
+                  <span>Xưởng đang mở cửa đón khách</span>
+                  <strong>${openWorkshops}/${scopedArtists.length} (${openPct}%)</strong>
+                </div>
+                <div class="artisan-prog-track"><span class="artisan-prog-bar is-green" style="width:${openPct}%"></span></div>
+              </div>
+              <div class="artisan-prog-item">
+                <div class="artisan-prog-top">
+                  <span>Đơn hàng &amp; lịch hẹn đã xử lý</span>
+                  <strong>${doneTx}/${totalTx} (${txPct}%)</strong>
+                </div>
+                <div class="artisan-prog-track"><span class="artisan-prog-bar is-amber" style="width:${txPct}%"></span></div>
+              </div>
+              <div class="artisan-prog-item">
+                <div class="artisan-prog-top">
+                  <span>Đánh giá đã có nghệ nhân phản hồi</span>
+                  <strong>${repliedRevCount}/${activeReviews.length} (${revReplyPct}%)</strong>
+                </div>
+                <div class="artisan-prog-track"><span class="artisan-prog-bar is-slate" style="width:${revReplyPct}%"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="artisan-chart-card">
+            <div class="artisan-chart-head">
+              <h3>${useTxMetric ? 'Top xưởng theo đơn &amp; lịch hẹn' : 'Phân bổ đánh giá theo xưởng'}</h3>
+              <span>${useTxMetric ? 'Đơn + Lịch' : 'Số nhận xét'}</span>
+            </div>
+            <div class="artisan-progress-list">
+              ${topWorkshops
+                .map(w => {
+                  const val = useTxMetric ? w.tx : w.reviews;
+                  const pct = Math.max(8, Math.round((val / maxVal) * 100));
+                  return `
+                    <div class="artisan-prog-item">
+                      <div class="artisan-prog-top">
+                        <span>${escapeHtml(w.name)}</span>
+                        <strong>${val} ${useTxMetric ? 'lượt' : 'đánh giá'}</strong>
+                      </div>
+                      <div class="artisan-prog-track"><span class="artisan-prog-bar is-amber" style="width:${pct}%"></span></div>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </article>
+        `;
+      }
+
       const workshopsListEl = document.getElementById('admin-workshops-list');
       if (workshopsListEl) {
         workshopsListEl.innerHTML = scopedArtists
@@ -1042,6 +1129,185 @@
         reportCopyStatus.textContent = '✓ Đã tải xuống tệp văn bản báo cáo (.txt)!';
       }
       pushAdminLog('Quản trị viên đã xuất tệp báo cáo tổng hợp (.txt).');
+      renderAdminDashboard();
+    });
+
+    document.getElementById('btn-download-report-word')?.addEventListener('click', () => {
+      const rep = buildAdminReportData();
+      const filterVal = adminArtistFilter ? adminArtistFilter.value : 'all';
+      const selectedArtist =
+        filterVal !== 'all'
+          ? artists.find(a => Number(a.id) === Number(filterVal)) || null
+          : null;
+      const scopedArtists = selectedArtist ? [selectedArtist] : artists;
+      const allOrders = readJson(ORDER_KEY, []);
+      const allBookings = readJson(BOOKING_KEY, []);
+      const allWorkshopSettings = readJson(WORKSHOP_KEY, {});
+      const scopedOrders = selectedArtist
+        ? allOrders.filter(o => isOrderOfArtist(o, selectedArtist))
+        : allOrders;
+      const scopedBookings = selectedArtist
+        ? allBookings.filter(b => isBookingOfArtist(b, selectedArtist))
+        : allBookings;
+
+      const workshopRows = scopedArtists
+        .map((art, idx) => {
+          const artOrders = allOrders.filter(o => isOrderOfArtist(o, art));
+          const artBookings = allBookings.filter(b => isBookingOfArtist(b, art));
+          const st = allWorkshopSettings[art.id]?.openStatus || 'Đang mở cửa đón khách';
+          return `<tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td><b>${escapeHtml(art.name)}</b><br><span style="font-size:10.5pt;color:#555;">${escapeHtml(art.craft)}</span></td>
+            <td>${escapeHtml(art.province)}</td>
+            <td style="text-align:center;">${artOrders.length}</td>
+            <td style="text-align:center;">${artBookings.length}</td>
+            <td>${escapeHtml(st)}</td>
+          </tr>`;
+        })
+        .join('');
+
+      const orderRows = scopedOrders.length
+        ? scopedOrders
+            .map((o, i) => {
+              const st = o.status === 'crafting' ? 'Đang chế tác' : o.status === 'confirmed' ? 'Đã xác nhận' : 'Chờ xác nhận';
+              return `<tr>
+                <td style="text-align:center;">${i + 1}</td>
+                <td>${escapeHtml(o.customerName)}<br><span style="font-size:10.5pt;color:#555;">${escapeHtml(o.phone || '')}</span></td>
+                <td>${escapeHtml(o.shortName || o.name)}</td>
+                <td style="text-align:center;">${escapeHtml(o.quantity)}</td>
+                <td>${escapeHtml(o.address || 'Tại xưởng')}</td>
+                <td>${escapeHtml(st)}</td>
+              </tr>`;
+            })
+            .join('')
+        : '<tr><td colspan="6" style="text-align:center;color:#666;">Chưa có đơn đặt mua sản phẩm nào.</td></tr>';
+
+      const bookingRows = scopedBookings.length
+        ? scopedBookings
+            .map((b, i) => {
+              const st = b.status === 'approved' ? 'Đã duyệt lịch' : 'Chờ duyệt';
+              return `<tr>
+                <td style="text-align:center;">${i + 1}</td>
+                <td>${escapeHtml(b.name || b.customerName)}<br><span style="font-size:10.5pt;color:#555;">${escapeHtml(b.phone || '')}</span></td>
+                <td>${escapeHtml(b.shortTitle || b.title)}</td>
+                <td style="text-align:center;">${escapeHtml(b.date)}</td>
+                <td style="text-align:center;">${escapeHtml(b.people)}</td>
+                <td>${escapeHtml(st)}</td>
+              </tr>`;
+            })
+            .join('')
+        : '<tr><td colspan="6" style="text-align:center;color:#666;">Chưa có lịch đăng ký trải nghiệm nào.</td></tr>';
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8">
+          <title>Báo cáo tổng hợp hệ thống — Nghệ nhân Việt</title>
+          <style>
+            @page { size: A4; margin: 2cm 2cm 2cm 2.5cm; }
+            body { font-family: "Times New Roman", serif; font-size: 13pt; line-height: 1.45; color: #111; }
+            h1 { font-size: 16pt; text-align: center; text-transform: uppercase; margin: 0 0 4pt; }
+            .sub { text-align: center; font-style: italic; color: #444; margin: 0 0 14pt; font-size: 12pt; }
+            h2 { font-size: 13.5pt; margin: 14pt 0 6pt; text-transform: uppercase; color: #222; border-bottom: 1pt solid #999; padding-bottom: 3pt; }
+            table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 11.5pt; }
+            th, td { border: 1pt solid #888; padding: 5pt 7pt; vertical-align: top; }
+            th { background-color: #f2f2f2; font-weight: bold; text-align: left; }
+            .meta td { border: none; padding: 2pt 4pt; }
+          </style>
+        </head>
+        <body>
+          <h1>BÁO CÁO TỔNG HỢP HOẠT ĐỘNG HỆ THỐNG</h1>
+          <p class="sub">Hệ thống Nghệ nhân Việt — Di sản &amp; Làng nghề · Lập lúc ${escapeHtml(rep.nowStr)}</p>
+
+          <table class="meta">
+            <tr><td style="width:150pt;"><b>Đơn vị lập báo cáo:</b></td><td>Ban Quản Lý Hệ Thống — Nghệ nhân Việt</td></tr>
+            <tr><td><b>Phạm vi thống kê:</b></td><td>${escapeHtml(rep.scopeTitle)}</td></tr>
+          </table>
+
+          <h2>I. Tổng hợp số liệu chính</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Xưởng hoạt động</th>
+                <th>Đơn đặt sản phẩm</th>
+                <th>Lịch trải nghiệm</th>
+                <th>Đánh giá &amp; Câu hỏi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>${rep.activeWorkshopsCount}/${rep.workshopsTotal} xưởng đang mở cửa</td>
+                <td>${rep.ordersTotal} đơn (${rep.totalProductQty} SP · ${rep.confirmedOrders} đã duyệt)</td>
+                <td>${rep.bookingsTotal} lịch (${rep.totalGuests} khách · ${rep.approvedBookings} đã duyệt)</td>
+                <td>${rep.totalReviews} đánh giá (${rep.repliedReviews} phản hồi) · ${rep.questionsTotal} câu hỏi</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>II. Thống kê theo từng xưởng nghệ nhân</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:30pt;text-align:center;">STT</th>
+                <th>Nghệ nhân &amp; Nghề</th>
+                <th>Địa phương</th>
+                <th style="width:48pt;text-align:center;">Đơn SP</th>
+                <th style="width:48pt;text-align:center;">Lịch hẹn</th>
+                <th>Trạng thái đón khách</th>
+              </tr>
+            </thead>
+            <tbody>${workshopRows}</tbody>
+          </table>
+
+          <h2>III. Danh sách đơn đặt sản phẩm (${scopedOrders.length} đơn)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:30pt;text-align:center;">STT</th>
+                <th>Khách hàng &amp; SĐT</th>
+                <th>Sản phẩm</th>
+                <th style="width:40pt;text-align:center;">SL</th>
+                <th>Địa chỉ nhận</th>
+                <th style="width:80pt;">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>${orderRows}</tbody>
+          </table>
+
+          <h2>IV. Danh sách lịch đăng ký trải nghiệm (${scopedBookings.length} lịch)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:30pt;text-align:center;">STT</th>
+                <th>Người đăng ký &amp; SĐT</th>
+                <th>Trải nghiệm</th>
+                <th style="width:74pt;text-align:center;">Ngày hẹn</th>
+                <th style="width:46pt;text-align:center;">Số khách</th>
+                <th style="width:80pt;">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>${bookingRows}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bao-cao-he-thong-nghe-nhan-viet-${new Date().toISOString().slice(0, 10)}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      if (reportCopyStatus) {
+        reportCopyStatus.textContent = '✓ Đã xuất file Word (.doc) chuẩn A4 thành công!';
+      }
+      pushAdminLog('Quản lý hệ thống đã xuất báo cáo tổng hợp dạng Word (.doc).');
       renderAdminDashboard();
     });
 

@@ -103,7 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. Form gửi câu hỏi — đồng bộ khóa 'ngheNhanViet.savedQuestions' với trang Tôi (Quản lý).
   const STORAGE_KEY = 'ngheNhanViet.savedQuestions';
-  const LEGACY_KEY = 'nepVietDemoQuestions';
   const form = document.getElementById('question-form');
   const topicSelect = document.getElementById('question-topic');
   const senderInput = document.getElementById('question-sender');

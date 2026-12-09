@@ -19,6 +19,8 @@
   const REPLY_KEY = 'ngheNhanViet.artisanReviewReplies';
   const MODERATION_KEY = 'ngheNhanViet.reviewModeration';
   const QUESTIONS_KEY = 'ngheNhanViet.savedQuestions';
+  const EXPLORED_KEY = 'ngheNhanViet.exploredHeritage';
+  const MEMORIES_KEY = 'ngheNhanViet.touristMemories';
 
   function readJson(key, fallback) {
     try {
@@ -72,7 +74,7 @@
   }
 
   function collectUserReviews() {
-    const data = window.NepVietData || {};
+    const data = window.NgheNhanVietData || {};
     const products = Array.isArray(data.products) ? data.products : [];
     const experiences = Array.isArray(data.experiences) ? data.experiences : [];
     const artists = Array.isArray(data.artists) ? data.artists : [];
@@ -360,7 +362,7 @@
     const wishlistCopyMsg = document.getElementById('wishlist-copy-msg');
 
     copyWishlistBtn?.addEventListener('click', async () => {
-      const data = window.NepVietData || {};
+      const data = window.NgheNhanVietData || {};
       const favArtists = readJson(FAV_ARTISTS_KEY, [])
         .map(id => (data.artists || []).find(a => Number(a.id) === Number(id)))
         .filter(Boolean);
@@ -566,7 +568,7 @@
 
     function renderHistoryDetailModal(type, id) {
       if (!historyModalBody) return false;
-      const data = window.NGHE_NHAN_VIET_DATA || {};
+      const data = window.NgheNhanVietData || window.NepVietData || {};
 
       if (type === 'booking') {
         const bookings = readJson(BOOKING_KEY, []);
@@ -938,7 +940,9 @@
         },
         orders: readJson(ORDER_KEY, []),
         bookings: readJson(BOOKING_KEY, []),
-        reviews: collectUserReviews()
+        reviews: collectUserReviews(),
+        exploredHeritage: readJson(EXPLORED_KEY, { artists: [], stories: [] }),
+        touristMemories: readJson(MEMORIES_KEY, [])
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -958,7 +962,7 @@
     document.getElementById('btn-reset-tourist-data')?.addEventListener('click', () => {
       const confirmed = window.confirm('Bạn có chắc muốn xóa hồ sơ, bộ sưu tập và lịch sử đăng ký của du khách trên trình duyệt này không?');
       if (!confirmed) return;
-      [PROFILE_KEY, SETTINGS_KEY, FAV_ARTISTS_KEY, FAV_PRODUCTS_KEY, FAV_EXPS_KEY, ORDER_KEY, BOOKING_KEY].forEach(k => {
+      [PROFILE_KEY, SETTINGS_KEY, FAV_ARTISTS_KEY, FAV_PRODUCTS_KEY, FAV_EXPS_KEY, ORDER_KEY, BOOKING_KEY, EXPLORED_KEY, MEMORIES_KEY].forEach(k => {
         try { localStorage.removeItem(k); } catch {}
       });
       window.location.reload();
@@ -1006,6 +1010,7 @@
       list.splice(idx, 1);
       writeJson(QUESTIONS_KEY, list);
       renderSupportHistory();
+      renderHeritageJourney();
     });
 
     supportForm?.addEventListener('submit', event => {
@@ -1041,11 +1046,1033 @@
       }
     });
 
+    /* -------------------------------------------------------
+       7.5. HÀNH TRÌNH KHÁM PHÁ DI SẢN (NGHỆ NHÂN & CÂU CHUYỆN)
+    ------------------------------------------------------- */
+    function renderHeritageJourney() {
+      const container = document.getElementById('tourist-heritage-journey');
+      if (!container) return;
+
+      const data = window.NgheNhanVietData || window.NepVietData || {};
+      const allArtists = Array.isArray(data.artists) ? data.artists : [];
+      const allStories = Array.isArray(data.stories) ? data.stories : [];
+      const totalArtists = allArtists.length || 9;
+      const totalStories = allStories.length || 9;
+
+      const raw = readJson(EXPLORED_KEY, {});
+      const exploredArtistsIds = Array.isArray(raw?.artists)
+        ? [...new Set(raw.artists.map(Number).filter(n => !Number.isNaN(n)))]
+        : [];
+      const exploredStoriesIds = Array.isArray(raw?.stories)
+        ? [...new Set(raw.stories.map(Number).filter(n => !Number.isNaN(n)))]
+        : [];
+
+      const exploredArtists = exploredArtistsIds
+        .map(id => allArtists.find(a => Number(a.id) === id))
+        .filter(Boolean);
+      const exploredStories = exploredStoriesIds
+        .map(id => allStories.find(s => Number(s.id) === id))
+        .filter(Boolean);
+
+      const artistPct = Math.min(100, Math.round((exploredArtists.length / totalArtists) * 100));
+      const storyPct = Math.min(100, Math.round((exploredStories.length / totalStories) * 100));
+      const totalDone = exploredArtists.length + exploredStories.length;
+      const totalAll = totalArtists + totalStories;
+
+      container.innerHTML = `
+        <div class="heritage-journey-head">
+          <div>
+            <span class="heritage-journey-kicker">Hành trình khám phá di sản</span>
+            <h3>Dấu ấn làng nghề bạn đã tìm hiểu</h3>
+          </div>
+          <span class="heritage-journey-badge">${totalDone} / ${totalAll} nội dung</span>
+        </div>
+
+        <div class="heritage-progress-grid">
+          <div class="heritage-progress-col">
+            <div class="heritage-progress-meta">
+              <span>Nghề thủ công &amp; Nghệ nhân</span>
+              <strong>${exploredArtists.length} / ${totalArtists}</strong>
+            </div>
+            <div class="heritage-progress-bar" role="progressbar" aria-valuenow="${exploredArtists.length}" aria-valuemin="0" aria-valuemax="${totalArtists}">
+              <span class="heritage-progress-fill" style="width:${artistPct}%"></span>
+            </div>
+            ${
+              exploredArtists.length
+                ? ''
+                : `<p class="heritage-journey-hint">Chưa có hồ sơ nghệ nhân nào được ghi nhận. <a href="./nghe-nhan.html">Khám phá ngay →</a></p>`
+            }
+          </div>
+
+          <div class="heritage-progress-col">
+            <div class="heritage-progress-meta">
+              <span>Câu chuyện văn hóa</span>
+              <strong>${exploredStories.length} / ${totalStories}</strong>
+            </div>
+            <div class="heritage-progress-bar" role="progressbar" aria-valuenow="${exploredStories.length}" aria-valuemin="0" aria-valuemax="${totalStories}">
+              <span class="heritage-progress-fill" style="width:${storyPct}%"></span>
+            </div>
+            ${
+              exploredStories.length
+                ? ''
+                : `<p class="heritage-journey-hint">Chưa có câu chuyện văn hóa nào được đọc. <a href="./cau-chuyen-van-hoa.html">Đọc câu chuyện →</a></p>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    /* -------------------------------------------------------
+       7.6. XƯỞNG THIẾT KẾ THẺ ẢNH DI SẢN (CANVAS GHÉP ẢNH + STICKER KÉO THẢ + CAPTION)
+    ------------------------------------------------------- */
+    const studioModal = document.getElementById('postcard-studio-modal');
+    const studioCanvas = document.getElementById('postcard-studio-canvas');
+    const studioCtx = studioCanvas ? studioCanvas.getContext('2d') : null;
+    const studioArtistSelect = document.getElementById('studio-artist-select');
+    const studioTitleInput = document.getElementById('studio-title-input');
+    const studioCaptionInput = document.getElementById('studio-caption-input');
+    const studioTextPos = document.getElementById('studio-text-pos');
+    const studioTextAlign = document.getElementById('studio-text-align');
+    const studioStatusMsg = document.getElementById('studio-status-msg');
+    const selectedControls = document.getElementById('studio-selected-controls');
+
+    const FRAME_STYLES = {
+      editorial: { name: 'Trắng tối giản', bg: '#ffffff', border: '#dcd4c8', inner: '#ece7df', title: '#171412', text: '#4f463f', kicker: '#9a6528', foot: '#7c7268' },
+      paper: { name: 'Giấy dó vàng đồng', bg: '#faf4e8', border: '#b57c3a', inner: '#e2cba8', title: '#221a14', text: '#4a3f37', kicker: '#9a6528', foot: '#7c6e60' },
+      lacquer: { name: 'Sơn mài trầm', bg: '#221a14', border: '#c89658', inner: 'rgba(200,150,88,0.35)', title: '#ffffff', text: '#dfd5c9', kicker: '#d6a468', foot: '#a79a8e' },
+      crimson: { name: 'Tem đỏ gốm', bg: '#fffbf5', border: '#8b2635', inner: '#dfc4b8', title: '#261816', text: '#51423e', kicker: '#8b2635', foot: '#7d6862' }
+    };
+
+    const studioState = {
+      layout: '1',
+      frame: 'editorial',
+      photos: [null, null, null],
+      stickers: [],
+      selectedStickerIdx: -1,
+      dragging: false,
+      dragOffsetX: 0,
+      dragOffsetY: 0
+    };
+
+    function wrapTextLines(ctx, text, maxW, maxLines) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = '';
+      words.forEach(w => {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxW && line) {
+          lines.push(line);
+          line = w;
+        } else {
+          line = test;
+        }
+      });
+      if (line) lines.push(line);
+      if (lines.length > maxLines) {
+        const cut = lines.slice(0, maxLines);
+        cut[maxLines - 1] = cut[maxLines - 1].replace(/\s*\S*$/, '') + '…';
+        return cut;
+      }
+      return lines;
+    }
+
+    function drawImageCover(ctx, img, x, y, w, h) {
+      if (!img) {
+        ctx.fillStyle = '#f2ede6';
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeStyle = '#d8cfc3';
+        ctx.setLineDash([8, 6]);
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x + 6, y + 6, w - 12, h - 12);
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#8c7f72';
+        ctx.font = '600 22px "DM Sans", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Chọn ảnh từ máy ở cột phải', x + w / 2, y + h / 2 + 8);
+        ctx.textAlign = 'left';
+        return;
+      }
+      const ir = img.width / img.height;
+      const br = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (ir > br) {
+        sw = img.height * br;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / br;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    const STICKER_CATALOG = [
+      { id: 'seal-disan', label: 'Triện Di sản' },
+      { id: 'stamp-langnghe', label: 'Tem Làng nghề' },
+      { id: 'lotus-silk', label: 'Sen tơ lụa' },
+      { id: 'dongho-scroll', label: 'Tranh Đông Hồ' },
+      { id: 'lacquer-fan', label: 'Quạt Sơn mài' },
+      { id: 'thanhtien-flower', label: 'Hoa Thanh Tiên' },
+      { id: 'kimbong-wood', label: 'Mộc Kim Bồng' },
+      { id: 'cham-silver', label: 'Chạm bạc Chăm' },
+      { id: 'cham-brocade', label: 'Thổ cẩm Chăm' },
+      { id: 'khmer-crown', label: 'Mão Khmer' },
+      { id: 'lungtam-indigo', label: 'Lanh chàm' },
+      { id: 'date-checkin', label: 'Tem Check-in' }
+    ];
+
+    function drawStickerOnCanvas(ctx, st, isSelected) {
+      ctx.save();
+      ctx.translate(st.x, st.y);
+      ctx.scale(st.scale, st.scale);
+
+      let bw = 136, bh = 110;
+
+      if (st.type === 'seal-disan') {
+        bw = 144; bh = 78;
+        ctx.rotate(-0.09);
+        ctx.fillStyle = 'rgba(255, 249, 246, 0.95)';
+        ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+        ctx.strokeStyle = '#9e2a2f';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(-bw / 2 + 6, -bh / 2 + 6, bw - 12, bh - 12);
+        ctx.fillStyle = '#9e2a2f';
+        ctx.font = '700 20px "Playfair Display", "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('DI SẢN VIỆT', 0, -2);
+        ctx.font = '700 11px "DM Sans", Arial, sans-serif';
+        ctx.fillText('NGHỆ NHÂN VIỆT', 0, 20);
+      } else if (st.type === 'stamp-langnghe') {
+        bw = 118; bh = 118;
+        ctx.beginPath();
+        ctx.arc(0, 0, 56, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(252, 246, 234, 0.96)';
+        ctx.fill();
+        ctx.strokeStyle = '#b57c3a';
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, 46, 0, Math.PI * 2);
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#8c5a20';
+        ctx.font = '700 15px "Playfair Display", "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('LÀNG NGHỀ', 0, -4);
+        ctx.font = '700 10.5px "DM Sans", Arial, sans-serif';
+        ctx.fillText('TRUYỀN THỐNG', 0, 16);
+      } else if (st.type === 'lotus-silk') {
+        bw = 130; bh = 110;
+        // Lá sen xanh bên dưới
+        ctx.fillStyle = '#4a7856';
+        ctx.beginPath();
+        ctx.ellipse(-28, 22, 26, 12, -0.25, 0, Math.PI * 2);
+        ctx.ellipse(28, 22, 26, 12, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        // Cánh hoa sen 5 cánh
+        const petals = [
+          { ang: -0.78, sx: 16, sy: 34, c: '#e890a4' },
+          { ang: 0.78, sx: 16, sy: 34, c: '#e890a4' },
+          { ang: -0.38, sx: 17, sy: 40, c: '#f2a7b8' },
+          { ang: 0.38, sx: 17, sy: 40, c: '#f2a7b8' },
+          { ang: 0, sx: 18, sy: 44, c: '#f7c1ce' }
+        ];
+        petals.forEach(p => {
+          ctx.save();
+          ctx.translate(0, 16);
+          ctx.rotate(p.ang);
+          ctx.beginPath();
+          ctx.ellipse(0, -p.sy * 0.55, p.sx, p.sy * 0.65, 0, 0, Math.PI * 2);
+          ctx.fillStyle = p.c;
+          ctx.fill();
+          ctx.strokeStyle = '#b9546c';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+        });
+        // Nhụy vàng
+        ctx.beginPath();
+        ctx.arc(0, 6, 9, 0, Math.PI * 2);
+        ctx.fillStyle = '#f2c14e';
+        ctx.fill();
+        // Nhãn nhỏ
+        ctx.fillStyle = '#2c4c34';
+        ctx.beginPath();
+        ctx.roundRect(-48, 26, 96, 22, 11);
+        ctx.fill();
+        ctx.fillStyle = '#fff9ef';
+        ctx.font = '700 10.5px "DM Sans", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('TƠ SEN PHÙNG XÁ', 0, 41);
+      } else if (st.type === 'dongho-scroll') {
+        bw = 148; bh = 90;
+        // Cuộn giấy điệp
+        ctx.fillStyle = '#f6ebd2';
+        ctx.strokeStyle = '#9a6528';
+        ctx.lineWidth = 2.2;
+        ctx.fillRect(-58, -32, 116, 64);
+        ctx.strokeRect(-58, -32, 116, 64);
+        // Hai trục gỗ đỏ son
+        ctx.fillStyle = '#8f2428';
+        ctx.beginPath();
+        ctx.roundRect(-68, -38, 12, 76, 5);
+        ctx.roundRect(56, -38, 12, 76, 5);
+        ctx.fill();
+        // Khung nét trong
+        ctx.strokeStyle = '#c89658';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-50, -24, 100, 48);
+        ctx.fillStyle = '#8f2428';
+        ctx.font = '700 16px "Playfair Display", "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ĐÔNG HỒ', 0, -2);
+        ctx.fillStyle = '#4f3b26';
+        ctx.font = '700 10px "DM Sans", Arial, sans-serif';
+        ctx.fillText('TRANH DÂN GIAN', 0, 15);
+      } else if (st.type === 'lacquer-fan') {
+        bw = 140; bh = 98;
+        // Cánh quạt sơn mài mở cung tròn
+        ctx.save();
+        ctx.translate(0, 26);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, 62, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.closePath();
+        ctx.fillStyle = '#241a14';
+        ctx.fill();
+        ctx.strokeStyle = '#d6a468';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        // Nan quạt vàng kim
+        ctx.strokeStyle = 'rgba(214, 164, 104, 0.55)';
+        ctx.lineWidth = 1.2;
+        for (let i = 1; i <= 5; i += 1) {
+          const ang = Math.PI * (1.12 + (0.76 * i) / 6);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(ang) * 60, Math.sin(ang) * 60);
+          ctx.stroke();
+        }
+        // Vầng trăng đỏ son trên quạt
+        ctx.beginPath();
+        ctx.arc(0, -34, 12, 0, Math.PI * 2);
+        ctx.fillStyle = '#b93135';
+        ctx.fill();
+        ctx.fillStyle = '#f6e3c2';
+        ctx.font = '700 11px "DM Sans", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SƠN MÀI VIỆT', 0, -10);
+        ctx.restore();
+      } else if (st.type === 'thanhtien-flower') {
+        bw = 114; bh = 114;
+        // Hoa giấy ngũ sắc Thanh Tiên
+        const colors = ['#d94148', '#e89b3c', '#e6c24a', '#4d8b55', '#3d6ea8', '#a04f8c', '#d94148', '#e89b3c'];
+        for (let i = 0; i < 8; i += 1) {
+          ctx.save();
+          ctx.rotate((Math.PI * 2 * i) / 8);
+          ctx.beginPath();
+          ctx.ellipse(0, -26, 11, 20, 0, 0, Math.PI * 2);
+          ctx.fillStyle = colors[i];
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, 14, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff5d6';
+        ctx.fill();
+        ctx.strokeStyle = '#b57c3a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#8c5a20';
+        ctx.font = '700 9.5px "DM Sans", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('HUẾ', 0, 3.5);
+      } else if (st.type === 'kimbong-wood') {
+        bw = 138; bh = 86;
+        // Bảng gỗ chạm khắc Kim Bồng
+        ctx.fillStyle = '#5c3a21';
+        ctx.beginPath();
+        ctx.roundRect(-66, -38, 132, 76, 12);
+        ctx.fill();
+        ctx.strokeStyle = '#d6a468';
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(245, 224, 189, 0.5)';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-56, -28, 112, 56);
+        ctx.fillStyle = '#f6e1be';
+        ctx.font = '700 15px "Playfair Display", "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('MỘC KIM BỒNG', 0, -2);
+        ctx.fillStyle = '#e0be8b';
+        ctx.font = '700 10px "DM Sans", Arial, sans-serif';
+        ctx.fillText('CHẠM KHẮC HỘI AN', 0, 16);
+      } else if (st.type === 'cham-silver') {
+        bw = 114; bh = 114;
+        // Huy hiệu chạm bạc Chăm
+        ctx.beginPath();
+        ctx.arc(0, 0, 50, 0, Math.PI * 2);
+        ctx.fillStyle = '#2b2624';
+        ctx.fill();
+        ctx.strokeStyle = '#d8dee6';
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+        // Hoa văn 8 cánh bạc
+        for (let i = 0; i < 8; i += 1) {
+          ctx.save();
+          ctx.rotate((Math.PI * i) / 4);
+          ctx.beginPath();
+          ctx.moveTo(0, -14);
+          ctx.lineTo(7, -28);
+          ctx.lineTo(0, -40);
+          ctx.lineTo(-7, -28);
+          ctx.closePath();
+          ctx.fillStyle = i % 2 === 0 ? '#e6ebf0' : '#c7a46c';
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, 13, 0, Math.PI * 2);
+        ctx.fillStyle = '#f2f5f8';
+        ctx.fill();
+        ctx.fillStyle = '#2b2624';
+        ctx.font = '700 9px "DM Sans", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('BẠC', 0, 3);
+      } else if (st.type === 'cham-brocade') {
+        bw = 152; bh = 74;
+        // Dải thổ cẩm Chăm họa tiết hình thoi
+        ctx.fillStyle = '#8b1e24';
+        ctx.beginPath();
+        ctx.roundRect(-72, -32, 144, 64, 10);
+        ctx.fill();
+        ctx.strokeStyle = '#e5b85c';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        // 3 hình thoi thổ cẩm
+        [-42, 0, 42].forEach(dx => {
+          ctx.beginPath();
+          ctx.moveTo(dx, -20);
+          ctx.lineTo(dx + 16, 0);
+          ctx.lineTo(dx, 20);
+          ctx.lineTo(dx - 16, 0);
+          ctx.closePath();
+          ctx.fillStyle = '#e5b85c';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(dx, -10);
+          ctx.lineTo(dx + 8, 0);
+          ctx.lineTo(dx, 10);
+          ctx.lineTo(dx - 8, 0);
+          ctx.closePath();
+          ctx.fillStyle = '#1f4e5f';
+          ctx.fill();
+        });
+        ctx.fillStyle = 'rgba(34, 20, 18, 0.85)';
+        ctx.fillRect(-62, 14, 124, 16);
+        ctx.fillStyle = '#fff5e0';
+        ctx.font = '700 9.5px "DM Sans", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('THỔ CẨM CHÂU PHONG', 0, 25);
+      } else if (st.type === 'khmer-crown') {
+        bw = 118; bh = 118;
+        // Nền tròn đỏ trầm
+        ctx.beginPath();
+        ctx.arc(0, 0, 52, 0, Math.PI * 2);
+        ctx.fillStyle = '#6e1d22';
+        ctx.fill();
+        ctx.strokeStyle = '#e8c166';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        // Tháp mão Khmer vàng kim
+        ctx.fillStyle = '#f0ca6e';
+        ctx.beginPath();
+        ctx.moveTo(0, -38);
+        ctx.lineTo(14, -14);
+        ctx.lineTo(24, -10);
+        ctx.lineTo(20, 12);
+        ctx.lineTo(-20, 12);
+        ctx.lineTo(-24, -10);
+        ctx.lineTo(-14, -14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#9a6528';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#fff7e2';
+        ctx.font = '700 10px "DM Sans", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('KHMER NAM BỘ', 0, 32);
+      } else if (st.type === 'lungtam-indigo') {
+        bw = 120; bh = 112;
+        // Vải lanh nhuộm chàm + hoa văn sáp ong
+        ctx.fillStyle = '#1e3a5f';
+        ctx.beginPath();
+        ctx.roundRect(-54, -48, 108, 96, 12);
+        ctx.fill();
+        ctx.strokeStyle = '#d7e3f0';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        // Họa tiết hình học sáp ong
+        ctx.strokeStyle = '#f4ede0';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(0, -34); ctx.lineTo(26, -8); ctx.lineTo(0, 18); ctx.lineTo(-26, -8); ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -22); ctx.lineTo(14, -8); ctx.lineTo(0, 6); ctx.lineTo(-14, -8); ctx.closePath();
+        ctx.stroke();
+        ctx.fillStyle = '#f4ede0';
+        ctx.font = '700 10px "DM Sans", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('LANH LÙNG TÁM', 0, 36);
+      } else {
+        // Tem Check-in + Ngày hôm nay
+        bw = 158; bh = 68;
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const dateTxt = `${pad(d.getDate())} · ${pad(d.getMonth() + 1)} · ${d.getFullYear()}`;
+        ctx.fillStyle = '#221a14';
+        ctx.beginPath();
+        ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 12);
+        ctx.fill();
+        ctx.strokeStyle = '#d6a468';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = '#e4c18c';
+        ctx.font = '700 10.5px "DM Sans", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('CHECK-IN XƯỞNG NGHỀ', 0, -6);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 15px "Playfair Display", "Times New Roman", serif';
+        ctx.fillText(dateTxt, 0, 17);
+      }
+
+      if (isSelected) {
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.strokeRect(-bw / 2 - 8, -bh / 2 - 8, bw + 16, bh + 16);
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+    }
+
+    function buildVisualStickerPalette() {
+      const palette = document.getElementById('studio-sticker-palette');
+      if (!palette) return;
+      palette.innerHTML = '';
+      STICKER_CATALOG.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'studio-sticker-tile';
+        btn.dataset.addSticker = item.id;
+        btn.title = `Bấm để dán sticker ${item.label}`;
+
+        const mini = document.createElement('canvas');
+        mini.width = 180;
+        mini.height = 136;
+        mini.className = 'studio-sticker-thumb';
+        const mctx = mini.getContext('2d');
+        drawStickerOnCanvas(mctx, { type: item.id, x: 90, y: 68, scale: 0.92 }, false);
+
+        const cap = document.createElement('span');
+        cap.textContent = item.label;
+
+        btn.appendChild(mini);
+        btn.appendChild(cap);
+        palette.appendChild(btn);
+      });
+    }
+
+    function renderStudioCanvas(hideSelection = false) {
+      if (!studioCanvas || !studioCtx) return;
+      const ctx = studioCtx;
+      const W = studioCanvas.width;
+      const H = studioCanvas.height;
+      const pal = FRAME_STYLES[studioState.frame] || FRAME_STYLES.editorial;
+      const textMode = studioTextPos?.value || 'bottom';
+      const align = studioTextAlign?.value || 'left';
+
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Khung viền
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = studioState.frame === 'editorial' ? 2 : 4;
+      ctx.strokeRect(30, 30, W - 60, H - 60);
+      if (studioState.frame === 'paper' || studioState.frame === 'crimson') {
+        ctx.strokeStyle = pal.inner;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+      }
+
+      // Vùng ghép ảnh
+      const px = 62;
+      const py = 66;
+      const pw = W - 124;
+      const ph = textMode === 'overlay' ? H - 188 : 660;
+      const gap = 14;
+
+      if (studioState.layout === '1') {
+        drawImageCover(ctx, studioState.photos[0], px, py, pw, ph);
+      } else if (studioState.layout === '2h') {
+        const cw = (pw - gap) / 2;
+        drawImageCover(ctx, studioState.photos[0], px, py, cw, ph);
+        drawImageCover(ctx, studioState.photos[1], px + cw + gap, py, cw, ph);
+      } else if (studioState.layout === '2v') {
+        const ch = (ph - gap) / 2;
+        drawImageCover(ctx, studioState.photos[0], px, py, pw, ch);
+        drawImageCover(ctx, studioState.photos[1], px, py + ch + gap, pw, ch);
+      } else if (studioState.layout === '3') {
+        const topH = Math.round(ph * 0.58);
+        const botH = ph - topH - gap;
+        const cw = (pw - gap) / 2;
+        drawImageCover(ctx, studioState.photos[0], px, py, pw, topH);
+        drawImageCover(ctx, studioState.photos[1], px, py + topH + gap, cw, botH);
+        drawImageCover(ctx, studioState.photos[2], px + cw + gap, py + topH + gap, cw, botH);
+      }
+
+      // Chữ tiêu đề & cảm nhận
+      const data = window.NgheNhanVietData || window.NepVietData || {};
+      const artistId = Number(studioArtistSelect?.value || 0);
+      const artist = (data.artists || []).find(a => Number(a.id) === artistId) || null;
+      const craftKicker = (artist ? `${artist.craft} · ${artist.province}` : 'DI SẢN & LÀNG NGHỀ VIỆT').normalize('NFC');
+      const titleVal = ((studioTitleInput?.value || '').trim() || 'Kỷ niệm làng nghề Việt').normalize('NFC');
+      const captionVal = ((studioCaptionInput?.value || '').trim()).normalize('NFC');
+
+      const textX = align === 'center' ? W / 2 : px;
+      ctx.textAlign = align;
+
+      if (textMode === 'overlay') {
+        const grad = ctx.createLinearGradient(0, py + ph - 290, 0, py + ph);
+        grad.addColorStop(0, 'rgba(20, 15, 11, 0)');
+        grad.addColorStop(1, 'rgba(20, 15, 11, 0.84)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(px, py + ph - 290, pw, 290);
+
+        const ox = align === 'center' ? W / 2 : px + 28;
+        ctx.fillStyle = '#e4c18c';
+        ctx.font = '700 18px "DM Sans", Arial, sans-serif';
+        ctx.fillText(craftKicker.toUpperCase(), ox, py + ph - 178);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 36px "Playfair Display", "Times New Roman", serif';
+        const tLines = wrapTextLines(ctx, titleVal, pw - 56, 2);
+        tLines.forEach((l, i) => ctx.fillText(l, ox, py + ph - 132 + i * 44));
+
+        if (captionVal) {
+          ctx.fillStyle = 'rgba(246, 240, 232, 0.92)';
+          ctx.font = '400 22px "DM Sans", Arial, sans-serif';
+          const cLines = wrapTextLines(ctx, `“${captionVal}”`, pw - 56, 2);
+          cLines.forEach((l, i) => ctx.fillText(l, ox, py + ph - 46 + i * 30));
+        }
+      } else {
+        ctx.fillStyle = pal.kicker;
+        ctx.font = '700 19px "DM Sans", Arial, sans-serif';
+        ctx.fillText(craftKicker.toUpperCase(), textX, py + ph + 48);
+
+        ctx.fillStyle = pal.title;
+        ctx.font = '700 38px "Playfair Display", "Times New Roman", serif';
+        const tLines = wrapTextLines(ctx, titleVal, pw, 2);
+        tLines.forEach((l, i) => ctx.fillText(l, textX, py + ph + 98 + i * 46));
+
+        if (captionVal) {
+          const capY = py + ph + 98 + tLines.length * 46 + 18;
+          ctx.fillStyle = pal.text;
+          ctx.font = '400 23px "DM Sans", Arial, sans-serif';
+          const cLines = wrapTextLines(ctx, `“${captionVal}”`, pw, 3);
+          cLines.forEach((l, i) => ctx.fillText(l, textX, capY + i * 34));
+        }
+      }
+
+      // Chân thẻ ảnh
+      ctx.textAlign = 'left';
+      ctx.strokeStyle = pal.inner;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(px, H - 92);
+      ctx.lineTo(W - px, H - 92);
+      ctx.stroke();
+
+      ctx.fillStyle = pal.kicker;
+      ctx.font = '700 18px "Playfair Display", "Times New Roman", serif';
+      ctx.fillText('NGHỆ NHÂN VIỆT — DI SẢN & LÀNG NGHỀ', px, H - 56);
+
+      ctx.fillStyle = pal.foot;
+      ctx.font = '400 17px "DM Sans", Arial, sans-serif';
+      ctx.textAlign = 'right';
+      const nowD = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      ctx.fillText(`${pad(nowD.getDate())}/${pad(nowD.getMonth() + 1)}/${nowD.getFullYear()}`, W - px, H - 56);
+      ctx.textAlign = 'left';
+
+      // Vẽ các sticker người dùng đã thêm
+      studioState.stickers.forEach((st, idx) => {
+        drawStickerOnCanvas(ctx, st, !hideSelection && idx === studioState.selectedStickerIdx);
+      });
+
+      if (selectedControls) {
+        selectedControls.hidden = studioState.selectedStickerIdx < 0;
+      }
+    }
+
+    function updatePhotoSlotVisibility() {
+      const needed = studioState.layout === '1' ? 1 : studioState.layout === '3' ? 3 : 2;
+      [0, 1, 2].forEach(idx => {
+        const wrap = document.querySelector(`[data-slot-wrap="${idx}"]`);
+        if (wrap) wrap.hidden = idx >= needed;
+      });
+    }
+
+    function openStudioModal() {
+      if (!studioModal) return;
+      const data = window.NgheNhanVietData || window.NepVietData || {};
+      const list = Array.isArray(data.artists) ? data.artists : [];
+      if (studioArtistSelect) {
+        studioArtistSelect.innerHTML =
+          `<option value="">Hành trình làng nghề Việt</option>` +
+          list.map(a => `<option value="${a.id}">${escapeHtml(a.name)} — ${escapeHtml(a.craft)} (${escapeHtml(a.province)})</option>`).join('');
+      }
+      if (studioStatusMsg) studioStatusMsg.textContent = '';
+      updatePhotoSlotVisibility();
+      buildVisualStickerPalette();
+      renderStudioCanvas();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (studioModal && !studioModal.hidden) {
+            buildVisualStickerPalette();
+            renderStudioCanvas();
+          }
+        });
+      }
+      studioModal.hidden = false;
+      studioModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('profile-modal-open');
+    }
+
+    function closeStudioModal() {
+      if (!studioModal) return;
+      studioModal.hidden = true;
+      studioModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('profile-modal-open');
+    }
+
+    document.getElementById('btn-open-studio-modal')?.addEventListener('click', openStudioModal);
+    document.querySelectorAll('[data-open-studio-trigger]').forEach(btn => btn.addEventListener('click', openStudioModal));
+    studioModal?.querySelectorAll('[data-studio-close]').forEach(btn => btn.addEventListener('click', closeStudioModal));
+
+    // Chọn bố cục ghép ảnh
+    document.getElementById('studio-layout-pills')?.addEventListener('click', event => {
+      const btn = event.target.closest('[data-studio-layout]');
+      if (!btn) return;
+      studioState.layout = btn.dataset.studioLayout || '1';
+      document.querySelectorAll('[data-studio-layout]').forEach(b => b.classList.toggle('is-active', b === btn));
+      updatePhotoSlotVisibility();
+      renderStudioCanvas();
+    });
+
+    // Chọn khung thẻ ảnh
+    document.getElementById('studio-frame-pills')?.addEventListener('click', event => {
+      const btn = event.target.closest('[data-studio-frame]');
+      if (!btn) return;
+      studioState.frame = btn.dataset.studioFrame || 'editorial';
+      document.querySelectorAll('[data-studio-frame]').forEach(b => b.classList.toggle('is-active', b === btn));
+      renderStudioCanvas();
+    });
+
+    // Tải ảnh vào từng ô ghép
+    [0, 1, 2].forEach(slotIdx => {
+      const pickBtn = document.querySelector(`[data-slot-pick="${slotIdx}"]`);
+      const fileInp = document.getElementById(`studio-file-${slotIdx}`);
+      const statusEl = document.getElementById(`studio-slot-status-${slotIdx}`);
+      pickBtn?.addEventListener('click', () => fileInp?.click());
+      fileInp?.addEventListener('change', () => {
+        const file = fileInp.files && fileInp.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            studioState.photos[slotIdx] = img;
+            if (statusEl) statusEl.textContent = file.name.slice(0, 22);
+            renderStudioCanvas();
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+        fileInp.value = '';
+      });
+    });
+
+    // Thêm sticker lên Canvas
+    document.getElementById('studio-sticker-palette')?.addEventListener('click', event => {
+      const btn = event.target.closest('[data-add-sticker]');
+      if (!btn) return;
+      const offset = (studioState.stickers.length % 5) * 32;
+      studioState.stickers.push({
+        type: btn.dataset.addSticker,
+        x: 720 - offset,
+        y: 170 + offset,
+        scale: 1
+      });
+      studioState.selectedStickerIdx = studioState.stickers.length - 1;
+      renderStudioCanvas();
+    });
+
+    // Kéo thả sticker bằng chuột / chạm tay trên Canvas
+    function getCanvasCoords(evt) {
+      const rect = studioCanvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * studioCanvas.width,
+        y: ((clientY - rect.top) / rect.height) * studioCanvas.height
+      };
+    }
+
+    function handleCanvasDown(evt) {
+      if (!studioCanvas) return;
+      const pos = getCanvasCoords(evt);
+      let hit = -1;
+      for (let i = studioState.stickers.length - 1; i >= 0; i -= 1) {
+        const st = studioState.stickers[i];
+        const radius = 78 * st.scale;
+        if (Math.hypot(pos.x - st.x, pos.y - st.y) <= radius) {
+          hit = i;
+          break;
+        }
+      }
+      studioState.selectedStickerIdx = hit;
+      if (hit >= 0) {
+        studioState.dragging = true;
+        studioState.dragOffsetX = pos.x - studioState.stickers[hit].x;
+        studioState.dragOffsetY = pos.y - studioState.stickers[hit].y;
+        if (evt.cancelable) evt.preventDefault();
+      }
+      renderStudioCanvas();
+    }
+
+    function handleCanvasMove(evt) {
+      if (!studioState.dragging || studioState.selectedStickerIdx < 0) return;
+      if (evt.cancelable) evt.preventDefault();
+      const pos = getCanvasCoords(evt);
+      const st = studioState.stickers[studioState.selectedStickerIdx];
+      st.x = Math.max(60, Math.min(studioCanvas.width - 60, pos.x - studioState.dragOffsetX));
+      st.y = Math.max(60, Math.min(studioCanvas.height - 60, pos.y - studioState.dragOffsetY));
+      renderStudioCanvas();
+    }
+
+    function handleCanvasUp() {
+      studioState.dragging = false;
+    }
+
+    studioCanvas?.addEventListener('mousedown', handleCanvasDown);
+    window.addEventListener('mousemove', handleCanvasMove);
+    window.addEventListener('mouseup', handleCanvasUp);
+    studioCanvas?.addEventListener('touchstart', handleCanvasDown, { passive: false });
+    window.addEventListener('touchmove', handleCanvasMove, { passive: false });
+    window.addEventListener('touchend', handleCanvasUp);
+
+    document.getElementById('btn-sticker-smaller')?.addEventListener('click', () => {
+      const st = studioState.stickers[studioState.selectedStickerIdx];
+      if (!st) return;
+      st.scale = Math.max(0.55, Number((st.scale - 0.12).toFixed(2)));
+      renderStudioCanvas();
+    });
+
+    document.getElementById('btn-sticker-bigger')?.addEventListener('click', () => {
+      const st = studioState.stickers[studioState.selectedStickerIdx];
+      if (!st) return;
+      st.scale = Math.min(1.8, Number((st.scale + 0.12).toFixed(2)));
+      renderStudioCanvas();
+    });
+
+    document.getElementById('btn-sticker-remove')?.addEventListener('click', () => {
+      if (studioState.selectedStickerIdx < 0) return;
+      studioState.stickers.splice(studioState.selectedStickerIdx, 1);
+      studioState.selectedStickerIdx = -1;
+      renderStudioCanvas();
+    });
+
+    [studioArtistSelect, studioTitleInput, studioCaptionInput, studioTextPos, studioTextAlign].forEach(el => {
+      el?.addEventListener('input', () => renderStudioCanvas());
+      el?.addEventListener('change', () => renderStudioCanvas());
+    });
+
+    // Tải ảnh PNG trực tiếp
+    document.getElementById('btn-studio-download')?.addEventListener('click', () => {
+      if (!studioCanvas) return;
+      renderStudioCanvas(true);
+      const a = document.createElement('a');
+      a.href = studioCanvas.toDataURL('image/png');
+      a.download = `the-anh-nghe-nhan-viet-${Date.now()}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      renderStudioCanvas(false);
+    });
+
+    // Chia sẻ trực tiếp Thẻ ảnh PNG qua Web Share API (fallback sao chép ảnh/liên kết)
+    document.getElementById('btn-studio-share')?.addEventListener('click', async () => {
+      if (!studioCanvas) return;
+      renderStudioCanvas(true);
+      const titleText = (studioTitleInput?.value || '').trim() || 'Thẻ ảnh di sản — Nghệ nhân Việt';
+      try {
+        const blob = await new Promise(resolve => studioCanvas.toBlob(resolve, 'image/png'));
+        renderStudioCanvas(false);
+        if (!blob) return;
+
+        const file = new File([blob], `the-anh-nghe-nhan-viet-${Date.now()}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: titleText,
+            text: 'Kỷ niệm khám phá làng nghề truyền thống tại Nghệ nhân Việt'
+          });
+          return;
+        }
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          if (studioStatusMsg) studioStatusMsg.textContent = 'Đã sao chép thẻ ảnh vào bộ nhớ tạm — bạn có thể dán (Ctrl+V) để gửi ngay!';
+          window.NNVWebAPIs?.showToast?.('Đã sao chép thẻ ảnh vào bộ nhớ tạm!');
+          return;
+        }
+        // Fallback cuối cùng: tự động tải xuống
+        const url = URL.createObjectURL(blob);
+        Object.assign(document.createElement('a'), { href: url, download: file.name }).click();
+        URL.revokeObjectURL(url);
+        if (studioStatusMsg) studioStatusMsg.textContent = 'Trình duyệt chưa hỗ trợ chia sẻ trực tiếp — đã tải thẻ ảnh (.png) về máy.';
+      } catch (err) {
+        renderStudioCanvas(false);
+        if (err && err.name === 'AbortError') return;
+        if (studioStatusMsg) studioStatusMsg.textContent = 'Không thể chia sẻ trực tiếp lúc này, bạn có thể dùng nút Tải ảnh (.png).';
+      }
+    });
+
+    // Lưu bản thiết kế nén nhẹ vào Không gian di sản (localStorage)
+    document.getElementById('btn-studio-save')?.addEventListener('click', () => {
+      if (!studioCanvas) return;
+      renderStudioCanvas(true);
+      // Tạo bản nén nhẹ 640x800 JPEG để lưu bền trong localStorage mà không tràn 5MB
+      const thumb = document.createElement('canvas');
+      thumb.width = 640;
+      thumb.height = 800;
+      thumb.getContext('2d').drawImage(studioCanvas, 0, 0, 640, 800);
+      const dataUrl = thumb.toDataURL('image/jpeg', 0.8);
+      renderStudioCanvas(false);
+
+      const data = window.NgheNhanVietData || window.NepVietData || {};
+      const artistId = Number(studioArtistSelect?.value || 0);
+      const artist = (data.artists || []).find(a => Number(a.id) === artistId) || null;
+      const list = readJson(MEMORIES_KEY, []);
+      const next = Array.isArray(list) ? list : [];
+      next.unshift({
+        id: `mem-${Date.now()}`,
+        photo: dataUrl,
+        title: (studioTitleInput?.value || '').trim() || 'Thẻ ảnh di sản',
+        caption: (studioCaptionInput?.value || '').trim(),
+        craftLabel: artist ? `${artist.craft} · ${artist.province}` : 'Di sản & Làng nghề Việt',
+        createdAt: formatDateTime(new Date())
+      });
+      writeJson(MEMORIES_KEY, next.slice(0, 12));
+      renderTouristMemories();
+      closeStudioModal();
+    });
+
+    function renderTouristMemories() {
+      const grid = document.getElementById('tourist-memories-grid');
+      const emptyEl = document.getElementById('tourist-memories-empty');
+      if (!grid) return;
+
+      const list = readJson(MEMORIES_KEY, []);
+      const valid = Array.isArray(list) ? list : [];
+      if (emptyEl) emptyEl.hidden = valid.length > 0;
+      if (!valid.length) {
+        grid.innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = valid
+        .map(m => `
+          <article class="memory-card">
+            <div class="memory-card-photo is-postcard">
+              <img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.title)}">
+            </div>
+            <div class="memory-card-body">
+              <span class="memory-time">${escapeHtml(m.createdAt || '')}</span>
+              <div class="memory-card-actions">
+                <button type="button" class="memory-action-btn is-primary" data-memory-download="${escapeHtml(m.id)}">Tải ảnh</button>
+                <button type="button" class="memory-action-btn" data-memory-share="${escapeHtml(m.id)}">Chia sẻ</button>
+                <button type="button" class="memory-action-btn is-danger" data-memory-delete="${escapeHtml(m.id)}">Xóa</button>
+              </div>
+            </div>
+          </article>
+        `)
+        .join('');
+    }
+
+    document.getElementById('tourist-memories-grid')?.addEventListener('click', async event => {
+      const dlBtn = event.target.closest('[data-memory-download]');
+      if (dlBtn) {
+        const found = readJson(MEMORIES_KEY, []).find(m => m.id === dlBtn.dataset.memoryDownload);
+        if (!found) return;
+        const a = document.createElement('a');
+        a.href = found.photo;
+        a.download = `the-anh-nghe-nhan-viet-${Date.now()}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return;
+      }
+
+      const shareBtn = event.target.closest('[data-memory-share]');
+      if (shareBtn) {
+        const found = readJson(MEMORIES_KEY, []).find(m => m.id === shareBtn.dataset.memoryShare);
+        if (!found) return;
+        const shareText = `${found.title}${found.caption ? `\n“${found.caption}”` : ''}\n— ${found.craftLabel} | Nghệ nhân Việt\n#NgheNhanViet #DiSanLangNghe #DuLichCongDong`;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: found.title, text: shareText });
+            return;
+          } catch {}
+        }
+        try {
+          await navigator.clipboard.writeText(shareText);
+          const prev = shareBtn.textContent;
+          shareBtn.textContent = 'Đã sao chép!';
+          setTimeout(() => { shareBtn.textContent = prev; }, 2200);
+        } catch {}
+        return;
+      }
+
+      const delBtn = event.target.closest('[data-memory-delete]');
+      if (delBtn) {
+        const next = readJson(MEMORIES_KEY, []).filter(m => m.id !== delBtn.dataset.memoryDelete);
+        writeJson(MEMORIES_KEY, next);
+        renderTouristMemories();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && studioModal && !studioModal.hidden) {
+        closeStudioModal();
+      }
+    });
+
     function refreshAllTouristViews() {
       updateTouristStats();
       enhanceAndFilterHistory();
       renderTouristReviews();
       renderSupportHistory();
+      renderHeritageJourney();
+      renderTouristMemories();
     }
 
     [
@@ -1117,7 +2144,7 @@
   };
 
   function getData() {
-    return window.NepVietData || {};
+    return window.NgheNhanVietData || {};
   }
 
   function escapeHtml(value) {

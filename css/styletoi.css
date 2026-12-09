@@ -3697,7 +3697,7 @@ body {
 
 .site-header {
     background: #ffffff;
-    border-bottom: 1px solid #ece7df;
+    border-bottom: 1px solid rgba(236, 231, 223, 0.4);
 }
 
 .me-badge {
@@ -3709,13 +3709,13 @@ body {
     background: #ffffff;
 }
 
-/* DẢI CHÀO MỪNG SƠN MÀI TỐI #221A14 */
+/* DẢI CHÀO MỪNG CHUYỂN TIẾP MƯỢT TỪ HEADER TRẮNG SANG KEM GIẤY DÓ ẤM */
 .me-top-bar {
     position: relative;
-    padding: clamp(28px, 3.6vw, 42px) 0 clamp(30px, 3.8vw, 44px);
-    background: #221a14;
-    border-bottom: 1px solid rgba(200, 150, 88, 0.35);
-    color: #f5efe6;
+    padding: clamp(26px, 3.4vw, 40px) 0 clamp(30px, 3.8vw, 44px);
+    background: linear-gradient(180deg, #ffffff 0%, #fbf7f0 44%, #f4ebde 100%);
+    border-bottom: 1px solid #e7dbcb;
+    color: #221a14;
 }
 
 .me-top-bar-inner {
@@ -3740,8 +3740,9 @@ body {
     height: 74px;
     border-radius: 50%;
     border: 1.5px solid #c89658;
-    background: rgba(255, 255, 255, 0.04);
-    color: #d6a468;
+    background: #ffffff;
+    color: #9a6528;
+    box-shadow: 0 6px 18px rgba(154, 101, 40, 0.1);
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -3760,7 +3761,7 @@ body {
 
 .me-role-kicker {
     margin: 0 0 6px;
-    color: #c89658;
+    color: #9a6528;
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -3768,14 +3769,14 @@ body {
 }
 
 .me-welcome-text h1 {
-    color: #ffffff;
+    color: #1f1813;
     font: 600 clamp(28px, 3vw, 38px)/1.14 "Playfair Display", Georgia, serif;
     letter-spacing: -0.4px;
 }
 
 .me-welcome-text p:not(.me-role-kicker) {
     margin: 6px 0 0;
-    color: #c5bab0;
+    color: #5e534a;
     font-size: 13.8px;
     max-width: 520px;
 }
@@ -3788,7 +3789,7 @@ body {
     gap: 22px 26px;
 }
 
-/* 4 CHỈ SỐ TỔNG QUAN NẰM NGAY TRÊN DẢI SƠN MÀI TỐI */
+/* 4 CHỈ SỐ TỔNG QUAN TRÊN DẢI CHÀO MỪNG */
 .me-hero-stats {
     display: flex;
     align-items: center;
@@ -3806,7 +3807,7 @@ body {
     gap: 3px;
     padding: 4px 20px;
     border: 0;
-    border-left: 1px solid rgba(200, 150, 88, 0.28);
+    border-left: 1px solid rgba(154, 101, 40, 0.22);
     background: transparent;
     color: inherit;
     text-align: left;
@@ -3824,19 +3825,19 @@ body {
 }
 
 .me-hero-stat strong {
-    color: #d6a468;
-    font: 500 28px/1 "Playfair Display", Georgia, serif;
+    color: #9a6528;
+    font: 600 28px/1 "Playfair Display", Georgia, serif;
     letter-spacing: 0.4px;
 }
 
 .me-hero-stat span {
-    color: #ddd4ca;
+    color: #5e534a;
     font-size: 12px;
     font-weight: 500;
     white-space: nowrap;
 }
 
-/* NÚT TRONG DẢI SƠN MÀI TỐI */
+/* NÚT TRONG DẢI CHÀO MỪNG */
 .me-top-bar .button {
     min-height: 40px;
     padding: 0 20px;
@@ -3846,27 +3847,27 @@ body {
 }
 
 .me-top-bar .button-outline {
-    border: 1px solid rgba(214, 164, 104, 0.55);
-    background: transparent;
-    color: #f7efe5;
+    border: 1px solid #cbb9a1;
+    background: rgba(255, 255, 255, 0.82);
+    color: #221a14;
 }
 
 .me-top-bar .button-outline:hover {
-    border-color: #d6a468;
-    background: rgba(214, 164, 104, 0.16);
-    color: #ffffff;
+    border-color: #9a6528;
+    background: #ffffff;
+    color: #9a6528;
 }
 
 .me-top-bar .button-dark {
-    border: 1px solid #d6a468;
-    background: #d6a468;
-    color: #1f1915;
+    border: 1px solid #221a14;
+    background: #221a14;
+    color: #ffffff;
 }
 
 .me-top-bar .button-dark:hover {
-    border-color: #e2b67e;
-    background: #e2b67e;
-    color: #1f1915;
+    border-color: #9a6528;
+    background: #9a6528;
+    color: #ffffff;
 }
 
 .me-hero-diamond {
@@ -3881,6 +3882,7 @@ body {
     height: 28px;
     border-radius: 50%;
     background: #ffffff;
+    border: 1px solid #e7dbcb;
     box-shadow: 0 0 0 4px #ffffff;
 }
 
@@ -4325,5 +4327,704 @@ body {
     .me-hero-stat {
         padding: 0;
         border-left: 0;
+    }
+}
+
+
+/* =========================================================
+   16. HÀNH TRÌNH KHÁM PHÁ DI SẢN (DU KHÁCH — PHẲNG KẺ CHỈ MẢNH)
+========================================================= */
+.heritage-journey-box {
+    margin-bottom: 30px;
+    padding: 0 0 24px;
+    border-bottom: 1px solid #ebe6df;
+}
+
+.heritage-journey-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-bottom: 18px;
+}
+
+.heritage-journey-kicker {
+    display: block;
+    margin-bottom: 4px;
+    color: #9a6528;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.heritage-journey-head h3 {
+    margin: 0;
+    color: #171412;
+    font: 600 20px/1.25 "Playfair Display", Georgia, serif;
+}
+
+.heritage-journey-badge {
+    padding: 4px 12px;
+    border: 1px solid #e2d5c1;
+    border-radius: 999px;
+    background: #faf6ef;
+    color: #9a6528;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.heritage-progress-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 36px;
+}
+
+.heritage-progress-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.heritage-progress-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13.5px;
+    color: #4f463f;
+}
+
+.heritage-progress-meta strong {
+    color: #171412;
+    font-weight: 700;
+}
+
+.heritage-progress-bar {
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: #efeae2;
+    overflow: hidden;
+}
+
+.heritage-progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: #b57c3a;
+    transition: width 0.3s ease;
+}
+
+.heritage-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.heritage-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid #e4ddd3;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #3f362f;
+    font-size: 12px;
+    font-weight: 500;
+    transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.heritage-chip:hover {
+    border-color: #b57c3a;
+    background: #faf6ef;
+    color: #9a6528;
+}
+
+.heritage-journey-hint {
+    margin: 2px 0 0;
+    color: #7c7268;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.heritage-journey-hint a {
+    color: #9a6528;
+    font-weight: 600;
+}
+
+.heritage-journey-hint a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+    .heritage-progress-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+
+/* =========================================================
+   17. TAB KHÔNG GIAN DI SẢN & POPUP XƯỞNG THIẾT KẾ BƯU THIẾP RỘNG
+========================================================= */
+.tourist-cover-banner {
+    position: relative;
+    min-height: 230px;
+    margin-bottom: 28px;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    background: #221a14;
+    border: 1px solid #e6dfd5;
+}
+
+.tourist-cover-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tourist-cover-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(24, 18, 13, 0.14) 0%, rgba(24, 18, 13, 0.78) 100%);
+}
+
+.tourist-cover-content {
+    position: relative;
+    z-index: 2;
+    padding: 24px 28px;
+    max-width: 680px;
+    color: #ffffff;
+}
+
+.tourist-cover-tag {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: #e4c18c;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.tourist-cover-content h2 {
+    margin: 0;
+    color: #ffffff;
+    font: 600 clamp(24px, 2.4vw, 32px)/1.18 "Playfair Display", Georgia, serif;
+}
+
+.tourist-cover-content p {
+    margin: 8px 0 0;
+    color: rgba(246, 240, 232, 0.9);
+    font-size: 13.8px;
+    line-height: 1.6;
+}
+
+.tourist-memories-section {
+    margin-top: 6px;
+}
+
+.memories-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-bottom: 20px;
+}
+
+.memories-section-head h3 {
+    margin: 0;
+    color: #171412;
+    font: 600 22px/1.25 "Playfair Display", Georgia, serif;
+}
+
+.memories-section-head p {
+    margin: 6px 0 0;
+    color: #6b6159;
+    font-size: 13.5px;
+    max-width: 560px;
+}
+
+.memories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.memories-grid:empty {
+    display: none;
+}
+
+.memory-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e6dfd5;
+    border-radius: 12px;
+    background: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(24, 18, 13, 0.08);
+}
+
+.memory-card-photo.is-postcard {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #f5f1ea;
+}
+
+.memory-card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.memory-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px 14px;
+    border-top: 1px solid #ece7df;
+}
+
+.memory-craft-kicker {
+    color: #9a6528;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+}
+
+.memory-card-body h4 {
+    margin: 0;
+    color: #171412;
+    font: 600 16px/1.3 "Playfair Display", Georgia, serif;
+}
+
+.memory-card-foot {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #ece7df;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.memory-time {
+    color: #8c7f72;
+    font-size: 11px;
+}
+
+.memory-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.memory-action-btn {
+    padding: 5px 11px;
+    border: 1px solid #dcd4c8;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #241e1a;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.memory-action-btn:hover {
+    border-color: #b57c3a;
+    color: #9a6528;
+}
+
+.memory-action-btn.is-primary {
+    border-color: #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+}
+
+.memory-action-btn.is-primary:hover {
+    border-color: #b57c3a;
+    background: #b57c3a;
+    color: #ffffff;
+}
+
+.memory-action-btn.is-danger:hover {
+    border-color: #9e2a2f;
+    background: #9e2a2f;
+    color: #ffffff;
+}
+
+/* POPUP RỘNG: XƯỞNG THIẾT KẾ BƯU THIẾP */
+.studio-modal {
+    position: fixed;
+    z-index: 1200;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.studio-modal[hidden] {
+    display: none;
+}
+
+.studio-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 14, 11, 0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.studio-dialog {
+    position: relative;
+    z-index: 2;
+    width: min(1140px, 100%);
+    max-height: calc(100vh - 36px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e6dfd5;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 28px 80px rgba(15, 11, 8, 0.35);
+    animation: authDialogOpen 0.22s ease both;
+}
+
+.studio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 26px;
+    border-bottom: 1px solid #ece7df;
+    background: #ffffff;
+}
+
+.studio-kicker {
+    display: block;
+    color: #9a6528;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.studio-header h2 {
+    margin: 2px 0 0;
+    color: #171412;
+    font: 600 22px/1.2 "Playfair Display", Georgia, serif;
+}
+
+.studio-close-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e2dbd1;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1f1915;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.studio-close-btn:hover {
+    border-color: #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+}
+
+.studio-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+}
+
+.studio-preview-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 22px;
+    background: #f6f3ee;
+    border-right: 1px solid #ece7df;
+    overflow: auto;
+}
+
+.studio-canvas-stage {
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 18px 44px rgba(24, 18, 13, 0.16);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+#postcard-studio-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: grab;
+    touch-action: none;
+}
+
+#postcard-studio-canvas:active {
+    cursor: grabbing;
+}
+
+.studio-canvas-toolbar {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.studio-canvas-hint {
+    color: #7c7268;
+    font-size: 12px;
+}
+
+.studio-sticker-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.studio-sticker-controls[hidden] {
+    display: none;
+}
+
+.studio-mini-btn {
+    padding: 4px 10px;
+    border: 1px solid #d8cfc3;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1f1915;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.studio-mini-btn.is-danger:hover {
+    border-color: #9e2a2f;
+    background: #9e2a2f;
+    color: #ffffff;
+}
+
+.studio-tools-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px 26px;
+    overflow-y: auto;
+    background: #ffffff;
+}
+
+.studio-tool-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0ebe3;
+}
+
+.studio-tool-group h3 {
+    margin: 0;
+    color: #171412;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.studio-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.studio-pill {
+    padding: 6px 13px;
+    border: 1px solid #dcd4c8;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #4f463f;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.studio-pill.is-active {
+    border-color: #1f1915;
+    background: #1f1915;
+    color: #ffffff;
+}
+
+.studio-photo-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.studio-slot-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.studio-slot-item[hidden] {
+    display: none;
+}
+
+.studio-upload-btn {
+    padding: 6px 14px;
+    border: 1px solid #241e1a;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1f1915;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.studio-upload-btn:hover {
+    border-color: #b57c3a;
+    background: #faf6ef;
+    color: #9a6528;
+}
+
+.studio-slot-status {
+    color: #7c7268;
+    font-size: 12px;
+}
+
+.studio-sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.studio-sticker-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 5px 7px;
+    border: 1px solid #e8dfd2;
+    border-radius: 10px;
+    background: #faf8f4;
+    color: #4a3f37;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.studio-sticker-tile:hover {
+    border-color: #b57c3a;
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(34, 26, 20, 0.08);
+}
+
+.studio-sticker-thumb {
+    width: 100%;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+}
+
+.studio-sticker-tile span {
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    color: #5a4e44;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.studio-form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.studio-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.studio-field > span {
+    color: #241e1a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.studio-field input,
+.studio-field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #dcd6cc;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f1915;
+    font-size: 13px;
+}
+
+.studio-inline-opts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.studio-footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 6px;
+}
+
+@media (max-width: 960px) {
+    .memories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .studio-body {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+
+    .studio-preview-col {
+        border-right: 0;
+        border-bottom: 1px solid #ece7df;
+    }
+
+    .studio-canvas-stage {
+        max-width: 340px;
+    }
+}
+
+@media (max-width: 580px) {
+    .memories-grid,
+    .studio-inline-opts {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-sticker-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }

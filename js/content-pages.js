@@ -2,7 +2,27 @@
 
   'use strict';
 
-  const data = window.NepVietData;
+  const data = window.NgheNhanVietData || window.NepVietData;
+
+  function recordExploredHeritage(bucket, itemId) {
+    if ('IntersectionObserver' in window) return; // Được ghi nhận thực tế khi đọc bài qua IntersectionObserver trong web-apis.js
+    const idNum = Number(itemId);
+    if (!bucket || Number.isNaN(idNum)) return;
+    try {
+      const key = 'ngheNhanViet.exploredHeritage';
+      const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+      const state = parsed && typeof parsed === 'object' ? parsed : {};
+      const list = Array.isArray(state[bucket]) ? state[bucket].map(Number).filter(n => !Number.isNaN(n)) : [];
+      if (!list.includes(idNum)) {
+        list.push(idNum);
+        state[bucket] = list;
+        localStorage.setItem(key, JSON.stringify(state));
+      }
+    } catch (err) {
+      // Bỏ qua nếu trình duyệt chặn lưu trữ cục bộ
+    }
+  }
+
 
   if (!data) {
 
@@ -556,6 +576,7 @@
     if (!artist) {
       return pageMissing('nghệ nhân', './nghe-nhan.html');
     }
+    recordExploredHeritage('artists', artist.id);
 
     // Đồng bộ chỉnh sửa mới nhất từ bảng điều khiển Nghệ nhân (toi.html)
     const profOverrides = readLocalJson('ngheNhanViet.artisanProfileOverrides', {});
@@ -1165,24 +1186,19 @@
 
               <button
                 type="button"
-                class="product-collage-tile ${extraPhotoCount > 0 ? 'has-more' : ''}"
+                class="product-collage-tile"
                 data-open-lightbox="2"
-                aria-label="Xem tất cả ${albumImages.length} ảnh sản phẩm"
+                aria-label="Phóng to ảnh 3 sản phẩm"
               >
                 <img
                   src="${esc(thirdImg)}"
                   alt="${esc(product.shortName || product.name)} - Hình 3"
                   loading="lazy"
                 >
-                ${
-                  extraPhotoCount > 0
-                    ? `<span class="collage-more-overlay"><strong>+${extraPhotoCount} ảnh</strong><small>Xem đủ ${albumImages.length} góc chụp</small></span>`
-                    : ''
-                }
               </button>
             </div>
           </div>
-          <p class="product-collage-hint">Bấm vào bất kỳ hình ảnh nào để xem phóng to đủ ${albumImages.length} góc chụp của tác phẩm.</p>
+          <p class="product-collage-hint">Bấm vào bất kỳ hình ảnh nào để xem thêm các sản phẩm.</p>
         </div>
 
       </div>
@@ -1720,6 +1736,7 @@
   function renderStoryDetail() {
     const story = findById('stories', requestedId());
     if (!story) return pageMissing('câu chuyện', './cau-chuyen-van-hoa.html');
+    recordExploredHeritage('stories', story.id);
 
     setPageIdentity(story.shortTitle, story.title);
 

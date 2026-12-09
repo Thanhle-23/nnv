@@ -33,6 +33,7 @@
     <script src="../js/toi-dk.js" defer></script>
     <script src="../js/toi-nn.js" defer></script>
     <script src="../js/toi-admin.js" defer></script>
+  <script src="../js/web-apis.js" defer></script>
 </head>
 
 <body>
@@ -129,7 +130,7 @@
                 </div>
 
                 <div class="me-welcome-text">
-                    <p class="me-role-kicker" id="me-role-kicker">Không gian du khách</p>
+                    
                     <div class="me-welcome-heading-row">
                         <h1 id="me-welcome-title">Xin chào</h1>
                         <span class="artisan-verified-pill" id="artisan-verified-pill" hidden>
@@ -139,7 +140,7 @@
                             Quản lý hệ thống
                         </span>
                     </div>
-                    <p id="me-welcome-desc">Không gian lưu giữ bộ sưu tập yêu thích và lịch trình trải nghiệm làng nghề của bạn.</p>
+                    
                 </div>
             </div>
 
@@ -204,6 +205,17 @@
                         type="button"
                         role="tab"
                         aria-selected="true"
+                        aria-controls="tab-panel-space"
+                        data-me-tab="space"
+                    >
+                        Không gian di sản
+                    </button>
+
+                    <button
+                        class="me-menu-btn"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
                         aria-controls="tab-panel-profile"
                         data-me-tab="profile"
                     >
@@ -273,12 +285,67 @@
             <!-- CỘT PHẢI: KHUNG NỘI DUNG CHI TIẾT DU KHÁCH -->
             <div class="me-content-area">
 
-                <!-- TAB 1: HỒ SƠ CỦA BẠN -->
+                <!-- TAB 0 (MẶC ĐỊNH): KHÔNG GIAN DI SẢN CỦA BẠN -->
                 <section
                     class="me-tab-panel is-active"
+                    id="tab-panel-space"
+                    role="tabpanel"
+                    data-me-panel="space"
+                >
+                    <div class="me-panel-card">
+                        <!-- BÌA GIỚI THIỆU GỌN ĐẸP -->
+                        <article class="tourist-cover-banner">
+                            <img src="../images/thuan.jpg" alt="Không gian di sản làng nghề Việt">
+                            <div class="tourist-cover-scrim" aria-hidden="true"></div>
+                            <div class="tourist-cover-content">
+                                <span class="tourist-cover-tag">Hành trình du lịch cộng đồng</span>
+                                <h2>Không gian di sản của bạn</h2>
+                                <p>Lưu giữ những làng nghề đã tìm hiểu và tự tay thiết kế thẻ ảnh kỷ niệm để chia sẻ giá trị văn hóa Việt.</p>
+                            </div>
+                        </article>
+
+                        <!-- HÀNH TRÌNH KHÁM PHÁ DI SẢN -->
+                        <section class="heritage-journey-box" id="tourist-heritage-journey" aria-label="Hành trình khám phá di sản"></section>
+
+                        <!-- KỶ NIỆM & THẺ ẢNH ĐÃ THIẾT KẾ -->
+                        <section class="tourist-memories-section" aria-label="Kỷ niệm làng nghề và thẻ ảnh di sản">
+                            <div class="memories-section-head">
+                                <div>
+                                    <span class="heritage-journey-kicker">Xưởng thiết kế &amp; Chia sẻ</span>
+                                    <h3>Kỷ niệm làng nghề &amp; Thẻ ảnh di sản</h3>
+                                    <p>Ghép ảnh trải nghiệm, chọn khung truyền thống, thêm sticker và viết cảm nhận để tải về chia sẻ lên các nền tảng khác.</p>
+                                </div>
+                                <button type="button" class="button button-dark" id="btn-open-studio-modal">
+                                    + Thiết kế thẻ ảnh
+                                </button>
+                            </div>
+
+                            <div class="memories-grid" id="tourist-memories-grid"></div>
+
+                            <div class="me-empty" id="tourist-memories-empty">
+                                <div class="me-empty-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="24" height="24">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+                                        <circle cx="9" cy="10" r="1.5" fill="currentColor"></circle>
+                                        <path d="m21 15-4.5-4.5L9 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                                <div class="me-empty-text">
+                                    <h4>Chưa có thẻ ảnh nào được tạo</h4>
+                                    <p>Mở xưởng thiết kế để tự ghép ảnh, gắn sticker di sản và viết cảm nhận của riêng bạn.</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <!-- TAB 1: HỒ SƠ CỦA BẠN -->
+                <section
+                    class="me-tab-panel"
                     id="tab-panel-profile"
                     role="tabpanel"
                     data-me-panel="profile"
+                    hidden
                 >
                     <div class="me-panel-card">
                         <div class="me-panel-head">
@@ -933,7 +1000,7 @@
                         <div class="admin-panel-header">
                             <div>
                                 <h2>Hồ sơ nghệ nhân</h2>
-                                <p>Thông tin hồ sơ đang hiển thị trên hệ thống (lấy trực tiếp từ dữ liệu gốc). Nhấn nút <strong>“Chỉnh sửa hồ sơ”</strong> khi bạn muốn cập nhật.</p>
+                                <p>Thông tin nghệ nhân và khung giờ mở cửa xưởng hiện hiển thị với du khách.</p>
                             </div>
                             <button type="button" class="admin-btn admin-btn-primary" id="btn-toggle-edit-profile">
                                 Chỉnh sửa hồ sơ
@@ -1044,7 +1111,7 @@
                         <div class="admin-panel-header">
                             <div>
                                 <h2>Sản phẩm &amp; nghề truyền thống</h2>
-                                <p>Thông tin chi tiết về sản phẩm thủ công, chất liệu, giá thành và các bước chế tác của xưởng. Nhấn <strong>“Chỉnh sửa sản phẩm”</strong> để cập nhật.</p>
+                                <p>Quản lý tên sản phẩm, chất liệu, giá niêm yết và tình trạng cung ứng.</p>
                             </div>
                             <button type="button" class="admin-btn admin-btn-primary" id="btn-toggle-edit-product">
                                 Chỉnh sửa sản phẩm
@@ -1133,7 +1200,7 @@
                         <div class="admin-panel-header">
                             <div>
                                 <h2>Hoạt động trải nghiệm làng nghề</h2>
-                                <p>Nội dung chương trình trải nghiệm đang giới thiệu tới du khách. Nhấn <strong>“Chỉnh sửa trải nghiệm”</strong> khi cần thay đổi.</p>
+                                <p>Quản lý thời lượng, chi phí và nội dung thực hành tại xưởng.</p>
                             </div>
                             <button type="button" class="admin-btn admin-btn-primary" id="btn-toggle-edit-experience">
                                 Chỉnh sửa trải nghiệm
@@ -1213,7 +1280,7 @@
                         <div class="admin-panel-header">
                             <div>
                                 <h2>Đơn đặt sản phẩm</h2>
-                                <p>Tiếp nhận thông tin khách đặt hàng, xác nhận đơn hoặc chuyển sang trạng thái đang chế tác.</p>
+                                <p>Xác nhận yêu cầu đặt chế tác và phản hồi báo giá cho du khách.</p>
                             </div>
                             <div class="admin-filter-inline">
                                 <input type="search" id="artisan-order-search" class="admin-input" placeholder="Tìm tên khách, SĐT, địa chỉ...">
@@ -1257,7 +1324,7 @@
                         <div class="admin-panel-header">
                             <div>
                                 <h2>Lịch đăng ký trải nghiệm</h2>
-                                <p>Theo dõi ngày hẹn, số lượng người tham gia và duyệt lịch đón đoàn tại xưởng của bạn.</p>
+                                <p>Duyệt ngày hẹn và gửi xác nhận giờ đón đoàn trải nghiệm.</p>
                             </div>
                             <div class="admin-filter-inline">
                                 <input type="search" id="artisan-booking-search" class="admin-input" placeholder="Tìm tên đoàn, SĐT, ngày...">
@@ -1301,7 +1368,7 @@
                         <div class="admin-panel-header">
                             <div>
                                 <h2>Bình luận &amp; đánh giá</h2>
-                                <p>Theo dõi nhận xét của du khách theo từng nhóm sản phẩm và chuyến trải nghiệm, lọc nhanh bình luận chưa trả lời hoặc chọn mẫu lời cảm ơn nhanh.</p>
+                                <p>Xem nhận xét của du khách và gửi lời cảm ơn nhanh.</p>
                             </div>
                             <div class="admin-filter-inline">
                                 <input type="search" id="artisan-review-search" class="admin-input" placeholder="Tìm tên du khách, nội dung...">
@@ -1410,16 +1477,19 @@
 
                         <!-- NÚT XUẤT BÁO CÁO Ở CUỐI TRANG -->
                         <div class="admin-form-actions artisan-report-footer">
-                            <span class="admin-cell-sub">Báo cáo được xuất dưới dạng văn bản thuần (<code>.txt</code>) hoặc bản in sạch đẹp.</span>
+                            <span class="admin-cell-sub">Hỗ trợ tải về file Word (<code>.doc</code>) chuẩn A4 để chỉnh sửa, in ấn hoặc xuất văn bản thuần (<code>.txt</code>).</span>
                             <div class="admin-report-action-btns">
                                 <button type="button" class="admin-btn admin-btn-outline" id="btn-artisan-copy-report">
-                                    Sao chép văn bản
+                                    Sao chép
                                 </button>
                                 <button type="button" class="admin-btn admin-btn-outline" id="btn-artisan-print-report">
                                     In báo cáo
                                 </button>
-                                <button type="button" class="admin-btn admin-btn-primary" id="btn-artisan-export-report">
-                                    Xuất báo cáo (.txt)
+                                <button type="button" class="admin-btn admin-btn-outline" id="btn-artisan-export-report">
+                                    Xuất .txt
+                                </button>
+                                <button type="button" class="admin-btn admin-btn-primary" id="btn-artisan-export-word">
+                                    Xuất file Word (.doc)
                                 </button>
                             </div>
                         </div>
@@ -1543,7 +1613,7 @@
                         <div class="admin-panel-header">
                             <div>
                                 <h2>Bảng điều khiển tổng quan</h2>
-                                <p>Tổng hợp tình trạng vận hành 9 xưởng nghề, yêu cầu từ du khách và phản hồi trên toàn hệ thống.</p>
+                                <p>Theo dõi nhanh 9 xưởng nghề, đơn hàng, lịch hẹn và phản hồi toàn hệ thống.</p>
                             </div>
                             <span class="admin-status-tag is-online">● Hệ thống hoạt động bình thường</span>
                         </div>
@@ -1571,6 +1641,9 @@
                                 <small id="admin-stat-feedback-sub">0 đánh giá · 0 câu hỏi</small>
                             </button>
                         </div>
+
+                        <!-- 2 BIỂU ĐỒ HỆ THỐNG -->
+                        <div class="artisan-charts-grid admin-charts-grid" id="admin-overview-charts" aria-label="Biểu đồ thống kê hệ thống"></div>
 
                         <!-- LƯỚI 2 CỘT: BẢNG TÌNH TRẠNG 9 XƯỞNG + NHẬT KÝ HOẠT ĐỘNG GẦN ĐÂY -->
                         <div class="admin-overview-grid">
@@ -1616,7 +1689,7 @@
                         <div class="admin-panel-header">
                             <div>
                                 <h2>Đơn đặt hàng &amp; Lịch trải nghiệm</h2>
-                                <p>Tra cứu thông tin khách đặt, cập nhật trạng thái xử lý hoặc xóa giao dịch trùng lặp.</p>
+                                <p>Tra cứu và cập nhật trạng thái đơn đặt sản phẩm, lịch trải nghiệm.</p>
                             </div>
                             <div class="admin-filter-inline">
                                 <input type="search" id="admin-tx-search" class="admin-input" placeholder="Tìm tên khách, SĐT, tên SP...">
@@ -1690,7 +1763,7 @@
                         <div class="admin-panel-header">
                             <div>
                                 <h2>Dữ liệu Xưởng nghề, Sản phẩm &amp; Trải nghiệm</h2>
-                                <p>Cập nhật trực tiếp trạng thái đón khách, khung giờ mở cửa và kiểm tra bảng giá niêm yết của 9 làng nghề.</p>
+                                <p>Cập nhật giờ mở cửa, trạng thái đón khách và giá niêm yết của 9 xưởng.</p>
                             </div>
                         </div>
 
@@ -1721,7 +1794,7 @@
                         <div class="admin-panel-header">
                             <div>
                                 <h2>Tài khoản &amp; Phân quyền</h2>
-                                <p>Danh sách tài khoản Quản trị viên, 9 Nghệ nhân phụ trách xưởng và Du khách đã tương tác trên hệ thống.</p>
+                                <p>Quản lý danh sách tài khoản Quản lý, Nghệ nhân và Du khách.</p>
                             </div>
                             <div class="admin-filter-inline">
                                 <select id="admin-user-role-filter" class="admin-select">
@@ -1772,7 +1845,7 @@
                         <div class="admin-panel-header">
                             <div>
                                 <h2>Kiểm duyệt Đánh giá &amp; Câu hỏi</h2>
-                                <p>Giám sát chất lượng phản hồi của các xưởng nghề, tạm ẩn hoặc xóa bình luận vi phạm và xử lý câu hỏi chung từ du khách.</p>
+                                <p>Kiểm duyệt đánh giá du khách và theo dõi câu hỏi gửi về hệ thống.</p>
                             </div>
                             <div class="admin-filter-inline">
                                 <input type="search" id="admin-review-search" class="admin-input" placeholder="Tìm tên khách, nội dung...">
@@ -1869,16 +1942,19 @@
 
                         <!-- NÚT XUẤT BÁO CÁO Ở CUỐI TRANG -->
                         <div class="admin-form-actions artisan-report-footer">
-                            <span class="admin-cell-sub">Báo cáo được tổng hợp theo phạm vi xưởng đang chọn và xuất ra văn bản thuần (<code>.txt</code>) hoặc bản in.</span>
+                            <span class="admin-cell-sub">Hỗ trợ xuất báo cáo Word (<code>.doc</code>) chuẩn A4 theo phạm vi xưởng đang chọn hoặc văn bản thuần (<code>.txt</code>).</span>
                             <div class="admin-report-action-btns">
                                 <button type="button" class="admin-btn admin-btn-outline" id="btn-copy-report-text">
-                                    Sao chép văn bản
+                                    Sao chép
                                 </button>
                                 <button type="button" class="admin-btn admin-btn-outline" id="btn-print-report">
                                     In / Lưu PDF
                                 </button>
-                                <button type="button" class="admin-btn admin-btn-primary" id="btn-download-report-txt">
-                                    Xuất báo cáo (.txt)
+                                <button type="button" class="admin-btn admin-btn-outline" id="btn-download-report-txt">
+                                    Xuất .txt
+                                </button>
+                                <button type="button" class="admin-btn admin-btn-primary" id="btn-download-report-word">
+                                    Xuất file Word (.doc)
                                 </button>
                             </div>
                         </div>
@@ -2094,6 +2170,131 @@
 
     </div>
 
+</div>
+
+<!-- =====================================================
+     POPUP RỘNG: XƯỞNG THIẾT KẾ THẺ ẢNH DI SẢN (GHÉP ẢNH · KHUNG · STICKER · CAPTION)
+===================================================== -->
+<div class="studio-modal" id="postcard-studio-modal" hidden aria-hidden="true">
+    <div class="studio-modal-backdrop" data-studio-close></div>
+
+    <div class="studio-dialog" role="dialog" aria-modal="true" aria-labelledby="studio-modal-title">
+        <div class="studio-header">
+            <div>
+                <span class="studio-kicker">Xưởng thiết kế thẻ ảnh di sản</span>
+                <h2 id="studio-modal-title">Tự tay thiết kế kỷ niệm làng nghề</h2>
+            </div>
+            <button type="button" class="studio-close-btn" data-studio-close aria-label="Đóng xưởng thiết kế">×</button>
+        </div>
+
+        <div class="studio-body">
+            <!-- CỘT TRÁI: VÙNG CANVAS XEM TRƯỚC & KÉO THẢ STICKER TRỰC TIẾP -->
+            <div class="studio-preview-col">
+                <div class="studio-canvas-stage">
+                    <canvas id="postcard-studio-canvas" width="900" height="1125" aria-label="Bản xem trước thẻ ảnh di sản"></canvas>
+                </div>
+                <div class="studio-canvas-toolbar">
+                    <span class="studio-canvas-hint" id="studio-drag-hint">Kéo thả trực tiếp sticker trên ảnh để điều chỉnh vị trí.</span>
+                    <div class="studio-sticker-controls" id="studio-selected-controls" hidden>
+                        <button type="button" class="studio-mini-btn" id="btn-sticker-smaller" title="Thu nhỏ sticker">A−</button>
+                        <button type="button" class="studio-mini-btn" id="btn-sticker-bigger" title="Phóng to sticker">A+</button>
+                        <button type="button" class="studio-mini-btn is-danger" id="btn-sticker-remove">Xóa sticker</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: CÔNG CỤ THIẾT KẾ -->
+            <div class="studio-tools-col">
+                <!-- 1. BỐ CỤC GHÉP ẢNH -->
+                <div class="studio-tool-group">
+                    <h3>1. Bố cục ghép ảnh</h3>
+                    <div class="studio-pill-row" id="studio-layout-pills">
+                        <button type="button" class="studio-pill is-active" data-studio-layout="1">1 ảnh lớn</button>
+                        <button type="button" class="studio-pill" data-studio-layout="2h">2 ảnh dọc</button>
+                        <button type="button" class="studio-pill" data-studio-layout="2v">2 ảnh ngang</button>
+                        <button type="button" class="studio-pill" data-studio-layout="3">3 ảnh tạp chí</button>
+                    </div>
+                    <div class="studio-photo-slots" id="studio-photo-slots">
+                        <div class="studio-slot-item" data-slot-wrap="0">
+                            <input type="file" id="studio-file-0" accept="image/*" hidden>
+                            <button type="button" class="studio-upload-btn" data-slot-pick="0">+ Chọn ảnh 1</button>
+                            <span class="studio-slot-status" id="studio-slot-status-0">Chưa chọn</span>
+                        </div>
+                        <div class="studio-slot-item" data-slot-wrap="1" hidden>
+                            <input type="file" id="studio-file-1" accept="image/*" hidden>
+                            <button type="button" class="studio-upload-btn" data-slot-pick="1">+ Chọn ảnh 2</button>
+                            <span class="studio-slot-status" id="studio-slot-status-1">Chưa chọn</span>
+                        </div>
+                        <div class="studio-slot-item" data-slot-wrap="2" hidden>
+                            <input type="file" id="studio-file-2" accept="image/*" hidden>
+                            <button type="button" class="studio-upload-btn" data-slot-pick="2">+ Chọn ảnh 3</button>
+                            <span class="studio-slot-status" id="studio-slot-status-2">Chưa chọn</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. KHUNG & PHONG CÁCH -->
+                <div class="studio-tool-group">
+                    <h3>2. Khung thẻ ảnh</h3>
+                    <div class="studio-pill-row" id="studio-frame-pills">
+                        <button type="button" class="studio-pill is-active" data-studio-frame="editorial">Trắng tối giản</button>
+                        <button type="button" class="studio-pill" data-studio-frame="paper">Giấy dó vàng đồng</button>
+                        <button type="button" class="studio-pill" data-studio-frame="lacquer">Sơn mài trầm</button>
+                        <button type="button" class="studio-pill" data-studio-frame="crimson">Tem đỏ gốm</button>
+                    </div>
+                </div>
+
+                <!-- 3. STICKER DI SẢN & 9 LÀNG NGHỀ VIỆT (HIỂN THỊ SẴN HÌNH STICKER ĐỂ BẤM DÁN) -->
+                <div class="studio-tool-group">
+                    <h3>3. Chọn sticker di sản &amp; làng nghề (bấm để đặt lên ảnh)</h3>
+                    <div class="studio-sticker-grid is-visual" id="studio-sticker-palette"></div>
+                </div>
+
+                <!-- 4. NỘI DUNG CAPTION & LÀNG NGHỀ -->
+                <div class="studio-tool-group">
+                    <h3>4. Tiêu đề &amp; Cảm nhận trên ảnh</h3>
+                    <div class="studio-form-stack">
+                        <label class="studio-field">
+                            <span>Gắn làng nghề / Nghệ nhân</span>
+                            <select id="studio-artist-select" class="auth-select"></select>
+                        </label>
+                        <label class="studio-field">
+                            <span>Tiêu đề thẻ ảnh</span>
+                            <input type="text" id="studio-title-input" maxlength="65" value="Một ngày ở làng nghề truyền thống" placeholder="Nhập tiêu đề ngắn...">
+                        </label>
+                        <label class="studio-field">
+                            <span>Đoạn caption / Cảm nhận</span>
+                            <textarea id="studio-caption-input" rows="3" maxlength="200" placeholder="Viết cảm nhận về nghệ nhân, sản phẩm hoặc trải nghiệm của bạn...">Mỗi sản phẩm thủ công đều mang theo hơi ấm đôi tay và câu chuyện văn hóa của người giữ nghề.</textarea>
+                        </label>
+                        <div class="studio-inline-opts">
+                            <label class="studio-field">
+                                <span>Vị trí chữ</span>
+                                <select id="studio-text-pos" class="auth-select">
+                                    <option value="bottom">Phần chân thẻ ảnh</option>
+                                    <option value="overlay">Đè nhẹ góc dưới ảnh</option>
+                                </select>
+                            </label>
+                            <label class="studio-field">
+                                <span>Căn lề chữ</span>
+                                <select id="studio-text-align" class="auth-select">
+                                    <option value="left">Căn trái</option>
+                                    <option value="center">Căn giữa</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="auth-message" id="studio-status-msg" aria-live="polite"></p>
+
+                <div class="studio-footer-actions">
+                    <button type="button" class="button button-outline" id="btn-studio-download">Tải ảnh (.png)</button>
+                    <button type="button" class="button button-outline" id="btn-studio-share">Chia sẻ ảnh</button>
+                    <button type="button" class="button button-dark" id="btn-studio-save">Lưu vào Không gian</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- =====================================================

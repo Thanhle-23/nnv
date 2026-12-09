@@ -323,7 +323,7 @@
   ];
 
   function getActiveSearchData() {
-    const data = window.NepVietData;
+    const data = window.NgheNhanVietData;
     if (!data) return fallbackSearchData;
 
     const items = [];
@@ -425,7 +425,7 @@
 
     grid.dataset.filterBound = '1';
 
-    const data = window.NepVietData || {};
+    const data = window.NgheNhanVietData || {};
     const experiences = Array.isArray(data.experiences) ? data.experiences : [];
     const artists = Array.isArray(data.artists) ? data.artists : [];
 

@@ -13,6 +13,7 @@
   <script src="../js/script.js" defer></script>
   <script src="../js/search.js" defer></script>
   <script src="../js/huong-dan-van-hoa.js" defer></script>
+  <script src="../js/web-apis.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -231,8 +232,8 @@
 
             <article class="lacquer-pillar">
               <span class="pillar-num">04</span>
-              <h3>Bộ sưu tập &amp; Kết nối</h3>
-              <p>Tra cứu nhanh theo tên, nghề hoặc địa phương; lưu mục yêu thích, đặt lịch trải nghiệm và gửi câu hỏi giải đáp.</p>
+              <h3>Không gian di sản &amp; Chia sẻ</h3>
+              <p>Theo dõi hành trình khám phá làng nghề, tự thiết kế thẻ ảnh kỷ niệm để chia sẻ, lưu mục yêu thích và đặt lịch trải nghiệm.</p>
             </article>
           </div>
         </div>
@@ -248,7 +249,7 @@
             </h2>
             <div class="about-prose">
               <p>
-                Website <strong>Nghệ nhân Việt — Di sản &amp; làng nghề</strong> với đề tài <em>“Thiết kế website hỗ trợ nghệ nhân giới thiệu và truyền tải giá trị văn hóa trong du lịch cộng đồng”</em>.
+                Website <strong>Nghệ nhân Việt — Di sản &amp; làng nghề</strong> được thực hiện trong khuôn khổ đề tài <em>“Thiết kế website hỗ trợ nghệ nhân giới thiệu và truyền tải giá trị văn hóa trong du lịch cộng đồng”</em>.
               </p>
               <p>
                 Nội dung hồ sơ nghệ nhân, quy trình thủ công và câu chuyện làng nghề trên website được tổng hợp, biên tập từ các nguồn báo chí và tư liệu văn hóa chính thống nhằm phục vụ mục đích học tập, nghiên cứu. Mọi ý kiến đóng góp hoặc trao đổi về đề tài xin vui lòng liên hệ qua địa chỉ email <a class="about-inline-link" href="mailto:hello@nghenhanviet.example">hello@nghenhanviet.example</a>.
@@ -428,14 +429,14 @@
             </div>
 
             <div class="faq-meta-row">
-              <p class="faq-count" id="faq-count" aria-live="polite">13 / 13 câu trả lời</p>
+              <p class="faq-count" id="faq-count" aria-live="polite">14 / 14 câu trả lời</p>
               <button class="faq-toggle-all" id="faq-toggle-all" type="button">Mở tất cả</button>
             </div>
 
             <div id="faq-list">
               <details class="faq-item" data-topic="nghe-nhan">
                 <summary>Làm sao xem thông tin và hồ sơ của nghệ nhân?</summary>
-                <div class="faq-answer"><p>Mở mục <a href="./nghe-nhan.html">Nghệ nhân</a>, chọn theo ngành nghề hoặc địa phương rồi nhấn vào thẻ nghệ nhân để đọc hành trình giữ nghề, các cột mốc tiêu biểu, phần hỏi đáp, sản phẩm và trải nghiệm liên quan.</p></div>
+                <div class="faq-answer"><p>Mở mục <a href="./nghe-nhan.html">Nghệ nhân</a>, chọn theo nhóm ngành nghề rồi nhấn vào thẻ nghệ nhân để đọc hành trình giữ nghề, các cột mốc tiêu biểu, video tư liệu tại xưởng, phần hỏi đáp, sản phẩm và trải nghiệm liên quan.</p></div>
               </details>
               <details class="faq-item" data-topic="nghe-nhan">
                 <summary>Thông tin nghệ nhân trên website đã được xác minh chưa?</summary>
@@ -471,15 +472,19 @@
               </details>
               <details class="faq-item" data-topic="trai-nghiem">
                 <summary>Gửi biểu mẫu đăng ký có đồng nghĩa giữ chỗ thành công?</summary>
-                <div class="faq-answer"><p>Sau khi gửi yêu cầu đăng ký trải nghiệm hoặc đặt chế tác sản phẩm, thông tin sẽ được lưu và chuyển sang trạng thái chờ duyệt. Bạn có thể theo dõi cập nhật xác nhận và trao đổi trực tiếp với nghệ nhân trong mục <a href="./toi.html">Tôi</a>.</p></div>
+                <div class="faq-answer"><p>Khi gửi yêu cầu đăng ký trải nghiệm (kèm xác nhận tuân thủ quy tắc ứng xử văn hóa tại xưởng) hoặc đặt chế tác sản phẩm, thông tin sẽ được lưu và chuyển sang trạng thái chờ duyệt. Bạn có thể theo dõi cập nhật xác nhận và trao đổi trực tiếp với nghệ nhân trong mục <a href="./toi.html">Tôi</a>.</p></div>
               </details>
               <details class="faq-item" data-topic="website">
                 <summary>Mục "Tôi" trên thanh điều hướng dùng để làm gì?</summary>
-                <div class="faq-answer"><p>Mục <a href="./toi.html">Tôi</a> là không gian quản lý cá nhân với 3 vai trò: <strong>Du khách</strong> (theo dõi lịch trải nghiệm, yêu cầu đặt chế tác, mục yêu thích và đánh giá), <strong>Nghệ nhân</strong> (duyệt lịch hẹn, cập nhật giờ mở cửa, phản hồi đánh giá) và <strong>Quản lý hệ thống</strong> (kiểm duyệt nội dung, xem câu hỏi du khách và thống kê).</p></div>
+                <div class="faq-answer"><p>Mục <a href="./toi.html">Tôi</a> là không gian quản lý cá nhân với 3 vai trò: <strong>Du khách</strong> (xem Hành trình khám phá di sản, tự thiết kế thẻ ảnh kỷ niệm để tải về chia sẻ, theo dõi lịch trải nghiệm, đơn sản phẩm, bộ sưu tập yêu thích và đánh giá), <strong>Nghệ nhân</strong> (duyệt lịch hẹn, cập nhật giờ mở cửa, phản hồi đánh giá) và <strong>Quản lý hệ thống</strong> (kiểm duyệt nội dung, xem câu hỏi du khách và thống kê).</p></div>
               </details>
               <details class="faq-item" data-topic="website">
                 <summary>Làm thế nào tìm nhanh nghệ nhân, sản phẩm hoặc câu chuyện?</summary>
-                <div class="faq-answer"><p>Sử dụng ô tìm kiếm trên thanh điều hướng để xem gợi ý nội dung tức thì và mở trang chi tiết phù hợp. Ngoài ra, các trang Nghệ nhân và Trải nghiệm đều có bộ lọc và sắp xếp riêng theo nhu cầu.</p></div>
+                <div class="faq-answer"><p>Sử dụng ô tìm kiếm trên thanh điều hướng để xem gợi ý nội dung tức thì và mở trang chi tiết phù hợp. Ngoài ra, trang Nghệ nhân có thanh chọn theo nghề, trang Câu chuyện có bộ lọc theo nhóm đề tài, còn trang Trải nghiệm hỗ trợ chọn mốc trên bản đồ và sắp xếp theo đánh giá hoặc chi phí.</p></div>
+              </details>
+              <details class="faq-item" data-topic="website">
+                <summary>Làm sao lưu giữ hành trình khám phá và tạo thẻ ảnh kỷ niệm làng nghề?</summary>
+                <div class="faq-answer"><p>Khi bạn đọc hồ sơ nghệ nhân hoặc câu chuyện văn hóa, hệ thống tự động ghi nhận tiến độ vào tab <strong>Không gian di sản</strong> tại mục <a href="./toi.html">Tôi</a>. Ngay tại đó, bạn có thể nhấn <strong>+ Thiết kế thẻ ảnh</strong> để mở xưởng thiết kế, ghép 1–3 ảnh trải nghiệm, chọn khung truyền thống, gắn sticker di sản, thêm cảm nhận và tải ảnh (.png) về chia sẻ lên các nền tảng khác.</p></div>
               </details>
               <details class="faq-item" data-topic="website">
                 <summary>Tôi cần lưu ý gì khi tham quan và chụp ảnh tại xưởng?</summary>
@@ -601,7 +606,7 @@
       </div>
       <div class="footer-column footer-contact">
         <h3>Kết nối</h3>
-        <span>hello@nghenhanviet.example</span>
+        <a href="mailto:hello@nghenhanviet.example">hello@nghenhanviet.example</a>
       </div>
     </div>
   </footer>

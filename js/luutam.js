@@ -65,10 +65,10 @@
   }
 
   function getArtists() {
-    if (!window.NepVietData || !Array.isArray(window.NepVietData.artists)) {
+    if (!window.NgheNhanVietData || !Array.isArray(window.NgheNhanVietData.artists)) {
       return [];
     }
-    return window.NepVietData.artists;
+    return window.NgheNhanVietData.artists;
   }
 
   function findArtist(id) {
@@ -294,8 +294,8 @@
   }
 
   function getProducts() {
-    if (window.NepVietData && Array.isArray(window.NepVietData.products)) {
-      return window.NepVietData.products;
+    if (window.NgheNhanVietData && Array.isArray(window.NgheNhanVietData.products)) {
+      return window.NgheNhanVietData.products;
     }
     return [];
   }
@@ -492,7 +492,7 @@
   const FAVORITE_KEY = 'ngheNhanViet.favoriteExperiences';
 
   function getData() {
-    return window.NepVietData || {};
+    return window.NgheNhanVietData || {};
   }
 
   function getExperiences() {
@@ -1021,7 +1021,7 @@
   const ORDER_KEY = 'ngheNhanViet.productOrders';
 
   function getData() {
-    return window.NepVietData || {};
+    return window.NgheNhanVietData || {};
   }
 
   function getProducts() {
@@ -1429,7 +1429,7 @@
   }
 
   function applyArtisanOverridesToData() {
-    const data = window.NepVietData || {};
+    const data = window.NgheNhanVietData || {};
     const profMap = readJson(ARTISAN_PROFILE_KEY, {});
     const prodMap = readJson(ARTISAN_PRODUCT_KEY, {});
     const expMap = readJson(ARTISAN_EXP_KEY, {});

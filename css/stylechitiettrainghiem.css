@@ -2592,3 +2592,48 @@ body,
         padding: 26px 20px 22px;
     }
 }
+
+/* =========================================================
+   12. CAM KẾT LƯU Ý VĂN HÓA TRONG MODAL ĐẶT LỊCH (1 DÒNG GỌN)
+========================================================= */
+.booking-pledge-inline {
+    margin-top: 16px;
+}
+
+.booking-form label.booking-pledge-check {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    color: #241e1a;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.55;
+    cursor: pointer;
+}
+
+.booking-form label.booking-pledge-check input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    min-height: 17px;
+    flex: 0 0 17px;
+    margin: 3px 0 0;
+    padding: 0;
+    border-radius: 4px;
+    accent-color: #221a14;
+    cursor: pointer;
+}
+
+.booking-pledge-link {
+    display: inline;
+    margin-left: 6px;
+    color: #9a6528;
+    font-weight: 600;
+    border-bottom: 1px solid #c99b5b;
+    white-space: nowrap;
+}
+
+.booking-pledge-link:hover {
+    color: #171412;
+    border-bottom-color: #171412;
+}

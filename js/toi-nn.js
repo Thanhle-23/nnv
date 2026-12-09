@@ -396,7 +396,73 @@
           `);
         });
 
+        const orderRate = myOrders.length ? Math.round((confirmedProdCount / myOrders.length) * 100) : 100;
+        const bookingRate = myBookings.length ? Math.round((approvedExpCount / myBookings.length) * 100) : 100;
+        const repliedTotalOverview = combinedReviews.length - unrepliedReviewsCount;
+        const replyRate = combinedReviews.length ? Math.round((repliedTotalOverview / combinedReviews.length) * 100) : 100;
+
+        const maxBarVal = Math.max(1, myOrders.length, myBookings.length, combinedReviews.length);
+        const orderBarPct = Math.round((myOrders.length / maxBarVal) * 100);
+        const bookingBarPct = Math.round((myBookings.length / maxBarVal) * 100);
+        const reviewBarPct = Math.round((combinedReviews.length / maxBarVal) * 100);
+
         workCardsEl.innerHTML = `
+          <div class="artisan-charts-grid" aria-label="Biểu đồ tóm tắt hoạt động xưởng">
+            <article class="artisan-chart-card">
+              <div class="artisan-chart-head">
+                <h3>Tiến độ xử lý công việc</h3>
+                <span>Tự động cập nhật</span>
+              </div>
+              <div class="artisan-progress-list">
+                <div class="artisan-prog-item">
+                  <div class="artisan-prog-top">
+                    <span>Đơn sản phẩm đã xác nhận</span>
+                    <strong>${confirmedProdCount}/${myOrders.length} (${orderRate}%)</strong>
+                  </div>
+                  <div class="artisan-prog-track"><span class="artisan-prog-bar is-amber" style="width:${orderRate}%"></span></div>
+                </div>
+                <div class="artisan-prog-item">
+                  <div class="artisan-prog-top">
+                    <span>Lịch trải nghiệm đã duyệt</span>
+                    <strong>${approvedExpCount}/${myBookings.length} (${bookingRate}%)</strong>
+                  </div>
+                  <div class="artisan-prog-track"><span class="artisan-prog-bar is-green" style="width:${bookingRate}%"></span></div>
+                </div>
+                <div class="artisan-prog-item">
+                  <div class="artisan-prog-top">
+                    <span>Bình luận đã phản hồi</span>
+                    <strong>${repliedTotalOverview}/${combinedReviews.length} (${replyRate}%)</strong>
+                  </div>
+                  <div class="artisan-prog-track"><span class="artisan-prog-bar is-slate" style="width:${replyRate}%"></span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="artisan-chart-card">
+              <div class="artisan-chart-head">
+                <h3>Tương tác tại xưởng</h3>
+                <span>Tổng hợp hiện tại</span>
+              </div>
+              <div class="artisan-bar-chart" role="img" aria-label="So sánh số đơn sản phẩm, lịch trải nghiệm và bình luận">
+                <div class="artisan-bar-col">
+                  <span class="artisan-bar-val">${myOrders.length}</span>
+                  <div class="artisan-bar-well"><span class="artisan-bar-fill is-amber" style="height:${Math.max(10, orderBarPct)}%"></span></div>
+                  <span class="artisan-bar-lbl">Đơn SP</span>
+                </div>
+                <div class="artisan-bar-col">
+                  <span class="artisan-bar-val">${myBookings.length}</span>
+                  <div class="artisan-bar-well"><span class="artisan-bar-fill is-green" style="height:${Math.max(10, bookingBarPct)}%"></span></div>
+                  <span class="artisan-bar-lbl">Trải nghiệm</span>
+                </div>
+                <div class="artisan-bar-col">
+                  <span class="artisan-bar-val">${combinedReviews.length}</span>
+                  <div class="artisan-bar-well"><span class="artisan-bar-fill is-slate" style="height:${Math.max(10, reviewBarPct)}%"></span></div>
+                  <span class="artisan-bar-lbl">Đánh giá</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
           <div class="artisan-ledger-section">
             <div class="artisan-ledger-head">
               <h3>Sắp tới tại xưởng &amp; Yêu cầu gần đây</h3>
@@ -1362,6 +1428,176 @@
         artisanReportStatus.textContent = '✓ Đã xuất tệp báo cáo văn bản (.txt) thành công!';
       }
       pushAdminLog(`Nghệ nhân ${artist?.name || ''} đã xuất báo cáo hoạt động xưởng (.txt).`);
+    });
+
+    document.getElementById('btn-artisan-export-word')?.addEventListener('click', () => {
+      const session = readSession();
+      const artist = getActiveArtisan(session);
+      if (!artist) return;
+
+      const myProduct = products.find(p => Number(p.artistId) === Number(artist.id)) || products[0];
+      const myExp = experiences.find(e => Number(e.artistId) === Number(artist.id)) || experiences[0];
+      const allWorkshopSettings = readJson(WORKSHOP_KEY, {});
+      const mySettings = allWorkshopSettings[artist.id] || {
+        openStatus: 'Đang mở cửa đón khách',
+        openHours: '08:00 – 17:00 (Thứ 2 – Chủ nhật)'
+      };
+      const myOrders = readJson(ORDER_KEY, []).filter(o => isOrderOfArtist(o, artist));
+      const myBookings = readJson(BOOKING_KEY, []).filter(b => isBookingOfArtist(b, artist));
+      const totalProdQty = myOrders.reduce((s, o) => s + Math.max(1, Number(o.quantity || 1)), 0);
+      const confirmedProd = myOrders.filter(o => o.status === 'confirmed' || o.status === 'crafting').length;
+      const totalExpGuests = myBookings.reduce((s, b) => s + Math.max(1, Number(b.people || 1)), 0);
+      const approvedExp = myBookings.filter(b => b.status === 'approved').length;
+
+      const nowStr = new Intl.DateTimeFormat('vi-VN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      }).format(new Date());
+
+      const orderRowsHtml = myOrders.length
+        ? myOrders.map((o, i) => {
+            const st = o.status === 'crafting' ? 'Đang chế tác' : o.status === 'confirmed' ? 'Đã xác nhận' : 'Chờ xác nhận';
+            return `<tr>
+              <td style="text-align:center;">${i + 1}</td>
+              <td>${escapeHtml(o.customerName)}<br><span style="font-size:10.5pt;color:#555;">${escapeHtml(o.phone || '')}</span></td>
+              <td>${escapeHtml(o.shortName || o.name)}</td>
+              <td style="text-align:center;">${escapeHtml(o.quantity)}</td>
+              <td>${escapeHtml(o.address || 'Trao đổi tại xưởng')}</td>
+              <td>${escapeHtml(st)}</td>
+            </tr>`;
+          }).join('')
+        : '<tr><td colspan="6" style="text-align:center;color:#666;">Chưa có đơn đặt mua sản phẩm nào.</td></tr>';
+
+      const bookingRowsHtml = myBookings.length
+        ? myBookings.map((b, i) => {
+            const st = b.status === 'approved' ? 'Đã duyệt lịch' : 'Chờ duyệt';
+            return `<tr>
+              <td style="text-align:center;">${i + 1}</td>
+              <td>${escapeHtml(b.name || b.customerName)}<br><span style="font-size:10.5pt;color:#555;">${escapeHtml(b.phone || '')}</span></td>
+              <td>${escapeHtml(b.shortTitle || b.title)}</td>
+              <td style="text-align:center;">${escapeHtml(b.date)}</td>
+              <td style="text-align:center;">${escapeHtml(b.people)}</td>
+              <td>${escapeHtml(st)}</td>
+            </tr>`;
+          }).join('')
+        : '<tr><td colspan="6" style="text-align:center;color:#666;">Chưa có lịch đăng ký trải nghiệm nào.</td></tr>';
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8">
+          <title>Báo cáo hoạt động xưởng ${escapeHtml(artist.name)}</title>
+          <style>
+            @page { size: A4; margin: 2cm 2cm 2cm 2.5cm; }
+            body { font-family: "Times New Roman", serif; font-size: 13pt; line-height: 1.45; color: #111; }
+            h1 { font-size: 16pt; text-align: center; text-transform: uppercase; margin: 0 0 4pt; }
+            .sub { text-align: center; font-style: italic; color: #444; margin: 0 0 16pt; font-size: 12pt; }
+            h2 { font-size: 13.5pt; margin: 14pt 0 6pt; text-transform: uppercase; color: #222; border-bottom: 1pt solid #999; padding-bottom: 3pt; }
+            table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 11.5pt; }
+            th, td { border: 1pt solid #888; padding: 5pt 7pt; vertical-align: top; }
+            th { background-color: #f2f2f2; font-weight: bold; text-align: left; }
+            .meta td { border: none; padding: 2pt 4pt; }
+          </style>
+        </head>
+        <body>
+          <h1>BÁO CÁO HOẠT ĐỘNG XƯỞNG NGHỆ NHÂN</h1>
+          <p class="sub">Hệ thống Nghệ nhân Việt — Di sản &amp; Làng nghề · Lập lúc ${escapeHtml(nowStr)}</p>
+
+          <table class="meta">
+            <tr><td style="width:170pt;"><b>Nghệ nhân phụ trách:</b></td><td>${escapeHtml(artist.name)} (${escapeHtml(artist.subtitle || artist.craft)})</td></tr>
+            <tr><td><b>Nghề truyền thống:</b></td><td>${escapeHtml(artist.craft)}</td></tr>
+            <tr><td><b>Địa điểm xưởng:</b></td><td>${escapeHtml(artist.place)}</td></tr>
+            <tr><td><b>Trạng thái đón khách:</b></td><td>${escapeHtml(mySettings.openStatus)} (${escapeHtml(mySettings.openHours)})</td></tr>
+          </table>
+
+          <h2>I. Tổng hợp kết quả hoạt động</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Hạng mục</th>
+                <th>Tên gọi</th>
+                <th>Lượt đăng ký</th>
+                <th>Đã xác nhận</th>
+                <th>Điểm đánh giá</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sản phẩm thủ công</td>
+                <td>${escapeHtml(myProduct ? myProduct.name : 'Đang cập nhật')}</td>
+                <td>${myOrders.length} đơn (${totalProdQty} SP)</td>
+                <td>${confirmedProd} đơn</td>
+                <td>${escapeHtml(myProduct?.rating || '9,8')} / 10</td>
+              </tr>
+              <tr>
+                <td>Hoạt động trải nghiệm</td>
+                <td>${escapeHtml(myExp ? myExp.title : 'Đang cập nhật')}</td>
+                <td>${myBookings.length} đoàn (${totalExpGuests} khách)</td>
+                <td>${approvedExp} lịch</td>
+                <td>${escapeHtml(myExp?.rating || '9,7')} / 10</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>II. Danh sách đơn đặt sản phẩm thủ công</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:32pt;text-align:center;">STT</th>
+                <th>Khách hàng &amp; SĐT</th>
+                <th>Sản phẩm</th>
+                <th style="width:45pt;text-align:center;">SL</th>
+                <th>Địa chỉ / Ghi chú</th>
+                <th style="width:85pt;">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>${orderRowsHtml}</tbody>
+          </table>
+
+          <h2>III. Danh sách đoàn đăng ký trải nghiệm</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:32pt;text-align:center;">STT</th>
+                <th>Người đăng ký &amp; SĐT</th>
+                <th>Chương trình</th>
+                <th style="width:76pt;text-align:center;">Ngày hẹn</th>
+                <th style="width:48pt;text-align:center;">Số khách</th>
+                <th style="width:85pt;">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>${bookingRowsHtml}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const slug = String(artist.name || 'nghe-nhan')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/gi, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-');
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bao-cao-xuong-${slug}-${new Date().toISOString().slice(0, 10)}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      if (artisanReportStatus) {
+        artisanReportStatus.textContent = '✓ Đã xuất file Word (.doc) chuẩn A4 thành công!';
+      }
+      pushAdminLog(`Nghệ nhân ${artist.name} đã xuất báo cáo hoạt động xưởng dạng Word (.doc).`);
     });
 
     document.getElementById('btn-artisan-print-report')?.addEventListener('click', () => {

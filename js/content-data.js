@@ -1,4 +1,4 @@
-window.NepVietData = {
+window.NgheNhanVietData = {
 
   artists: [
 
@@ -10,7 +10,7 @@ window.NepVietData = {
     province: 'Hà Nội',
 
     image: '../images/thuan.jpg',
-    video: '../images/hoa.mp4',
+    video: '../images/hoab.mp4',
     productId: 1,
     youtubeUrl: 'https://www.youtube.com/embed/gXBVfkN9h9o?si=sd3w53_77BVYMTZT',
     album: [
@@ -214,11 +214,11 @@ window.NepVietData = {
     province: 'Huế',
 
     image: '../images/nguyenhoa.jpg',
-    video: '../images/hoa.mp4',
+    video: '../images/ho.mp4',
     productId: 5,
     youtubeUrl: 'https://www.youtube.com/embed/ZUBzHfzI6sk?si=evd5BYsW5ZnsxbKb',
     album: [
-      '../images/hoa0.jpg',
+      '../images/hoa4.jpg',
       '../images/hoa1.jpg',
       '../images/hoa2.jpg',
       '../images/hoa3.jpg',
@@ -269,7 +269,7 @@ window.NepVietData = {
     productId: 6,
     youtubeUrl: 'https://www.youtube.com/embed/X69ThChAfJM?si=C_h3JF0QZdlxLMO1',
     album: [
-      '../images/tram0.jpg',
+      '../images/tram4.jpg',
       '../images/tram1.jpg',
       '../images/tram2.jpg',
       '../images/tram3.jpg',
@@ -322,7 +322,7 @@ window.NepVietData = {
     album: [
       '../images/moha0.jpg',
       '../images/moha1.jpg',
-      '../images/moha2.jpg',
+      '../images/moha3.jpg',
       '../images/moha3.jpg',
       '../images/moha4.jpg'
     ],
@@ -483,7 +483,7 @@ window.NepVietData = {
       '../images/tosen3.jpg',
       '../images/tosen4.jpg'
     ],
-    video: '../images/hoa.mp4',
+    video: '../images/hoad.mp4',
 
     description: 'Sản phẩm dệt thủ công từ những sợi tơ được rút trực tiếp từ cuống sen, gắn với quá trình nghiên cứu và sáng tạo của Nghệ nhân Ưu tú Phan Thị Thuận.',
 
@@ -651,7 +651,7 @@ window.NepVietData = {
       '../images/oanh.jpg',
       '../images/products/tranh-dong-ho/album-1.jpg',
       '../images/products/tranh-dong-ho/album-2.jpg',
-      '../images/products/tranh-dong-ho/album-3.jpg'
+      '../images/dongho4.jpg'
     ],
     video: '../images/video-san-pham-3.mp4',
 
