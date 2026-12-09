@@ -1,4 +1,5 @@
 {
+  "id": "/nnv/",
   "name": "Nghệ nhân Việt — Di sản & làng nghề",
   "short_name": "Nghệ nhân Việt",
   "description": "Website hỗ trợ nghệ nhân giới thiệu và truyền tải giá trị văn hóa trong du lịch cộng đồng.",
@@ -9,19 +10,24 @@
   "background_color": "#fbf7f0",
   "theme_color": "#221a14",
   "lang": "vi",
-  "categories": ["travel", "education", "lifestyle"],
   "icons": [
     {
-      "src": "./images/logo-nghe-nhan.jpg",
+      "src": "./images/icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpg",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./images/logo-nghe-nhan.jpg",
+      "src": "./images/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpg",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
