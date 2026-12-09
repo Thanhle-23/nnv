@@ -584,22 +584,22 @@ window.NgheNhanVietData = {
       [
         'Tạo hình phần cốt',
         'Vật liệu như gỗ hoặc đá ong được tạo thành hình dáng cơ bản của tác phẩm.',
-        '../images/products/tuong-trau-son-mai/step-1.jpg'
+        '../images/trau1.jpg'
       ],
       [
         'Tạo các lớp sơn',
         'Bề mặt được xử lý và thực hiện nhiều lớp sơn theo kỹ thuật sơn mài truyền thống.',
-        '../images/products/tuong-trau-son-mai/step-2.jpg'
+        '../images/trau2.jpg'
       ],
       [
         'Trang trí',
         'Tùy thiết kế, nghệ nhân có thể kết hợp vẽ, cẩn trứng, sơn màu hoặc dát vàng.',
-        '../images/products/tuong-trau-son-mai/step-3.jpg'
+        '../images/trau3.jpg'
       ],
       [
         'Mài và hoàn thiện',
         'Các lớp bề mặt được mài và xử lý nhiều lần để đạt hiệu quả thẩm mỹ mong muốn.',
-        '../images/products/tuong-trau-son-mai/step-4.jpg'
+        '../images/trau4.jpg'
       ]
     ],
     specs: {
@@ -667,24 +667,24 @@ window.NgheNhanVietData = {
 
     steps: [
       [
-        'Vẽ mẫu',
-        'Nghệ nhân hình thành bố cục và nội dung của mẫu tranh.',
-        '../images/products/tranh-dong-ho/step-1.jpg'
+        'Sáng tác và tạo ván khắc gỗ',
+        'Mỗi bức tranh Đông Hồ có 2- 5 bản khắc gỗ khác nhau tùy theo màu sắc của từng mẫu.',
+        '../images/dongho1.jpg'
       ],
       [
-        'Khắc ván',
-        'Mẫu được chuyển thành các bản khắc gỗ phục vụ quá trình in tranh.',
-        '../images/products/tranh-dong-ho/step-2.jpg'
-      ],
-      [
-        'Chuẩn bị giấy và màu',
+        'Chuẩn bị giấy dó/giấy điệp',
         'Giấy dó được xử lý với điệp; các màu truyền thống được chuẩn bị từ nguyên liệu tự nhiên.',
-        '../images/products/tranh-dong-ho/step-3.jpg'
+        '../images/dongho2.jpg'
       ],
       [
         'In tranh',
         'Các bản khắc được sử dụng lần lượt để in nét và các lớp màu lên giấy.',
-        '../images/products/tranh-dong-ho/step-4.jpg'
+        '../images/dongho3.jpg'
+      ],
+      [
+        'Phơi tranh',
+        'Sau khi tranh đã in xong sẽ được phơi cho khô.',
+        '../images/donghob4.jpg'
       ]
     ],
     specs: {
@@ -722,8 +722,8 @@ window.NgheNhanVietData = {
 
   {
     id: 4,
-    name: 'Tác phẩm mộc Cội nguồn',
-    shortName: 'Cội nguồn',
+    name: 'Đồ gỗ mỹ nghệ chạm khắc Kim Bồng',
+    shortName: 'Mộc mỹ nghệ Kim Bồng',
     craft: 'Mộc mỹ nghệ',
     place: 'Kim Bồng, Hội An, Đà Nẵng',
     material: 'Gỗ',
@@ -732,17 +732,17 @@ window.NgheNhanVietData = {
     artistId: 4,
 
     album: [
-      '../images/products/coi-nguon-huynh-suong/cover.webp',
-      '../images/huynhsuong.jpg',
-      '../images/products/coi-nguon-huynh-suong/album-1.jpg',
-      '../images/products/coi-nguon-huynh-suong/album-2.jpg',
-      '../images/products/coi-nguon-huynh-suong/album-3.jpg'
+      '../images/moc1.jpg',
+      '../images/moc2.jpg',
+      '../images/moc3.jpg',
+      '../images/moc4.jpg',
+      '../images/moc5.jpg'
     ],
     video: '../images/video-san-pham-4.mp4',
 
-    description: 'Tác phẩm mộc mỹ nghệ được nguồn của Trung tâm Bảo tồn Di sản Văn hóa Thế giới Hội An giới thiệu là tác phẩm của nghệ nhân Huỳnh Sướng.',
+    description: 'Dòng sản phẩm điêu khắc và chạm trổ gỗ thủ công truyền thống tại xưởng mộc Kim Bồng, chế tác theo kích thước và mẫu mã phục vụ trưng bày, lưu niệm.',
 
-    detail: 'Cội nguồn là tác phẩm được ghi nhận gắn với Nghệ nhân Huỳnh Sướng của làng mộc Kim Bồng. Phần quy trình dưới đây là quy trình tham khảo của kỹ thuật mộc chạm tại Hội An, không phải mô tả riêng từng bước nghệ nhân đã sử dụng để tạo tác phẩm Cội nguồn.',
+    detail: 'Sản phẩm mộc mỹ nghệ Kim Bồng gồm các mẫu tượng gỗ, phù điêu trang trí và vật phẩm lưu niệm được chế tác thủ công tại xưởng. Quy trình dưới đây mô tả các bước cơ bản của kỹ thuật mộc chạm truyền thống tại Hội An.',
 
     origin: 'Làng mộc Kim Bồng, Hội An',
 
@@ -754,22 +754,22 @@ window.NgheNhanVietData = {
       [
         'Chuẩn bị gỗ',
         'Lựa chọn và xử lý phần gỗ phù hợp với hình dáng dự kiến của sản phẩm.',
-        '../images/products/coi-nguon-huynh-suong/step-1.jpg'
+        '../images/mocb1.jpg'
       ],
       [
         'Tạo phôi',
         'Người thợ xác định bố cục và tạo hình cơ bản trước khi đi vào các chi tiết.',
-        '../images/products/coi-nguon-huynh-suong/step-2.jpg'
+        '../images/mocb2.jpg'
       ],
       [
         'Đục và chạm',
         'Các kỹ thuật như chạm chìm, chạm nổi hoặc chạm thủng có thể được sử dụng tùy thiết kế.',
-        '../images/products/coi-nguon-huynh-suong/step-3.jpg'
+        '../images/mocb3.jpg'
       ],
       [
         'Hoàn thiện',
         'Bề mặt và các đường nét được chỉnh sửa để hoàn thiện sản phẩm mộc mỹ nghệ.',
-        '../images/products/coi-nguon-huynh-suong/step-4.jpg'
+        '../images/mocb4.jpg'
       ]
     ],
     specs: {
@@ -817,13 +817,13 @@ window.NgheNhanVietData = {
     artistId: 5,
 
     album: [
-      '../images/hoagiay0.jpg',
+      '../images/hoagiay4.jpg',
       '../images/hoagiay1.jpg',
       '../images/hoagiay2.jpg',
-      '../images/hoagiay3.jpg',
-      '../images/hoagiay4.jpg'
+      '../images/hoagiay0.jpg',
+      '../images/hoagiay3.jpg'
     ],
-    video: '../images/hoa.mp4',
+    video: '../images/hòa.mp4',
 
     description: 'Sản phẩm hoa sen giấy thuộc nghề hoa giấy Thanh Tiên mà gia đình nghệ nhân Nguyễn Hóa tiếp tục duy trì và phát triển.',
 
@@ -839,22 +839,22 @@ window.NgheNhanVietData = {
       [
         'Chuẩn bị tre',
         'Tre được lựa chọn và chẻ thành những thanh nhỏ dùng làm cành và phần khung.',
-        '../images/products/hoa-sen-giay-thanh-tien/step-1.jpg'
+        '../images/hoab1.jpg'
       ],
       [
         'Chuẩn bị giấy',
         'Giấy được nhuộm hoặc lựa chọn màu phù hợp với loại hoa cần tạo.',
-        '../images/products/hoa-sen-giay-thanh-tien/step-2.jpg'
+        '../images/hoab2.jpg'
       ],
       [
         'Tạo cánh hoa',
         'Giấy được cắt hoặc đục thành những cánh hoa theo hình dáng mong muốn.',
-        '../images/products/hoa-sen-giay-thanh-tien/step-3.jpg'
+        '../images/hoab3.jpg'
       ],
       [
         'Ghép và tạo hình',
         'Các bộ phận được ghép lại để tạo thành bông hoa và hoàn thiện sản phẩm.',
-        '../images/products/hoa-sen-giay-thanh-tien/step-4.jpg'
+        '../images/hoab4.jpg'
       ]
     ],
     specs: {
@@ -924,22 +924,22 @@ window.NgheNhanVietData = {
       [
         'Chuẩn bị vật liệu',
         'Tấm kim loại phù hợp được chuẩn bị làm phần thân của sản phẩm.',
-        '../images/products/khay-trau-cham/step-1.jpg'
+        '../images/bacb1.jpg'
       ],
       [
         'Gò tạo dáng',
         'Người thợ sử dụng búa, đe và các trụ thép để gò kim loại thành hình.',
-        '../images/products/khay-trau-cham/step-2.jpg'
+        '../images/bacb2.jpg'
       ],
       [
         'Chạm hoa văn',
         'Các họa tiết như âm dương, rồng phượng và hoa lá cách điệu được chạm thủ công.',
-        '../images/products/khay-trau-cham/step-3.jpg'
+        '../images/bacb3.jpg'
       ],
       [
         'Hoàn thiện',
         'Sản phẩm được chỉnh lại hình dáng, hoa văn và các chi tiết trước khi hoàn thành.',
-        '../images/products/khay-trau-cham/step-4.jpg'
+        '../images/bacb4.jpg'
       ]
     ],
     specs: {
@@ -1004,22 +1004,22 @@ window.NgheNhanVietData = {
       [
         'Chọn và nhuộm sợi',
         'Sợi được lựa chọn, nhuộm màu rồi phơi khô trước khi đưa vào các công đoạn tiếp theo.',
-        '../images/products/xa-rong-cham/step-1.jpg'
+        '../images/xab1.jpg'
       ],
       [
         'Suốt sợi',
         'Sợi được đưa vào các ống nhỏ để thuận tiện cho việc mắc và dệt.',
-        '../images/products/xa-rong-cham/step-2.jpg'
+        '../images/xab2.jpg'
       ],
       [
         'Mắc sợi lên khung',
         'Sợi dọc được sắp xếp và đưa qua hệ thống go của khung dệt.',
-        '../images/products/xa-rong-cham/step-3.jpg'
+        '../images/xab3.jpg'
       ],
       [
         'Dệt và tạo hoa văn',
         'Người thợ điều khiển khung, phối hợp sợi và hoa văn để tạo thành sản phẩm hoàn chỉnh.',
-        '../images/products/xa-rong-cham/step-4.jpg'
+        '../images/xab4.jpg'
       ]
     ],
     specs: {
@@ -1084,27 +1084,27 @@ window.NgheNhanVietData = {
       [
         'Tạo khuôn',
         'Khuôn cơ bản được tạo bằng đất sét theo hình dáng nhân vật.',
-        '../images/products/mat-na-khmer/step-1.jpg'
+        '../images/macnab1.jpg'
       ],
       [
         'Bồi giấy hoặc vải',
         'Nhiều lớp giấy hoặc vải được phủ lên khuôn để tạo độ cứng cho sản phẩm.',
-        '../images/products/mat-na-khmer/step-2.jpg'
+        '../images/macnab2.jpg'
       ],
       [
         'Phơi và tách khuôn',
         'Khi lớp bồi khô, phần đất bên trong được lấy ra và phần vỏ được chỉnh sửa.',
-        '../images/products/mat-na-khmer/step-3.jpg'
+        '../images/macnab3.jpg'
       ],
       [
         'Sơn và tạo hoa văn',
         'Bề mặt được sơn, vẽ và đắp hoa văn để thể hiện thần thái của nhân vật.',
-        '../images/products/mat-na-khmer/step-4.jpg'
+        '../images/macnab4.jpg'
       ],
       [
         'Trang trí hoàn thiện',
         'Các chi tiết trang trí như kim sa, hạt cườm hoặc vật liệu phù hợp được bổ sung.',
-        '../images/products/mat-na-khmer/step-5.jpg'
+        '../macnab5.jpg'
       ]
     ],
     specs: {
@@ -1169,27 +1169,27 @@ window.NgheNhanVietData = {
       [
         'Tước vỏ và giã sợi lanh',
         'Cây lanh sau khi thu hoạch được phơi khô, tước lấy vỏ rồi đem giã trong cối đá cho sợi mềm và tơi.',
-        '../images/products/vai-lanh-lung-tam/step-1.jpg'
+        '../images/vaib1.jpg'
       ],
       [
         'Nối sợi và kéo guồng',
         'Người phụ nữ Mông dùng đôi tay nối từng sợi lanh mảnh lại với nhau không để lộ mối gút, sau đó quay sợi vào guồng.',
-        '../images/products/vai-lanh-lung-tam/step-2.jpg'
+        '../images/vaib2.jpg'
       ],
       [
         'Dệt vải và luộc trắng',
         'Sợi lanh được mắc lên khung cửi gỗ để dệt thành tấm, rồi đem ngâm và luộc nhiều lần với nước tro bếp củi cho sợi vải trắng mềm.',
-        '../images/products/vai-lanh-lung-tam/step-3.jpg'
+        '../images/vaib3.jpg'
       ],
       [
         'Vẽ hoa văn bằng sáp ong',
         'Nghệ nhân dùng bút đồng chấm sáp ong đun chảy để vẽ các họa tiết hình học, hoa văn truyền thống lên bề mặt tấm vải lanh.',
-        '../images/products/vai-lanh-lung-tam/step-4.jpg'
+        '../images/vaib4.jpg'
       ],
       [
         'Nhuộm chàm và cán bóng trên đá',
         'Vải được nhuộm chàm tự nhiên nhiều lần, nhúng nước sôi tách sáp ong để lộ hoa văn trắng xanh, sau đó lăn dưới phiến đá nặng cho mặt vải phẳng mịn.',
-        '../images/products/vai-lanh-lung-tam/step-5.jpg'
+        '../images/vaib5.jpg'
       ]
     ],
     specs: {
