@@ -51,6 +51,8 @@
         src="./js/search.js"
         defer
     ></script>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./images/icon-192.png">
     <script src="./js/web-apis.js" defer></script>
 </head>
 
@@ -250,23 +252,21 @@
 
 <main id="main">
 
-<!-- 1. HERO VIDEO FULL MÀN HÌNH (GIỮ NGUYÊN) -->
+<!-- 1. HERO ẢNH NỀN FULL MÀN HÌNH (NHẸ, SẮC NÉT, HIỆU ỨNG PHÓNG CHẬM) -->
 
 <section
     class="hero"
     aria-labelledby="hero-title"
 >
 
-    <video
-        class="hero-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        poster="./images/hero-ceramics.jpg"
+    <!-- Thay đường dẫn ảnh bìa 16:9 (1920x1080) của bạn tại thuộc tính src -->
+    <img
+        class="hero-video hero-bg-image"
+        src="./images/hoa4.jpg"
+        alt="Không gian làng nghề thủ công truyền thống Việt Nam"
+        fetchpriority="high"
+        decoding="async"
     >
-        <source src="./images/hoa.mp4" type="video/mp4">
-    </video>
 
     <div class="hero-shade"></div>
     <div class="container hero-content">
