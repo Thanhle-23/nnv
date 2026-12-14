@@ -31,32 +31,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-const floatingBack = document.querySelector('.floating-back');
 
-if (floatingBack) {
+  const floatingBack = document.querySelector(".floating-back");
 
+  if (floatingBack) {
     const toggleFloatingBack = () => {
-
-        if (window.scrollY > 180) {
-
-            floatingBack.classList.add('is-visible');
-
-        } else {
-
-            floatingBack.classList.remove('is-visible');
-
-        }
-
+      if (window.scrollY > 180) {
+        floatingBack.classList.add("is-visible");
+      } else {
+        floatingBack.classList.remove("is-visible");
+      }
     };
 
-    window.addEventListener(
-        'scroll',
-        toggleFloatingBack,
-        { passive: true }
-    );
-
+    window.addEventListener("scroll", toggleFloatingBack, { passive: true });
     toggleFloatingBack();
-}
+  }
+
   function updateHeaderOnScroll() {
     const scrollPosition = window.scrollY;
 
@@ -175,66 +165,72 @@ if (floatingBack) {
       });
     }
   }
-   setupPageTransition();
+
+  setupInstantPrefetch();
 });
 
-function setupPageTransition() {
+// Tải trước (prefetch) trang nội bộ khi rê chuột / chạm vào liên kết để chuyển trang tức thì
+function setupInstantPrefetch() {
+  const prefetched = new Set();
 
-    // Hiệu ứng khi trang mới xuất hiện
-    document.body.classList.add('page-entering');
+  function prefetchUrl(link) {
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (
+      !href ||
+      href.startsWith("#") ||
+      href.startsWith("javascript:") ||
+      href.startsWith("mailto:") ||
+      href.startsWith("tel:") ||
+      link.target === "_blank" ||
+      link.hasAttribute("download")
+    ) {
+      return;
+    }
 
-    window.setTimeout(() => {
-        document.body.classList.remove('page-entering');
-    }, 400);
+    let targetUrl;
+    try {
+      targetUrl = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
 
+    if (
+      targetUrl.origin !== window.location.origin ||
+      targetUrl.href === window.location.href ||
+      prefetched.has(targetUrl.href)
+    ) {
+      return;
+    }
 
-    // Bắt các link nội bộ
-    document.addEventListener('click', event => {
+    prefetched.add(targetUrl.href);
+    const hint = document.createElement("link");
+    hint.rel = "prefetch";
+    hint.as = "document";
+    hint.href = targetUrl.href;
+    document.head.appendChild(hint);
+  }
 
-        const link = event.target.closest('a');
+  document.addEventListener(
+    "pointerenter",
+    (event) => {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      prefetchUrl(link);
+    },
+    true
+  );
 
-        if (!link) return;
+  document.addEventListener(
+    "touchstart",
+    (event) => {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      prefetchUrl(link);
+    },
+    { passive: true, capture: true }
+  );
 
-        const href = link.getAttribute('href');
-
-        // Không xử lý những link không cần chuyển trang
-        if (
-            !href ||
-            href.startsWith('#') ||
-            href.startsWith('javascript:') ||
-            href.startsWith('mailto:') ||
-            href.startsWith('tel:') ||
-            link.target === '_blank' ||
-            link.hasAttribute('download') ||
-            event.ctrlKey ||
-            event.metaKey ||
-            event.shiftKey ||
-            event.altKey
-        ) {
-            return;
-        }
-
-        const targetUrl = new URL(link.href, window.location.href);
-
-        // Chỉ áp dụng với link trong cùng website
-        if (targetUrl.origin !== window.location.origin) {
-            return;
-        }
-
-        event.preventDefault();
-
-        document.body.classList.remove('page-entering');
-        document.body.classList.add('page-leaving');
-
-        setTimeout(() => {
-            window.location.href = link.href;
-        }, 220);
-
-    });
-
-
-    // Xử lý khi bấm Back / Forward trình duyệt
-    window.addEventListener('pageshow', () => {
-        document.body.classList.remove('page-leaving');
-    });
+  // Đảm bảo không bị kẹt trạng thái mờ cũ khi bấm Back / Forward
+  window.addEventListener("pageshow", () => {
+    document.body.classList.remove("page-leaving", "page-entering");
+  });
 }

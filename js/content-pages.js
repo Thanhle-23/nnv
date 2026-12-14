@@ -261,8 +261,108 @@
         p.name,
         `${p.description} Chất liệu: ${p.material}.`,
         url('san-pham', p.id),
-        'Xem chi tiết'
+        'Xem chi tiết',
+        'product-list-card'
       )).join('');
+
+      grid.querySelectorAll('.product-list-card').forEach((el, i) => {
+        const p = data.products[i];
+        if (!p) return;
+        el.dataset.name = p.name;
+        el.dataset.craft = p.craft;
+        el.dataset.place = p.place;
+      });
+
+      const tabsBar = document.getElementById('product-craft-tabs');
+      const empty = document.getElementById('product-empty');
+      if (tabsBar) {
+        const CRAFT_GROUP_MAP = {
+          'det-tho-cam': { label: 'Dệt lụa & Thổ cẩm', ids: [1, 7, 9] },
+          'moc-son-mai': { label: 'Mộc & Sơn mài', ids: [2, 4] },
+          'tranh-hoa-giay': { label: 'Tranh & Hoa giấy', ids: [3, 5] },
+          'cham-bac-mat-na': { label: 'Chạm bạc & Mặt nạ', ids: [6, 8] }
+        };
+
+        grid.querySelectorAll('.product-list-card').forEach((el, i) => {
+          const p = data.products[i];
+          if (p) el.dataset.productId = String(p.id);
+        });
+
+        const uniqueCrafts = [...new Set(data.products.map(p => p.craft).filter(Boolean))];
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialGroup = (urlParams.get('group') || '').trim();
+        let activeGroup = CRAFT_GROUP_MAP[initialGroup] ? initialGroup : '';
+        let activeCraft = activeGroup ? '' : (urlParams.get('craft') || '').trim();
+
+        const shortCraftLabel = raw => {
+          const key = normalize(raw);
+          if (key.includes('to sen')) return 'Dệt tơ sen';
+          if (key.includes('son mai')) return 'Sơn mài';
+          if (key.includes('dong ho') || key.includes('tranh dan gian')) return 'Tranh Đông Hồ';
+          if (key.includes('moc') || key.includes('cham khac')) return 'Mộc chạm khắc';
+          if (key.includes('hoa giay')) return 'Hoa giấy';
+          if (key.includes('cham bac')) return 'Chạm bạc';
+          if (key.includes('tho cam')) return 'Thổ cẩm Chăm';
+          if (key.includes('mat na') || key.includes('mao')) return 'Mặt nạ Khmer';
+          if (key.includes('lanh')) return 'Dệt lanh';
+          return raw;
+        };
+
+        const groupTabHtml = Object.entries(CRAFT_GROUP_MAP)
+          .map(([gid, g]) => `<button type="button" class="product-craft-tab" data-group-value="${esc(gid)}">${esc(g.label)}</button>`)
+          .join('');
+
+        tabsBar.innerHTML =
+          '<button type="button" class="product-craft-tab" data-craft-value="">Tất cả</button>' +
+          groupTabHtml +
+          uniqueCrafts
+            .map(c => `<button type="button" class="product-craft-tab" data-craft-value="${esc(c)}">${esc(shortCraftLabel(c))}</button>`)
+            .join('');
+
+        const syncActiveTabVisual = () => {
+          tabsBar.querySelectorAll('.product-craft-tab').forEach(tab => {
+            const isMatch = activeGroup
+              ? tab.dataset.groupValue === activeGroup
+              : activeCraft
+              ? normalize(tab.dataset.craftValue) === normalize(activeCraft)
+              : !tab.dataset.groupValue && !tab.dataset.craftValue;
+            tab.classList.toggle('is-active', isMatch);
+          });
+        };
+
+        const applyProductTabFilter = () => {
+          const target = normalize(activeCraft);
+          const groupCfg = activeGroup ? CRAFT_GROUP_MAP[activeGroup] : null;
+          let count = 0;
+          grid.classList.toggle('is-filtered', Boolean(target || groupCfg));
+          grid.querySelectorAll('.product-list-card').forEach(el => {
+            const pid = Number(el.dataset.productId || 0);
+            const matches = groupCfg
+              ? groupCfg.ids.includes(pid)
+              : !target || normalize(el.dataset.craft) === target;
+            el.hidden = !matches;
+            el.style.display = matches ? '' : 'none';
+            if (matches) count += 1;
+          });
+          if (empty) empty.hidden = count !== 0;
+          syncActiveTabVisual();
+        };
+
+        tabsBar.addEventListener('click', event => {
+          const btn = event.target.closest('.product-craft-tab');
+          if (!btn) return;
+          if (btn.dataset.groupValue) {
+            activeGroup = btn.dataset.groupValue;
+            activeCraft = '';
+          } else {
+            activeGroup = '';
+            activeCraft = btn.dataset.craftValue || '';
+          }
+          applyProductTabFilter();
+        });
+
+        applyProductTabFilter();
+      }
     } else {
       const featuredMain = document.getElementById('story-featured-main');
       const featuredSub = document.getElementById('story-featured-sub');
@@ -2032,8 +2132,15 @@
     const resetBtn = document.getElementById('experience-reset-map');
     const emptyEl = document.getElementById('experience-empty');
 
-    let selectedProvince = '';
-    let selectedRegion = 'all';
+    const expUrlParams = new URLSearchParams(window.location.search);
+    const initialProvinceParam = (expUrlParams.get('province') || '').trim();
+    const matchedInitialPin = initialProvinceParam
+      ? pins.find(p => normalize(p.dataset.province) === normalize(initialProvinceParam))
+      : null;
+
+    let selectedProvince = matchedInitialPin ? (matchedInitialPin.dataset.province || initialProvinceParam) : initialProvinceParam;
+    const initialRegionParam = (expUrlParams.get('region') || '').trim().toLowerCase();
+    let selectedRegion = !selectedProvince && ['bac', 'trung', 'nam'].includes(initialRegionParam) ? initialRegionParam : 'all';
     let searchQuery = '';
     let sortMode = 'default';
 
@@ -2808,6 +2915,104 @@
     installImageFallback(document.querySelector('main'));
   }
 
+  /* =========================================================
+     LIÊN KẾT TÊN TỈNH VỀ KHỐI ĐIỂM ĐẾN TRÊN TRANG CHỦ
+     - Bỏ popup: khi bấm vào tên tỉnh (vd: HÀ NỘI trong "DỆT LỤA · HÀ NỘI")
+       ở bất kỳ trang con nào -> chuyển thẳng sang ../index.html?province=Hà%20Nội#vt-explore-region
+  ========================================================= */
+  function initProvinceDiscovery() {
+    const PROVINCE_LIST = [
+      'Hà Nội',
+      'Hà Giang',
+      'Bắc Ninh',
+      'Huế',
+      'Đà Nẵng',
+      'Khánh Hòa',
+      'An Giang',
+      'Vĩnh Long'
+    ];
+
+    if (!document.getElementById('nnv-province-link-style')) {
+      const style = document.createElement('style');
+      style.id = 'nnv-province-link-style';
+      style.textContent = `
+        .nnv-prov-trigger {
+          display: inline;
+          padding: 0;
+          margin: 0;
+          border: 0;
+          border-bottom: 1.5px dashed currentColor;
+          background: transparent;
+          font: inherit;
+          color: inherit;
+          letter-spacing: inherit;
+          text-transform: inherit;
+          text-decoration: none;
+          cursor: pointer;
+          transition: color 0.18s ease, border-color 0.18s ease;
+        }
+        .nnv-prov-trigger:hover,
+        .nnv-prov-trigger:focus-visible {
+          color: #9b1c20;
+          border-bottom-style: solid;
+          border-bottom-color: #9b1c20;
+          outline: none;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const selectors = [
+      '.card-kicker',
+      '.story-kicker',
+      '.artist-hero-kicker',
+      '.product-hero-kicker',
+      '.editorial-kicker',
+      '.process-band-kicker',
+      '.related-product-kicker',
+      '.related-exp-kicker',
+      '.meta-craft-tag'
+    ].join(', ');
+
+    const regex = new RegExp(`(${PROVINCE_LIST.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+
+    document.querySelectorAll(selectors).forEach(el => {
+      if (el.dataset.nnvProvBound) return;
+      const text = el.textContent || '';
+      if (!regex.test(text)) return;
+      regex.lastIndex = 0;
+
+      el.dataset.nnvProvBound = '1';
+      const insideLink = Boolean(el.closest('a'));
+
+      el.innerHTML = esc(text).replace(regex, match => {
+        const canonical = PROVINCE_LIST.find(n => normalize(n) === normalize(match)) || match;
+        const targetHref = `../index.html?province=${encodeURIComponent(canonical)}#vt-explore-region`;
+        if (insideLink) {
+          return `<span role="link" tabindex="0" class="nnv-prov-trigger" data-nnv-href="${esc(targetHref)}" title="Khám phá ${esc(canonical)} trên trang chủ">${match}</span>`;
+        }
+        return `<a class="nnv-prov-trigger" href="${esc(targetHref)}" title="Khám phá ${esc(canonical)} trên trang chủ">${match}</a>`;
+      });
+    });
+
+    document.addEventListener('click', event => {
+      const spanLink = event.target.closest('span[data-nnv-href]');
+      if (!spanLink) return;
+      event.preventDefault();
+      event.stopPropagation();
+      window.location.href = spanLink.dataset.nnvHref;
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const spanLink = event.target.closest('span[data-nnv-href]');
+      if (!spanLink) return;
+      event.preventDefault();
+      event.stopPropagation();
+      window.location.href = spanLink.dataset.nnvHref;
+    });
+  }
+
   function start() {
     const page = document.body.dataset.page;
     switch (page) {
@@ -2820,6 +3025,7 @@
       case 'experiences': renderExperiences(); break;
       case 'experience-detail': renderExperienceDetail(); break;
     }
+    initProvinceDiscovery();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });

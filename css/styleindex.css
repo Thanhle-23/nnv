@@ -495,26 +495,23 @@ input {
   object-position: center;
 }
 
-.hero-bg-image {
-  will-change: transform;
-  animation: heroSlowZoom 18s ease-in-out infinite alternate;
-}
-
-@keyframes heroSlowZoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.07); }
-}
-
 .hero-shade {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 15, 13, 0.52) 0%,
-    rgba(18, 15, 13, 0.25) 45%,
-    rgba(18, 15, 13, 0.65) 100%
-  );
+  background:
+    linear-gradient(
+      96deg,
+      rgba(15, 11, 8, 0.68) 0%,
+      rgba(15, 11, 8, 0.36) 46%,
+      rgba(15, 11, 8, 0.12) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(18, 15, 13, 0.46) 0%,
+      rgba(18, 15, 13, 0.14) 45%,
+      rgba(18, 15, 13, 0.58) 100%
+    );
 }
 
 .hero-content {
@@ -532,10 +529,17 @@ input {
   letter-spacing: -2.4px;
 }
 
+.hero h1 {
+  text-shadow: 0 6px 26px rgba(10, 7, 5, 0.55);
+}
+
 .hero h1 em {
-  color: #d6a468;
-  font-weight: 500;
+  color: #ffd58c;
+  font-weight: 600;
   font-style: italic;
+  text-shadow:
+    0 4px 22px rgba(10, 7, 5, 0.82),
+    0 1px 6px rgba(10, 7, 5, 0.92);
 }
 
 .hero-actions {
@@ -1121,5 +1125,1198 @@ input {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* =========================================================
+   8. BỐ CỤC TRANG CHỦ PHONG CÁCH VIETNAM.TRAVEL
+========================================================= */
+.vt-hero {
+  min-height: 100vh;
+}
+
+.vt-hero-lead {
+  max-width: 620px;
+  margin: 20px 0 0;
+  color: rgba(255, 250, 242, 0.92);
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+.button-ghost {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+.button-ghost span {
+  color: #f5d4a7;
+}
+
+.button-ghost:hover {
+  border-color: #f5d4a7;
+  background: rgba(34, 26, 20, 0.72);
+  color: #ffffff;
+}
+
+/* THANH CHỌN NHU CẦU NỔI NGAY DƯỚI HERO */
+.vt-finder-wrap {
+  position: relative;
+  z-index: 20;
+  margin-top: -48px;
+  margin-bottom: 24px;
+}
+
+.vt-finder-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 14px;
+  align-items: end;
+  padding: 20px 24px;
+  border: 1px solid #e7ded2;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 22px 54px rgba(34, 26, 20, 0.12);
+}
+
+.vt-finder-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vt-finder-field span {
+  color: #7c6756;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.vt-finder-field select {
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #dfd4c5;
+  border-radius: 10px;
+  background: #fcfaf6;
+  color: #211a15;
+  font: 500 14px "DM Sans", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.vt-finder-field select:focus {
+  outline: 2px solid #c99b5b;
+  outline-offset: 1px;
+}
+
+.vt-finder-submit {
+  height: 46px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 10px;
+  background: #a12228;
+  color: #ffffff;
+  font: 600 14px "DM Sans", Arial, sans-serif;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.18s ease;
+}
+
+.vt-finder-submit:hover {
+  background: #7e191e;
+  transform: translateY(-1px);
+}
+
+/* CÁC SECTION CHUNG */
+.vt-section {
+  padding: clamp(68px, 7vw, 104px) 0;
+}
+
+.vt-section-white {
+  background: #ffffff;
+}
+
+.vt-section-paper {
+  background: #faf7f1;
+  border-top: 1px solid #ece3d6;
+  border-bottom: 1px solid #ece3d6;
+}
+
+.vt-section-lacquer {
+  background: #221a14;
+  color: #ffffff;
+}
+
+.vt-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 34px;
+}
+
+.vt-eyebrow {
+  margin: 0 0 8px;
+  color: #9a6528;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.vt-eyebrow.is-gold {
+  color: #d6a468;
+}
+
+.vt-section-header h2 {
+  margin: 0;
+  font: 600 clamp(30px, 3.4vw, 44px)/1.16 "Playfair Display", Georgia, serif;
+  letter-spacing: -0.7px;
+  color: #211a15;
+}
+
+.vt-section-header h2 em {
+  color: #9a6528;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.vt-section-header.is-dark h2 {
+  color: #ffffff;
+}
+
+.vt-section-header.is-dark h2 em {
+  color: #d6a468;
+}
+
+/* 01. KHÁM PHÁ THEO VÙNG MIỀN & BẢN ĐỒ */
+.vt-region-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vt-region-tab {
+  padding: 10px 18px;
+  border: 1px solid #ded2c3;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3e3128;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.vt-region-tab:hover {
+  border-color: #9a6528;
+  color: #9a6528;
+}
+
+.vt-region-tab.is-active {
+  border-color: #221a14;
+  background: #221a14;
+  color: #ffffff;
+}
+
+.vt-region-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.88fr) minmax(0, 1.25fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+}
+
+.vt-map-card {
+  padding: 18px 18px 14px;
+  border: 1px solid #ece3d6;
+  border-radius: 20px;
+  background: #fbf8f3;
+}
+
+.vt-map-stage {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  margin-inline: auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.vt-map-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.vt-map-caption {
+  margin: 12px 0 0;
+  text-align: center;
+  color: #6d5f54;
+  font-size: 12.5px;
+}
+
+.vt-map-pin {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.2s ease;
+}
+
+.vt-map-pin.is-dimmed {
+  opacity: 0.4;
+}
+
+.vt-map-pin .vt-pin-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: rgba(161, 34, 40, 0.26);
+  opacity: 0;
+}
+
+.vt-map-pin.is-active .vt-pin-ring {
+  opacity: 1;
+  animation: vtPulse 2.2s ease-out infinite;
+}
+
+.vt-map-pin .vt-pin-dot {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  background: #a12228;
+  box-shadow: 0 3px 10px rgba(34, 26, 20, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.vt-map-pin.is-active .vt-pin-dot,
+.vt-map-pin:hover .vt-pin-dot {
+  transform: scale(1.3);
+  background: #c99b5b;
+}
+
+.vt-map-pin .vt-pin-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #221a14;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.vt-map-pin:hover,
+.vt-map-pin.is-active {
+  z-index: 12;
+}
+
+.vt-map-pin:hover .vt-pin-tip,
+.vt-map-pin:focus-visible .vt-pin-tip,
+.vt-map-pin.is-active .vt-pin-tip {
+  opacity: 1;
+}
+
+@keyframes vtPulse {
+  0% { transform: scale(0.85); opacity: 0.85; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.vt-island {
+  position: absolute;
+  z-index: 3;
+  font-size: 10px;
+  font-weight: 600;
+  color: #746253;
+  pointer-events: none;
+}
+
+.vt-island.is-hs { right: 11%; top: 41%; }
+.vt-island.is-ts { right: 7%; bottom: 18%; }
+
+.vt-region-panel-head h3 {
+  margin: 0 0 8px;
+  font: 600 clamp(22px, 2.3vw, 28px)/1.25 "Playfair Display", Georgia, serif;
+  color: #211a15;
+}
+
+.vt-region-panel-head p {
+  margin: 0 0 22px;
+  color: #5f5349;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.vt-exp-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.vt-exp-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ece3d6;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.vt-exp-card:hover {
+  transform: translateY(-3px);
+  border-color: #d6bfa2;
+  box-shadow: 0 14px 32px rgba(34, 26, 20, 0.08);
+}
+
+.vt-exp-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #ede5d8;
+}
+
+.vt-exp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.vt-exp-card:hover .vt-exp-thumb img {
+  transform: scale(1.05);
+}
+
+.vt-exp-prov-badge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 26, 20, 0.84);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vt-exp-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.vt-exp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: #8c6334;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.vt-exp-body h4 {
+  margin: 6px 0 6px;
+  font: 600 16.5px/1.35 "Playfair Display", Georgia, serif;
+  color: #211a15;
+}
+
+.vt-exp-body h4 a:hover {
+  color: #9a6528;
+}
+
+.vt-exp-guide {
+  margin: 0 0 12px;
+  color: #63574d;
+  font-size: 13px;
+}
+
+.vt-exp-links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f0e8dc;
+}
+
+.vt-link-primary {
+  color: #a12228;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.vt-link-primary:hover {
+  text-decoration: underline;
+}
+
+.vt-link-muted {
+  color: #6d5e52;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vt-region-panel-foot {
+  margin-top: 24px;
+}
+
+/* 02. SẢN PHẨM THỦ CÔNG — DẢI POSTER CUỘN NGANG */
+.vt-rail-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vt-rail-arrow {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #dcd0c0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #221a14;
+  font-size: 17px;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.vt-rail-arrow:hover {
+  border-color: #221a14;
+  background: #221a14;
+  color: #ffffff;
+}
+
+.vt-outline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid #221a14;
+  border-radius: 999px;
+  color: #221a14;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.vt-outline-cta:hover {
+  background: #221a14;
+  color: #ffffff;
+}
+
+.vt-prod-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.vt-prod-filter {
+  padding: 8px 16px;
+  border: 1px solid #ddd1c1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3d3027;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.vt-prod-filter:hover {
+  border-color: #9a6528;
+  color: #9a6528;
+}
+
+.vt-prod-filter.is-active {
+  border-color: #221a14;
+  background: #221a14;
+  color: #ffffff;
+}
+
+.vt-products-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #c99b5b #ece3d6;
+}
+
+.vt-poster-card {
+  flex: 0 0 290px;
+  scroll-snap-align: start;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #221a14;
+  box-shadow: 0 14px 34px rgba(34, 26, 20, 0.1);
+}
+
+.vt-poster-link {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  color: #ffffff;
+}
+
+.vt-poster-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.vt-poster-card:hover .vt-poster-link img {
+  transform: scale(1.06);
+}
+
+.vt-poster-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 14, 11, 0.05) 35%, rgba(18, 14, 11, 0.88) 100%);
+}
+
+.vt-poster-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px;
+}
+
+.vt-poster-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(201, 155, 91, 0.28);
+  border: 1px solid rgba(245, 212, 167, 0.55);
+  color: #f6dfbd;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vt-poster-content h3 {
+  margin: 0 0 6px;
+  font: 600 20px/1.25 "Playfair Display", Georgia, serif;
+  color: #ffffff;
+}
+
+.vt-poster-sub {
+  margin: 0 0 10px;
+  color: rgba(255, 248, 238, 0.86);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.vt-poster-cta {
+  color: #f5d4a7;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 03. TẦNG SÂU VĂN HÓA: SPOTLIGHT + DẢI CHỌN NHANH */
+.vt-culture-tabs {
+  display: inline-flex;
+  gap: 8px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.vt-culture-tab {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #dcd0c5;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.vt-culture-tab.is-active {
+  background: #ffffff;
+  color: #221a14;
+}
+
+.vt-spotlight-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: center;
+  padding: clamp(20px, 2.5vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.vt-spotlight-media {
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #33271e;
+}
+
+.vt-spotlight-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vt-spotlight-kicker {
+  display: inline-block;
+  color: #d6a468;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.vt-spotlight-copy h3 {
+  margin: 10px 0 14px;
+  font: 600 clamp(26px, 2.8vw, 36px)/1.2 "Playfair Display", Georgia, serif;
+  color: #ffffff;
+}
+
+.vt-spotlight-desc {
+  margin: 0 0 18px;
+  color: #d8ccc1;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.vt-spotlight-quote {
+  margin: 0 0 22px;
+  padding-left: 16px;
+  border-left: 2px solid #c99b5b;
+  color: #f3dcba;
+  font: italic 15.5px/1.6 "Playfair Display", Georgia, serif;
+}
+
+.vt-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.vt-gold-link {
+  color: #f5d4a7;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vt-gold-link:hover {
+  text-decoration: underline;
+}
+
+.vt-thumbs-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin-top: 22px;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #c99b5b rgba(255, 255, 255, 0.12);
+}
+
+.vt-thumb-btn {
+  flex: 0 0 210px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6dbd0;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.vt-thumb-btn:hover {
+  border-color: rgba(214, 164, 104, 0.6);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.vt-thumb-btn.is-active {
+  border-color: #d6a468;
+  background: rgba(214, 164, 104, 0.18);
+  color: #ffffff;
+}
+
+.vt-thumb-btn img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.vt-thumb-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.vt-thumb-text strong {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vt-thumb-text small {
+  color: #c7b8aa;
+  font-size: 11px;
+}
+
+@media (max-width: 1024px) {
+  .vt-finder-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vt-finder-submit {
+    grid-column: 1 / -1;
+  }
+  .vt-region-grid,
+  .vt-spotlight-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .vt-finder-wrap {
+    margin-top: -24px;
+  }
+  .vt-finder-bar,
+  .vt-exp-list {
+    grid-template-columns: 1fr;
+  }
+  .vt-poster-card {
+    flex-basis: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-map-pin.is-active .vt-pin-ring {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   9. KHÁM PHÁ ĐỊA ĐIỂM FULL MÀN HÌNH (100VH) — ĐÚNG BẢN THIẾT KẾ
+========================================================= */
+.vn-dest-fullscreen-section {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  scroll-margin-top: 0;
+}
+
+.vn-dest-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+  border-radius: 0;
+  overflow: hidden;
+  background: #1b1613;
+}
+
+.vn-dest-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 0.32s ease, transform 0.65s ease;
+}
+
+.vn-dest-bg.is-fading {
+  opacity: 0.45;
+  transform: scale(1.03);
+}
+
+.vn-dest-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    96deg,
+    rgba(12, 10, 8, 0.44) 0%,
+    rgba(12, 10, 8, 0.14) 55%,
+    rgba(12, 10, 8, 0.34) 100%
+  );
+  pointer-events: none;
+}
+
+.vn-dest-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1460px, calc(100% - 72px));
+  min-height: 100vh;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 24vw, 356px);
+  gap: clamp(32px, 4.5vw, 72px);
+  align-items: center;
+  padding: clamp(18px, 2.8vh, 28px) 0;
+}
+
+/* CỘT TRÁI: TÊN TỈNH LÊN CAO + THÔNG TIN LÀNG NGHỀ + KHUNG KÍNH MỜ LIỀN MẠCH KHÔNG BỊ KHOẢNG TRỐNG THỪA */
+.vn-dest-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(10px, 2vh, 28px) 0;
+  gap: clamp(14px, 2.2vh, 24px);
+  min-width: 0;
+}
+
+.vn-dest-header {
+  width: 100%;
+  max-width: 620px;
+}
+
+/* Cỡ chữ co giãn thông minh theo cả chiều rộng lẫn chiều cao cửa sổ để không bao giờ đẩy lố khung dưới */
+.vn-dest-title {
+  margin: 0;
+  color: #ffffff;
+  font: 400 clamp(52px, min(8.2vw, 10.5vh), 126px)/1.08 "Playfair Display", Georgia, serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: normal;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.38);
+}
+
+.vn-dest-fact {
+  margin: clamp(10px, 1.5vh, 16px) 0 0;
+  max-width: 540px;
+  color: rgba(255, 251, 245, 0.94);
+  font: 400 clamp(14px, 1.85vh, 15.5px)/1.58 "DM Sans", Arial, sans-serif;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* Rút gọn chiều rộng khung kính mờ vừa khít thông tin sản phẩm & trải nghiệm */
+.vn-glass-panel {
+  width: min(560px, 100%);
+  padding: 16px 14px 16px 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 14px 36px rgba(10, 8, 6, 0.16);
+}
+
+/* Vừa khít ĐÚNG 3 dòng đầy đủ (82px x 3 + 2 khoảng 12px = 270px), hiện rõ thanh cuộn mảnh trong suốt */
+.vn-glass-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 270px;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.78) rgba(255, 255, 255, 0.16);
+}
+
+.vn-glass-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vn-glass-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.vn-glass-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+}
+
+.vn-glass-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+.vn-glass-row {
+  flex: 0 0 82px;
+  height: 82px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.46);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.vn-glass-row:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.85);
+  transform: translateX(4px);
+}
+
+.vn-glass-row img {
+  width: 54px;
+  height: 54px;
+  border-radius: 13px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: rgba(34, 26, 20, 0.35);
+}
+
+.vn-glass-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.vn-glass-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.vn-glass-badge.is-exp {
+  background: rgba(155, 28, 32, 0.88);
+  color: #ffffff;
+}
+
+.vn-glass-badge.is-prod {
+  background: rgba(214, 164, 104, 0.92);
+  color: #1f1610;
+}
+
+.vn-glass-badge.is-art {
+  background: rgba(255, 255, 255, 0.88);
+  color: #211a15;
+}
+
+.vn-glass-copy strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.38);
+}
+
+.vn-glass-copy small {
+  font-size: 12.5px;
+  color: rgba(255, 250, 244, 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.vn-glass-arrow {
+  flex-shrink: 0;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.92);
+  transition: transform 0.2s ease;
+}
+
+.vn-glass-row:hover .vn-glass-arrow {
+  transform: translateX(4px);
+}
+
+/* CỘT PHẢI: 4 THẺ TỈNH TO TRÀN CHIỀU CAO MÀN HÌNH, VIỀN KÍNH MỜ DÀY + THANH CUỘN RÕ RÀNG */
+.vn-dest-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: clamp(500px, calc(100vh - 48px), 680px);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 2px 10px 2px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.78) rgba(255, 255, 255, 0.16);
+}
+
+.vn-dest-rail::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vn-dest-rail::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.vn-dest-rail::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+}
+
+.vn-dest-rail::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+.vn-dest-card {
+  position: relative;
+  flex: 0 0 calc((100% - 48px) / 4);
+  min-height: 132px;
+  width: 100%;
+  padding: 0;
+  border: 4px solid rgba(255, 255, 255, 0.68);
+  border-radius: 26px;
+  overflow: hidden;
+  background: #2b221c;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.vn-dest-card[hidden] {
+  display: none;
+}
+
+.vn-dest-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 10, 8, 0.04) 35%, rgba(12, 10, 8, 0.62) 100%);
+  pointer-events: none;
+}
+
+.vn-dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.vn-dest-card span {
+  position: absolute;
+  left: 18px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 2;
+  color: #ffffff;
+  font: 400 clamp(22px, 2vw, 28px)/1.1 "Playfair Display", Georgia, serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+}
+
+.vn-dest-card:hover img {
+  transform: scale(1.06);
+}
+
+.vn-dest-card:hover {
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34);
+}
+
+@media (max-width: 960px) {
+  .vn-dest-stage {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .vn-dest-inner {
+    width: calc(100% - 32px);
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 88px 0 36px;
+  }
+
+  .vn-dest-left {
+    height: auto;
+    padding: 0;
+    max-width: none;
+  }
+
+  .vn-dest-rail {
+    flex-direction: row;
+    height: auto;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .vn-dest-card {
+    flex: 0 0 190px;
+    min-height: 112px;
+    height: 112px;
+    border-width: 3px;
+    border-radius: 20px;
+  }
+
+  .vn-dest-card span {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .vn-dest-title {
+    white-space: normal;
+    font-size: clamp(40px, 11vw, 56px);
+    line-height: 1.12;
+  }
+
+  .vn-glass-panel {
+    padding: 12px;
+    border-radius: 22px;
+  }
+
+  .vn-glass-row {
+    flex-basis: 76px;
+    height: 76px;
+    padding: 0 12px;
+    gap: 11px;
+    border-radius: 16px;
+  }
+
+  .vn-glass-scroll {
+    max-height: 256px;
+  }
+
+  .vn-glass-row img {
+    width: 46px;
+    height: 46px;
   }
 }

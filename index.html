@@ -11,7 +11,7 @@
 
     <meta
         name="description"
-        content="Nghệ nhân Việt giới thiệu nghệ nhân, nghề thủ công, sản phẩm và giá trị văn hóa Việt Nam."
+        content="Nghệ nhân Việt — Khám phá trải nghiệm làng nghề theo vùng miền, chọn sản phẩm thủ công bản địa và tìm hiểu câu chuyện văn hóa từ 9 nghệ nhân Việt Nam."
     >
 
     <meta
@@ -43,6 +43,16 @@
     >
 
     <script
+        src="./js/content-data.js"
+        defer
+    ></script>
+
+    <script
+        src="./js/home-flow.js"
+        defer
+    ></script>
+
+    <script
         src="./js/script.js"
         defer
     ></script>
@@ -51,8 +61,7 @@
         src="./js/search.js"
         defer
     ></script>
-    <link rel="manifest" href="./manifest.json">
-    <link rel="apple-touch-icon" href="./images/icon-192.png">
+
     <script src="./js/web-apis.js" defer></script>
 </head>
 
@@ -65,7 +74,7 @@
 
 
 <!-- =========================
-     HEADER
+     HEADER (GIỮ NGUYÊN CẤU TRÚC MENU CŨ)
 ========================== -->
 
 <header class="site-header" id="top">
@@ -77,7 +86,6 @@
             href="./index.html"
             aria-label="Nghệ nhân Việt - Trang chủ"
         >
-
             <img
                 class="brand-mark-image"
                 src="./images/logo-nghe-nhan.jpg"
@@ -86,32 +94,22 @@
             >
 
             <span class="brand-copy">
-
-                <strong>
-                    Nghệ nhân Việt
-                </strong>
-
-                <small>
-                    Di sản &amp; làng nghề
-                </small>
-
+                <strong>Nghệ nhân Việt</strong>
+                <small>Di sản &amp; làng nghề</small>
             </span>
-
         </a>
-
 
         <button
             class="menu-toggle"
             type="button"
-            aria-label="Mở menu"
             aria-expanded="false"
             aria-controls="primary-nav"
+            aria-label="Mở menu"
         >
             <span></span>
             <span></span>
             <span></span>
         </button>
-
 
         <nav
             class="primary-nav"
@@ -252,23 +250,23 @@
 
 <main id="main">
 
-<!-- 1. HERO ẢNH NỀN FULL MÀN HÌNH (NHẸ, SẮC NÉT, HIỆU ỨNG PHÓNG CHẬM) -->
+<!-- 1. HERO + THANH CHỌN NHU CẦU NỔI (PHONG CÁCH VIETNAM.TRAVEL) -->
 
 <section
-    class="hero"
+    class="hero vt-hero"
     aria-labelledby="hero-title"
 >
 
-    <!-- Thay đường dẫn ảnh bìa 16:9 (1920x1080) của bạn tại thuộc tính src -->
     <img
         class="hero-video hero-bg-image"
-        src="./images/hoa4.jpg"
+        src="./images/indexanh.jpg"
         alt="Không gian làng nghề thủ công truyền thống Việt Nam"
         fetchpriority="high"
         decoding="async"
     >
 
     <div class="hero-shade"></div>
+
     <div class="container hero-content">
 
         <h1 id="hero-title">
@@ -276,26 +274,19 @@
             <em>lan tỏa bản sắc</em>
         </h1>
 
-        <div class="hero-actions">
+        <p class="vt-hero-lead">
+            Nơi kết nối những bàn tay nghệ nhân và lưu giữ nét đẹp văn hóa làng nghề truyền thống Việt Nam qua từng trải nghiệm thực tế và tác phẩm thủ công.
+        </p>
 
-            <a
-                class="button button-light"
-                href="./html/nghe-nhan.html"
-            >
-                Khám phá nghệ nhân
+        <div class="hero-actions">
+            <a class="button button-light" href="#vt-explore-region">
+                Khám phá trải nghiệm
                 <span>↗</span>
             </a>
-
-        </div>
-
-        <div class="hero-note">
-
-            <span class="note-line"></span>
-
-            <span>
-                Mỗi làng nghề, một miền ký ức
-            </span>
-
+            <a class="button button-ghost" href="#vt-featured-products">
+                Chọn sản phẩm thủ công
+                <span>↗</span>
+            </a>
         </div>
 
     </div>
@@ -303,215 +294,176 @@
 </section>
 
 
-<!-- DẢI CHỈ SỐ MẢNH DƯỚI VIDEO -->
-
-<div class="heritage-index-bar" aria-label="Quy mô di sản giới thiệu">
-    <div class="container heritage-index-inner">
-        <div class="heritage-index-item">
-            <strong>09</strong>
-            <span>Nghệ nhân</span>
-        </div>
-        <span class="heritage-index-dot" aria-hidden="true">·</span>
-        <div class="heritage-index-item">
-            <strong>04</strong>
-            <span>Cộng đồng dân tộc</span>
-        </div>
-        <span class="heritage-index-dot" aria-hidden="true">·</span>
-        <div class="heritage-index-item">
-            <strong>08</strong>
-            <span>Tỉnh, thành phố</span>
-        </div>
-        <span class="heritage-index-dot" aria-hidden="true">·</span>
-        <div class="heritage-index-item">
-            <strong>09</strong>
-            <span>Làng nghề truyền thống</span>
-        </div>
-    </div>
-</div>
 
 
 <!-- =========================
-     01. SẢN PHẨM & NGHỀ (NỀN TRẮNG TINH)
+     01. KHÁM PHÁ LÀNG NGHỀ THEO ĐỊA ĐIỂM (ẢNH TOÀN CẢNH + KHUNG KÍNH MỜ + CỘT TỈNH CUỘN DỌC)
 ========================== -->
 
-<section
-    class="feature-section theme-white is-right"
-    id="products"
-    aria-labelledby="products-heading"
->
-
-    <div class="container feature-inner reveal">
-
-        <figure class="feature-media">
+<section class="vn-dest-fullscreen-section" id="vt-explore-region" aria-labelledby="vn-dest-title">
+    <div class="vn-dest-stage" id="vn-dest-stage">
             <img
-                src="./images/index1.jpg"
-                alt="Sản phẩm thủ công và nghề truyền thống Việt Nam"
-                loading="lazy"
+                class="vn-dest-bg"
+                id="vn-dest-bg"
+                src="./images/hanoi.jpg"
+                alt="Phong cảnh Hà Nội"
+                loading="eager"
+                decoding="async"
             >
-        </figure>
+            <div class="vn-dest-scrim" aria-hidden="true"></div>
 
-        <div class="feature-copy">
+            <div class="vn-dest-inner">
+                <!-- CỘT TRÁI: TÊN TỈNH CỠ ĐẠI + KHUNG KÍNH MỜ 3 DÒNG CUỘN MƯỢT -->
+                <div class="vn-dest-left">
+                    <div class="vn-dest-header">
+                        <h2 class="vn-dest-title" id="vn-dest-title">HÀ NỘI</h2>
+                        <p class="vn-dest-fact" id="vn-dest-fact">Cái nôi của hơn 1.350 làng nghề truyền thống, nơi nghệ nhân Phùng Xá dệt nên những sợi tơ sen quý hiếm đầu tiên của Việt Nam và làng cổ Đường Lâm giữ trọn hồn sơn mài thuần Việt.</p>
+                    </div>
 
-            <p class="chapter-kicker">
-                <span class="chapter-num">01</span>
-                <span>Tinh hoa từ đôi bàn tay</span>
-            </p>
+                    <div class="vn-glass-panel">
+                        <div class="vn-glass-scroll" id="vn-dest-items" aria-live="polite">
+                            <!-- Dữ liệu mặc định cho Hà Nội (home-flow.js sẽ cập nhật động khi đổi tỉnh) -->
+                            <a class="vn-glass-row" href="./html/chi-tiet-trai-nghiem.html?id=1">
+                                <img src="./images/tosen1.jpg" alt="Dệt lụa và làm sợi tơ sen ở Phùng Xá" loading="lazy">
+                                <div class="vn-glass-copy">
+                                    <span class="vn-glass-badge is-exp">Trải nghiệm</span>
+                                    <strong>Dệt lụa &amp; tơ sen Phùng Xá</strong>
+                                    <small>Phùng Xá, Mỹ Đức · 150.000 – 300.000 VNĐ</small>
+                                </div>
+                                <span class="vn-glass-arrow" aria-hidden="true">→</span>
+                            </a>
+                            <a class="vn-glass-row" href="./html/chi-tiet-trai-nghiem.html?id=2">
+                                <img src="./images/phat.jpg" alt="Tranh in khắc gỗ và sơn mài tại Đường Lâm" loading="lazy">
+                                <div class="vn-glass-copy">
+                                    <span class="vn-glass-badge is-exp">Trải nghiệm</span>
+                                    <strong>Mỹ thuật sơn mài Đường Lâm</strong>
+                                    <small>Làng cổ Đường Lâm · 200.000 – 350.000 VNĐ</small>
+                                </div>
+                                <span class="vn-glass-arrow" aria-hidden="true">→</span>
+                            </a>
+                            <a class="vn-glass-row" href="./html/chi-tiet-san-pham.html?id=1">
+                                <img src="./images/tosen1.jpg" alt="Khăn dệt từ tơ sen" loading="lazy">
+                                <div class="vn-glass-copy">
+                                    <span class="vn-glass-badge is-prod">Sản phẩm</span>
+                                    <strong>Khăn dệt từ tơ sen</strong>
+                                    <small>Nghệ nhân Phan Thị Thuận · 7.500.000 – 10.000.000 VNĐ</small>
+                                </div>
+                                <span class="vn-glass-arrow" aria-hidden="true">→</span>
+                            </a>
+                            <a class="vn-glass-row" href="./html/chi-tiet-san-pham.html?id=2">
+                                <img src="./images/phat.jpg" alt="Tượng trâu sơn mài" loading="lazy">
+                                <div class="vn-glass-copy">
+                                    <span class="vn-glass-badge is-prod">Sản phẩm</span>
+                                    <strong>Tượng trâu sơn mài</strong>
+                                    <small>Nghệ nhân Nguyễn Tấn Phát · 3.500.000 – 15.000.000 VNĐ</small>
+                                </div>
+                                <span class="vn-glass-arrow" aria-hidden="true">→</span>
+                            </a>
+                        </div>
 
-            <h2 id="products-heading">
-                Sản phẩm thủ công<br>
-                <em>và nếp nghề truyền thống</em>
-            </h2>
+                    </div>
+                </div>
 
-            <p class="feature-desc">
-                Mỗi tác phẩm là kết tinh của nguyên liệu tự nhiên bản địa,
-                kỹ thuật chế tác tỉ mỉ và tâm huyết được gìn giữ qua nhiều
-                thế hệ nghệ nhân tại các làng nghề Việt Nam.
-            </p>
-
-            <p class="feature-tags">
-                Chất liệu tự nhiên &nbsp;·&nbsp;
-                Quy trình thủ công &nbsp;·&nbsp;
-                Đậm đà bản sắc vùng miền
-            </p>
-
-            <a
-                class="editorial-link"
-                href="./html/san-pham.html"
-            >
-                Khám phá sản phẩm &amp; nghề
-                <span aria-hidden="true">→</span>
-            </a>
-
-        </div>
-
+                <!-- CỘT PHẢI: DANH SÁCH 8 TỈNH CUỘN DỌC VỚI ẢNH ĐỊA DANH -->
+                <div class="vn-dest-rail" id="vn-dest-rail" role="tablist" aria-label="Chọn tỉnh thành để khám phá">
+                    <button type="button" class="vn-dest-card is-active" data-province="Hà Nội" role="tab" aria-selected="true">
+                        <img src="./images/hanoi.jpg" alt="Hà Nội" loading="lazy">
+                        <span>HÀ NỘI</span>
+                    </button>
+                    <button type="button" class="vn-dest-card" data-province="Hà Giang" role="tab" aria-selected="false">
+                        <img src="./images/hagiang.jpg" alt="Hà Giang" loading="lazy">
+                        <span>HÀ GIANG</span>
+                    </button>
+                    <button type="button" class="vn-dest-card" data-province="Bắc Ninh" role="tab" aria-selected="false">
+                        <img src="./images/bacninh.jpg" alt="Bắc Ninh" loading="lazy">
+                        <span>BẮC NINH</span>
+                    </button>
+                    <button type="button" class="vn-dest-card" data-province="Huế" role="tab" aria-selected="false">
+                        <img src="./images/hue.jpg" alt="Huế" loading="lazy">
+                        <span>HUẾ</span>
+                    </button>
+                    <button type="button" class="vn-dest-card" data-province="Đà Nẵng" role="tab" aria-selected="false">
+                        <img src="./images/danang.jpg" alt="Đà Nẵng" loading="lazy">
+                        <span>ĐÀ NẴNG</span>
+                    </button>
+                    <button type="button" class="vn-dest-card" data-province="Khánh Hòa" role="tab" aria-selected="false">
+                        <img src="./images/khanhhoa.jpg" alt="Khánh Hòa" loading="lazy">
+                        <span>KHÁNH HÒA</span>
+                    </button>
+                    <button type="button" class="vn-dest-card" data-province="An Giang" role="tab" aria-selected="false">
+                        <img src="./images/angiang.jpg" alt="An Giang" loading="lazy">
+                        <span>AN GIANG</span>
+                    </button>
+                    <button type="button" class="vn-dest-card" data-province="Vĩnh Long" role="tab" aria-selected="false">
+                        <img src="./images/vinhlong.jpg" alt="Vĩnh Long" loading="lazy">
+                        <span>VĨNH LONG</span>
+                    </button>
+                </div>
+            </div>
     </div>
-
 </section>
 
 
 <!-- =========================
-     02. CÂU CHUYỆN VĂN HÓA (DẢI SƠN MÀI TỐI #221A14)
+     02. SẢN PHẨM THỦ CÔNG NỔI BẬT (DẢI ẢNH LỚN CUỘN NGANG)
 ========================== -->
 
-<section
-    class="feature-section theme-lacquer is-left"
-    id="stories"
-    aria-labelledby="stories-heading"
->
+<section class="vt-section vt-section-paper" id="vt-featured-products" aria-labelledby="vt-products-heading">
+    <div class="container">
+        <div class="vt-section-header">
+            <div>
+     
+                <h2 id="vt-products-heading">
+                    Sản phẩm thủ công <em>từ đôi tay nghệ nhân</em>
+                </h2>
+            </div>
 
-    <div class="container feature-inner reveal">
-
-        <div class="feature-copy">
-
-            <p class="chapter-kicker">
-                <span class="chapter-num">02</span>
-                <span>Chiều sâu ký ức làng nghề</span>
-            </p>
-
-            <h2 id="stories-heading">
-                Những câu chuyện văn hóa<br>
-                <em>ẩn sau từng tác phẩm</em>
-            </h2>
-
-            <p class="feature-desc">
-                Lắng nghe hành trình giữ lửa nghề, tri thức dân gian và
-                những giá trị tinh thần được người nghệ nhân gửi gắm trong
-                từng nét chạm khắc, lớp sơn hay tấm vải dệt.
-            </p>
-
-            <p class="feature-tags">
-                Hành trình giữ nghề &nbsp;·&nbsp;
-                Tri thức bản địa &nbsp;·&nbsp;
-                Di sản sống giữa đời thường
-            </p>
-
-            <a
-                class="editorial-link is-gold"
-                href="./html/cau-chuyen-van-hoa.html"
-            >
-                Đọc câu chuyện văn hóa
-                <span aria-hidden="true">→</span>
-            </a>
-
+            <div class="vt-rail-controls">
+                <button type="button" class="vt-rail-arrow" id="vt-prod-prev" aria-label="Cuộn sang trái">←</button>
+                <button type="button" class="vt-rail-arrow" id="vt-prod-next" aria-label="Cuộn sang phải">→</button>
+                <a class="vt-outline-cta" id="vt-prod-more-link" href="./html/san-pham.html">
+                    Xem tất cả 9 sản phẩm <span aria-hidden="true">↗</span>
+                </a>
+            </div>
         </div>
 
-        <figure class="feature-media">
-            <img
-                src="./images/index2.jpg"
-                alt="Câu chuyện văn hóa làng nghề Việt Nam"
-                loading="lazy"
-            >
-        </figure>
+        <div class="vt-prod-filters" role="group" aria-label="Lọc nhanh theo nhóm chất liệu">
+            <button type="button" class="vt-prod-filter is-active" data-group="" aria-pressed="true">Tất cả (9)</button>
+            <button type="button" class="vt-prod-filter" data-group="det-tho-cam" aria-pressed="false">Dệt lụa &amp; Thổ cẩm</button>
+            <button type="button" class="vt-prod-filter" data-group="moc-son-mai" aria-pressed="false">Mộc &amp; Sơn mài</button>
+            <button type="button" class="vt-prod-filter" data-group="tranh-hoa-giay" aria-pressed="false">Tranh &amp; Hoa giấy</button>
+            <button type="button" class="vt-prod-filter" data-group="cham-bac-mat-na" aria-pressed="false">Chạm bạc &amp; Mặt nạ</button>
+        </div>
 
+        <div class="vt-products-track" id="vt-products-track" aria-live="polite"></div>
     </div>
-
 </section>
 
 
 <!-- =========================
-     03. TRẢI NGHIỆM THỰC TẾ (NỀN TRẮNG TINH · 3 CỘT)
+     03. TẦNG SÂU VĂN HÓA: NGHỆ NHÂN & CÂU CHUYỆN (TAB NGANG SƠN MÀI TỐI)
 ========================== -->
 
-<section
-    class="feature-section theme-white is-center"
-    id="experiences"
-    aria-labelledby="experiences-heading"
->
+<section class="vt-section vt-section-lacquer" id="vt-culture-depth" aria-labelledby="vt-culture-heading">
+    <div class="container">
+        <div class="vt-section-header is-dark">
+            <div>
+        
+                <h2 id="vt-culture-heading">
+                    Gặp gỡ nghệ nhân &amp; <em>đọc câu chuyện làng nghề</em>
+                </h2>
+            </div>
 
-    <div class="container feature-inner reveal">
-
-        <figure class="feature-media">
-            <img
-                src="./images/index3.jpg"
-                alt="Ảnh trải nghiệm"
-                loading="lazy"
-            >
-        </figure>
-
-        <div class="feature-copy">
-
-            <p class="chapter-kicker">
-                <span class="chapter-num">03</span>
-                <span>Hành trình du lịch cộng đồng</span>
-            </p>
-
-            <h2 id="experiences-heading">
-                Trải nghiệm thực tế<br>
-                <em>cùng nghệ nhân bản địa</em>
-            </h2>
-
-            <p class="feature-desc">
-                Định vị làng nghề trên bản đồ tương tác, trực tiếp thử sức
-                với các công đoạn thủ công tại xưởng và khám phá không gian
-                văn hóa, ẩm thực đặc trưng của từng vùng đất.
-            </p>
-
-            <p class="feature-tags">
-                Thực hành tại xưởng &nbsp;·&nbsp;
-                Bản đồ làng nghề &nbsp;·&nbsp;
-                Kết nối điểm đến lân cận
-            </p>
-
-            <a
-                class="pill-cta"
-                href="./html/trai-nghiem.html"
-            >
-                <span>Khám phá điểm đến trải nghiệm</span>
-                <span aria-hidden="true">↗</span>
-            </a>
-
+            <div class="vt-culture-tabs" role="group" aria-label="Chuyển đổi Nghệ nhân và Câu chuyện">
+                <button type="button" class="vt-culture-tab is-active" data-mode="artists" aria-pressed="true">09 Nghệ nhân bản địa</button>
+                <button type="button" class="vt-culture-tab" data-mode="stories" aria-pressed="false">09 Câu chuyện văn hóa</button>
+            </div>
         </div>
 
-        <figure class="feature-media">
-            <img
-                src="./images/index4.jpg"
-                alt="Trải nghiệm dệt lanh thổ cẩm cùng nghệ nhân"
-                loading="lazy"
-            >
-        </figure>
+        <div class="vt-spotlight-card" id="vt-culture-spotlight"></div>
 
+        <div class="vt-thumbs-rail" id="vt-culture-thumbs" aria-label="Chọn nghệ nhân hoặc câu chuyện"></div>
     </div>
-
 </section>
 
 </main>
@@ -633,18 +585,7 @@
 
     </div>
 
-    <div class="container footer-bottom">
-
-        <span>
-            © 2026 Nghệ nhân Việt.
-            Bản demo phục vụ mục đích học tập.
-        </span>
-
-        <a href="#top">
-            Lên đầu trang ↑
-        </a>
-
-    </div>
+    
 
 </footer>
 

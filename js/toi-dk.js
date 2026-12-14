@@ -1,5 +1,5 @@
 /* =========================================================
-   TOI-DK.JS — TRANG DU KHÁCH, XÁC THỰC 3 VAI TRÒ & HÀM DÙNG CHUNG
+   TOI-DK.JS — TRANG DU KHÁCH, XÁC THỰC 2 VAI TRÒ & HÀM DÙNG CHUNG
    (Chỉ tải trên trang pages/toi.html)
 ========================================================= */
 
@@ -2100,7 +2100,7 @@
 })();
 
 /* =========================================================
-   LÕI PHÂN QUYỀN 3 VAI TRÒ & KHÔNG GIAN CHUNG (window.ToiApp)
+   LÕI PHÂN QUYỀN 2 VAI TRÒ & KHÔNG GIAN CHUNG (window.ToiApp)
 ========================================================= */
 (() => {
   'use strict';
@@ -2293,27 +2293,15 @@
     applyArtisanOverridesToData,
     _ready: false,
     _artisanInited: false,
-    _adminInited: false,
-    // Các hàm sẽ được nạp bởi toi-nn.js và toi-admin.js
+    // Các hàm sẽ được nạp bởi toi-nn.js
     initArtisan: null,
     renderArtisanDashboard: null,
     activateArtisanTab: null,
-    initAdmin: null,
-    renderAdminDashboard: null,
-    activateAdminTab: null,
     closeAdminReportModal: () => {},
     registerArtisan(fn) {
       this.initArtisan = fn;
       if (this._ready && !this._artisanInited) {
         this._artisanInited = true;
-        fn();
-        this.renderSessionState?.();
-      }
-    },
-    registerAdmin(fn) {
-      this.initAdmin = fn;
-      if (this._ready && !this._adminInited) {
-        this._adminInited = true;
         fn();
         this.renderSessionState?.();
       }
@@ -2341,24 +2329,16 @@
     const welcomeHeading = document.getElementById('me-welcome-title') || document.querySelector('.me-welcome-text h1');
     const welcomeDesc = document.getElementById('me-welcome-desc') || document.querySelector('.me-welcome-text p');
     const verifiedPill = document.getElementById('artisan-verified-pill');
-    const adminPill = document.getElementById('admin-verified-pill');
     const authActions = document.querySelector('.me-auth-actions');
 
     const touristDashboard = document.getElementById('tourist-dashboard');
     const artisanDashboard = document.getElementById('artisan-dashboard');
-    const adminDashboard = document.getElementById('admin-dashboard');
 
     const loginPickerWrap = document.getElementById('login-artisan-picker-wrap');
     const registerPickerWrap = document.getElementById('register-artisan-picker-wrap');
     const loginArtistSelect = document.getElementById('login-artist-select');
     const registerArtistSelect = document.getElementById('register-artist-select');
-    const adminArtistFilter = document.getElementById('admin-artist-filter');
     const loginEmailInput = document.getElementById('login-email-input');
-
-    const txSearchInput = document.getElementById('admin-tx-search');
-    const txStatusSelect = document.getElementById('admin-tx-status');
-    const userRoleFilter = document.getElementById('admin-user-role-filter');
-    const addUserForm = document.getElementById('admin-add-user-form');
 
     const artisanOrderSearch = document.getElementById('artisan-order-search');
     const artisanOrderStatusFilter = document.getElementById('artisan-order-status-filter');
@@ -2384,10 +2364,6 @@
 
     function autoFillDemoEmailByRole(role, artistId) {
       if (!loginEmailInput) return;
-      if (role === 'admin') {
-        loginEmailInput.value = 'admin@nghenhanviet.vn';
-        return;
-      }
       if (role === 'artisan') {
         const artist = artists.find(a => Number(a.id) === Number(artistId)) || artists[0];
         if (!artist) return;
@@ -2526,25 +2502,16 @@
         sel.value = String(prev);
       });
 
-      if (adminArtistFilter) {
-        const prevFilter = adminArtistFilter.value || 'all';
-        adminArtistFilter.innerHTML =
-          `<option value="all">Tất cả 9 xưởng nghệ nhân (Toàn hệ thống · ${allOrders.length} đơn · ${allBookings.length} lịch)</option>` +
-          optionsWithCounts;
-        adminArtistFilter.value = prevFilter;
-      }
     }
 
     function refreshActiveRoleDashboard() {
       const session = readSession();
-      if (session?.role === 'admin') {
-        ToiApp.renderAdminDashboard?.();
-      } else if (session?.role === 'artisan') {
+      if (session?.role === 'artisan') {
         ToiApp.renderArtisanDashboard?.(session);
       }
     }
 
-    // Chia sẻ ngữ cảnh DOM & hàm tiện ích cho toi-artisan.js và toi-admin.js
+    // Chia sẻ ngữ cảnh DOM & hàm tiện ích cho toi-nn.js
     Object.assign(ToiApp, {
       data,
       artists,
@@ -2554,12 +2521,6 @@
         modal,
         touristDashboard,
         artisanDashboard,
-        adminDashboard,
-        adminArtistFilter,
-        txSearchInput,
-        txStatusSelect,
-        userRoleFilter,
-        addUserForm,
         artisanOrderSearch,
         artisanOrderStatusFilter,
         artisanBookingSearch,
@@ -2581,52 +2542,39 @@
        3. ĐỒNG BỘ GIAO DIỆN THEO VAI TRÒ ĐĂNG NHẬP
     ===================================================== */
     function renderSessionState() {
-      const session = readSession();
+      let session = readSession();
       if (!authActions) return;
 
-      const role = session?.role || 'tourist';
+      // Nếu trình duyệt còn lưu phiên admin cũ thì tự đăng xuất về chế độ Du khách
+      if (session?.role === 'admin') {
+        clearSession();
+        session = null;
+      }
+
+      const role = session?.role === 'artisan' ? 'artisan' : 'tourist';
       const isLogged = Boolean(session && (session.name || session.email));
       const isArtisan = isLogged && role === 'artisan';
-      const isAdmin = isLogged && role === 'admin';
 
-      if (touristDashboard) touristDashboard.hidden = isArtisan || isAdmin;
+      if (touristDashboard) touristDashboard.hidden = isArtisan;
       if (artisanDashboard) artisanDashboard.hidden = !isArtisan;
-      if (adminDashboard) adminDashboard.hidden = !isAdmin;
 
       document.body.classList.toggle('role-artisan', isArtisan);
-      document.body.classList.toggle('role-admin', isAdmin);
-      document.body.classList.toggle('role-tourist', !isArtisan && !isAdmin);
+      document.body.classList.remove('role-admin');
+      document.body.classList.toggle('role-tourist', !isArtisan);
 
       if (verifiedPill) verifiedPill.hidden = !isArtisan;
-      if (adminPill) adminPill.hidden = !isAdmin;
 
       const heroStatsEl = document.getElementById('tourist-hero-stats');
       const roleKickerEl = document.getElementById('me-role-kicker');
-      if (heroStatsEl) heroStatsEl.hidden = isArtisan || isAdmin;
+      if (heroStatsEl) heroStatsEl.hidden = isArtisan;
       if (roleKickerEl) {
-        roleKickerEl.textContent = isAdmin
-          ? 'Quản trị hệ thống'
-          : isArtisan
+        roleKickerEl.textContent = isArtisan
           ? 'Không gian nghệ nhân'
           : 'Không gian du khách';
       }
 
       if (isLogged) {
-        if (isAdmin) {
-          if (welcomeHeading) {
-            welcomeHeading.textContent = 'Ban Quản Lý · Nghệ nhân Việt';
-          }
-          if (welcomeDesc) {
-            welcomeDesc.hidden = false;
-            welcomeDesc.textContent = 'Không gian làm việc quản trị hệ thống: theo dõi số liệu, đơn đặt hàng, lịch trải nghiệm, tài khoản và dữ liệu 9 làng nghề.';
-          }
-          authActions.innerHTML = `
-            <button class="button button-dark" type="button" id="demo-logout-btn">
-              Đăng xuất
-            </button>
-          `;
-          ToiApp.renderAdminDashboard?.();
-        } else if (isArtisan) {
+        if (isArtisan) {
           const artist = getActiveArtisan(session);
           if (welcomeHeading) {
             welcomeHeading.textContent = `Xin chào nghệ nhân ${artist ? artist.name : session.name}`;
@@ -2673,18 +2621,14 @@
 
     ToiApp.renderSessionState = renderSessionState;
 
-    // Đánh dấu lõi đã sẵn sàng để toi-nn.js / toi-admin.js (chạy sau do defer) tự khởi tạo ngay
+    // Đánh dấu lõi đã sẵn sàng để toi-nn.js (chạy sau do defer) tự khởi tạo ngay
     ToiApp._ready = true;
     if (ToiApp.initArtisan && !ToiApp._artisanInited) {
       ToiApp._artisanInited = true;
       ToiApp.initArtisan();
     }
-    if (ToiApp.initAdmin && !ToiApp._adminInited) {
-      ToiApp._adminInited = true;
-      ToiApp.initAdmin();
-    }
 
-    // Xử lý sự kiện chung: Mở/đóng Auth modal & Duyệt/Xóa đơn hàng, lịch hẹn (dùng cho cả Nghệ nhân & Admin)
+    // Xử lý sự kiện chung: Mở/đóng Auth modal & Duyệt/Xóa đơn hàng, lịch hẹn của Nghệ nhân
     document.addEventListener('click', event => {
       const openBtn = event.target.closest('[data-auth-open]');
       if (openBtn) {
@@ -2863,7 +2807,7 @@
     loginForm?.addEventListener('submit', event => {
       event.preventDefault();
       const formData = new FormData(loginForm);
-      const role = String(formData.get('role') || 'tourist');
+      const role = String(formData.get('role') || 'tourist') === 'artisan' ? 'artisan' : 'tourist';
       const artistId = Number(formData.get('artistId') || 1);
       const email = String(formData.get('email') || '').trim();
       const password = String(formData.get('password') || '').trim();
@@ -2879,9 +2823,7 @@
 
       const selectedArtist = artists.find(a => Number(a.id) === artistId) || artists[0];
       const displayName =
-        role === 'admin'
-          ? 'Quản trị viên'
-          : role === 'artisan' && selectedArtist
+        role === 'artisan' && selectedArtist
           ? selectedArtist.name
           : email.split('@')[0];
 
@@ -2892,14 +2834,10 @@
         artistId: role === 'artisan' ? (selectedArtist ? selectedArtist.id : 1) : null
       });
 
-      // Không ghi log mỗi lần chuyển đổi đăng nhập để tránh làm loãng nhật ký nghiệp vụ
-
       if (msg) {
         msg.classList.remove('error');
         msg.textContent =
-          role === 'admin'
-            ? 'Đăng nhập quyền Quản lý hệ thống thành công!'
-            : role === 'artisan'
+          role === 'artisan'
             ? `Đăng nhập thành công vào Xưởng nghề ${displayName}!`
             : 'Đăng nhập tài khoản Du khách thành công!';
       }
@@ -2913,7 +2851,7 @@
     registerForm?.addEventListener('submit', event => {
       event.preventDefault();
       const formData = new FormData(registerForm);
-      const role = String(formData.get('role') || 'tourist');
+      const role = String(formData.get('role') || 'tourist') === 'artisan' ? 'artisan' : 'tourist';
       const artistId = Number(formData.get('artistId') || 1);
       const name = String(formData.get('name') || '').trim();
       const email = String(formData.get('email') || '').trim();
@@ -2940,9 +2878,7 @@
 
       const selectedArtist = artists.find(a => Number(a.id) === artistId) || artists[0];
       const finalName =
-        role === 'admin'
-          ? name || 'Quản trị viên'
-          : role === 'artisan' && selectedArtist
+        role === 'artisan' && selectedArtist
           ? selectedArtist.name
           : name;
 
@@ -2964,7 +2900,7 @@
         artistId: role === 'artisan' ? (selectedArtist ? selectedArtist.id : 1) : null
       });
 
-      const roleVi = role === 'admin' ? 'Quản lý' : role === 'artisan' ? 'Nghệ nhân' : 'Du khách';
+      const roleVi = role === 'artisan' ? 'Nghệ nhân' : 'Du khách';
       pushAdminLog(`Đăng ký tài khoản mới: ${finalName} (${email}) — Vai trò: ${roleVi}.`);
 
       if (msg) {

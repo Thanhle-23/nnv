@@ -1,10 +1,9 @@
 /* =========================================================================
-   NGHỆ NHÂN VIỆT — BỘ 5 TÍNH NĂNG HTML5 & WEB API HIỆN ĐẠI (ZERO BACKEND)
+   NGHỆ NHÂN VIỆT — BỘ 4 TÍNH NĂNG HTML5 & WEB API HIỆN ĐẠI (ZERO BACKEND)
    1. Web Speech API (speechSynthesis): Thuyết minh tự động (Audio Guide)
    2. Web Share API & Clipboard API: Chia sẻ trang & Thẻ ảnh di sản
    3. Geolocation API: Định vị GPS & Tìm làng nghề gần nhất (Haversine)
    4. IntersectionObserver API: Cuộn trang mượt & Ghi nhận đọc thực tế
-   5. PWA (Manifest + Service Worker + Offline Banner + Cài ứng dụng)
    ========================================================================= */
 (() => {
   'use strict';
@@ -116,26 +115,6 @@
       .nnv-toast.is-visible {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
-      }
-      .nnv-offline-banner {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        background: #7c4d18;
-        color: #ffffff;
-        text-align: center;
-        padding: 8px 16px;
-        font-size: 13px;
-        font-weight: 500;
-        z-index: 9998;
-      }
-      .nnv-pwa-install-btn {
-        position: fixed;
-        right: 20px;
-        bottom: 20px;
-        z-index: 9990;
-        box-shadow: 0 8px 24px rgba(34, 26, 20, 0.22);
       }
       .nnv-reveal-item {
         opacity: 0;
@@ -574,82 +553,24 @@
     }
   }
 
-  // -----------------------------------------------------------------------
-  // 5. PWA CƠ BẢN (MANIFEST + SERVICE WORKER + CÀI ỨNG DỤNG + OFFLINE)
-  // -----------------------------------------------------------------------
-  function initPWA() {
-    // Gắn manifest & theme-color tự động nếu trang HTML chưa khai báo
-    if (!document.querySelector('link[rel="manifest"]')) {
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = `${ROOT_PREFIX}manifest.json`;
-      document.head.appendChild(manifestLink);
+  // Gỡ Service Worker & cache PWA cũ nếu trình duyệt từng đăng ký trước đó
+  function cleanupLegacyServiceWorker() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations()
+        .then(regs => regs.forEach(reg => reg.unregister()))
+        .catch(() => {});
     }
-    if (!document.querySelector('meta[name="theme-color"]')) {
-      const themeMeta = document.createElement('meta');
-      themeMeta.name = 'theme-color';
-      themeMeta.content = '#221a14';
-      document.head.appendChild(themeMeta);
+    if ('caches' in window) {
+      caches.keys()
+        .then(keys => keys.filter(k => /^nnv-pwa-/i.test(k)).forEach(k => caches.delete(k)))
+        .catch(() => {});
     }
-
-    // Đăng ký Service Worker (chỉ hoạt động trên HTTPS hoặc localhost)
-    if ('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol)) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register(`${ROOT_PREFIX}sw.js`).catch(() => {});
-      });
-    }
-
-    // Nút cài đặt ứng dụng khi trình duyệt kích hoạt beforeinstallprompt
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', event => {
-      event.preventDefault();
-      deferredPrompt = event;
-      if (document.getElementById('nnv-pwa-install')) return;
-
-      const installBtn = document.createElement('button');
-      installBtn.id = 'nnv-pwa-install';
-      installBtn.type = 'button';
-      installBtn.className = 'nnv-api-btn is-primary nnv-pwa-install-btn';
-      installBtn.textContent = 'Cài ứng dụng';
-      document.body.appendChild(installBtn);
-
-      installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-        if (choice?.outcome === 'accepted') {
-          showToast('Đang cài đặt Nghệ nhân Việt vào thiết bị...');
-        }
-        deferredPrompt = null;
-        installBtn.remove();
-      });
-    });
-
-    // Cảnh báo trạng thái ngoại tuyến (Offline)
-    function updateOnlineBanner() {
-      let banner = document.getElementById('nnv-offline-banner');
-      if (!navigator.onLine) {
-        if (!banner) {
-          banner = document.createElement('div');
-          banner.id = 'nnv-offline-banner';
-          banner.className = 'nnv-offline-banner';
-          banner.textContent = 'Bạn đang xem ở chế độ ngoại tuyến (Offline) — các trang đã lưu vẫn truy cập bình thường.';
-          document.body.appendChild(banner);
-        }
-      } else if (banner) {
-        banner.remove();
-        showToast('Đã kết nối lại Internet.');
-      }
-    }
-    window.addEventListener('online', updateOnlineBanner);
-    window.addEventListener('offline', updateOnlineBanner);
-    updateOnlineBanner();
   }
 
-  // Khởi chạy toàn bộ 5 tính năng khi DOM sẵn sàng
+  // Khởi chạy 4 tính năng Web API khi DOM sẵn sàng
   function boot() {
     injectStyles();
-    initPWA();
+    cleanupLegacyServiceWorker();
     initAudioGuide();
     initNearestCraftGeo();
     setTimeout(initIntersectionFeatures, 350);

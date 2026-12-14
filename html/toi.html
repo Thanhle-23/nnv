@@ -32,7 +32,6 @@
     <!-- Các module chuyên biệt cho trang Tôi (Du khách / Nghệ nhân / Quản lý) -->
     <script src="../js/toi-dk.js" defer></script>
     <script src="../js/toi-nn.js" defer></script>
-    <script src="../js/toi-admin.js" defer></script>
   <script src="../js/web-apis.js" defer></script>
 </head>
 
@@ -135,9 +134,6 @@
                         <h1 id="me-welcome-title">Xin chào</h1>
                         <span class="artisan-verified-pill" id="artisan-verified-pill" hidden>
                             ✓ Nghệ nhân đã xác thực
-                        </span>
-                        <span class="admin-verified-pill" id="admin-verified-pill" hidden>
-                            Quản lý hệ thống
                         </span>
                     </div>
                     
@@ -294,14 +290,7 @@
                 >
                     <div class="me-panel-card">
                         <!-- BÌA GIỚI THIỆU GỌN ĐẸP -->
-                        <article class="tourist-cover-banner">
-                            <img src="../images/khunganh.jpg" alt="Không gian di sản làng nghề Việt">
-                            <div class="tourist-cover-scrim" aria-hidden="true"></div>
-                            <div class="tourist-cover-content">
-                                <span class="tourist-cover-tag">Hành trình du lịch cộng đồng</span>
-                                <h2>Không gian di sản của bạn</h2>
-                            </div>
-                        </article>
+                        
 
                         <!-- HÀNH TRÌNH KHÁM PHÁ DI SẢN -->
                         <section class="heritage-journey-box" id="tourist-heritage-journey" aria-label="Hành trình khám phá di sản"></section>
@@ -1500,471 +1489,6 @@
         </div>
     </section>
 
-    <!-- =================================================
-         GIAO DIỆN 3: QUẢN TRỊ HỆ THỐNG / ADMIN (#admin-dashboard)
-         (THIẾT KẾ DẠNG BẢNG CÔNG VIỆC GỌN GÀNG, TẬP TRUNG VÀO TÁC VỤ QUẢN LÝ)
-    ================================================== -->
-    <section class="me-dashboard-section admin-dashboard-section" id="admin-dashboard" hidden aria-label="Không gian Quản lý hệ thống">
-        <div class="container admin-work-layout">
-
-            <!-- CỘT TRÁI: MỤC LỤC DỌC 3 NHÓM TỐI GIẢN CHO QUẢN TRỊ -->
-            <aside class="admin-work-sidebar admin-clean-sidebar" aria-label="Danh mục quản trị hệ thống">
-                <nav class="admin-work-nav" role="tablist" aria-orientation="vertical">
-                    <span class="artisan-nav-group-label">Điều hành</span>
-                    <button
-                        class="admin-nav-btn is-active"
-                        type="button"
-                        role="tab"
-                        aria-selected="true"
-                        data-admin-tab="overview"
-                    >
-                        <span>Tổng quan &amp; Nhật ký</span>
-                    </button>
-
-                    <button
-                        class="admin-nav-btn"
-                        type="button"
-                        role="tab"
-                        aria-selected="false"
-                        data-admin-tab="orders"
-                    >
-                        <span>Đơn hàng &amp; Lịch hẹn</span>
-                        <span class="artisan-nav-count" id="admin-nav-orders-count" hidden>0</span>
-                    </button>
-
-                    <span class="artisan-nav-group-label">Dữ liệu &amp; Phân quyền</span>
-                    <button
-                        class="admin-nav-btn"
-                        type="button"
-                        role="tab"
-                        aria-selected="false"
-                        data-admin-tab="content"
-                    >
-                        <span>Dữ liệu Xưởng &amp; SP</span>
-                    </button>
-
-                    <button
-                        class="admin-nav-btn"
-                        type="button"
-                        role="tab"
-                        aria-selected="false"
-                        data-admin-tab="users"
-                    >
-                        <span>Tài khoản &amp; Phân quyền</span>
-                    </button>
-
-                    <span class="artisan-nav-group-label">Kiểm duyệt &amp; Báo cáo</span>
-                    <button
-                        class="admin-nav-btn"
-                        type="button"
-                        role="tab"
-                        aria-selected="false"
-                        data-admin-tab="reviews"
-                    >
-                        <span>Phản hồi &amp; Câu hỏi</span>
-                        <span class="artisan-nav-count" id="admin-nav-reviews-count" hidden>0</span>
-                    </button>
-
-                    <button
-                        class="admin-nav-btn"
-                        type="button"
-                        role="tab"
-                        aria-selected="false"
-                        data-admin-tab="report"
-                    >
-                        <span>Xuất báo cáo</span>
-                    </button>
-                </nav>
-
-                <div class="artisan-sidebar-foot">
-                    <button type="button" class="artisan-sidebar-logout" data-admin-logout>
-                        Đăng xuất
-                    </button>
-                </div>
-            </aside>
-
-            <!-- CỘT PHẢI: VÙNG LÀM VIỆC DẠNG BẢNG (WORKSPACES) -->
-            <div class="admin-work-main">
-
-                <!-- ĐẦU TRANG ĐIỀU HÀNH GỌN NHẸ TÍCH HỢP LỌC PHẠM VI XƯỞNG -->
-                <div class="admin-toolbar admin-studio-bar">
-                    <div class="admin-studio-title">
-                        <span class="admin-studio-kicker">Quản trị hệ thống</span>
-                        <div class="admin-studio-heading-row">
-                            <h2>Ban Quản Lý · Nghệ nhân Việt</h2>
-                            <span class="admin-live-dot">Hoạt động bình thường</span>
-                        </div>
-                    </div>
-                    <div class="admin-toolbar-controls">
-                        <label for="admin-artist-filter" class="admin-toolbar-label">Phạm vi:</label>
-                        <select id="admin-artist-filter" class="admin-select" aria-label="Lọc theo nghệ nhân">
-                            <option value="all">Tất cả 9 xưởng nghệ nhân (Toàn hệ thống)</option>
-                        </select>
-                        <button type="button" class="artisan-logout-btn" data-admin-logout>Đăng xuất</button>
-                    </div>
-                </div>
-
-                <!-- ==========================================
-                     MODULE 1: TỔNG QUAN (KPIs, TIẾN ĐỘ XƯỞNG & ACTIVITY LOGS)
-                =========================================== -->
-                <section class="me-tab-panel is-active" data-admin-panel="overview">
-                    <div class="admin-panel-box">
-                        <div class="admin-panel-header">
-                            <div>
-                                <h2>Bảng điều khiển tổng quan</h2>
-                                <p>Theo dõi nhanh 9 xưởng nghề, đơn hàng, lịch hẹn và phản hồi toàn hệ thống.</p>
-                            </div>
-                            <span class="admin-status-tag is-online">● Hệ thống hoạt động bình thường</span>
-                        </div>
-
-                        <!-- 4 CHỈ SỐ KPI NGẮN GỌN -->
-                        <div class="admin-kpi-row">
-                            <button type="button" class="admin-kpi-box is-clickable" data-admin-jump-tab="content">
-                                <span class="admin-kpi-title">Xưởng &amp; Nội dung gốc</span>
-                                <strong class="admin-kpi-num" id="admin-stat-artists">9</strong>
-                                <small id="admin-stat-artists-sub">9 sản phẩm · 9 trải nghiệm</small>
-                            </button>
-                            <button type="button" class="admin-kpi-box is-clickable" data-admin-jump-tab="orders">
-                                <span class="admin-kpi-title">Đơn đặt sản phẩm</span>
-                                <strong class="admin-kpi-num" id="admin-stat-orders">0</strong>
-                                <small id="admin-stat-orders-sub">0 đơn chờ xác nhận</small>
-                            </button>
-                            <button type="button" class="admin-kpi-box is-clickable" data-admin-jump-tab="orders">
-                                <span class="admin-kpi-title">Lịch hẹn trải nghiệm</span>
-                                <strong class="admin-kpi-num" id="admin-stat-bookings">0</strong>
-                                <small id="admin-stat-bookings-sub">0 lịch chờ duyệt</small>
-                            </button>
-                            <button type="button" class="admin-kpi-box is-clickable" data-admin-jump-tab="reviews">
-                                <span class="admin-kpi-title">Phản hồi &amp; Câu hỏi</span>
-                                <strong class="admin-kpi-num" id="admin-stat-feedback">0</strong>
-                                <small id="admin-stat-feedback-sub">0 đánh giá · 0 câu hỏi</small>
-                            </button>
-                        </div>
-
-                        <!-- 2 BIỂU ĐỒ HỆ THỐNG -->
-                        <div class="artisan-charts-grid admin-charts-grid" id="admin-overview-charts" aria-label="Biểu đồ thống kê hệ thống"></div>
-
-                        <!-- LƯỚI 2 CỘT: BẢNG TÌNH TRẠNG 9 XƯỞNG + NHẬT KÝ HOẠT ĐỘNG GẦN ĐÂY -->
-                        <div class="admin-overview-grid">
-                            <div class="admin-sub-box">
-                                <div class="admin-sub-head">
-                                    <h3>Thống kê hoạt động theo từng xưởng</h3>
-                                    <span>Đơn hàng · Lịch hẹn · Trạng thái</span>
-                                </div>
-                                <div class="admin-table-wrap">
-                                    <table class="admin-table">
-                                        <thead>
-                                            <tr>
-                                                <th>Mã</th>
-                                                <th>Xưởng nghệ nhân</th>
-                                                <th>Địa phương</th>
-                                                <th>Đơn SP</th>
-                                                <th>Lịch hẹn</th>
-                                                <th>Trạng thái đón khách</th>
-                                                <th>Thao tác</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="admin-workshops-list"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <div class="admin-sub-box">
-                                <div class="admin-sub-head">
-                                    <h3>Nhật ký hoạt động nghiệp vụ</h3>
-                                    <button type="button" class="admin-link-btn" id="admin-clear-logs-btn">Xóa nhật ký</button>
-                                </div>
-                                <ul class="admin-log-list" id="admin-activity-logs"></ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==========================================
-                     MODULE 2: QUẢN LÝ ĐƠN HÀNG & LỊCH ĐĂNG KÝ TRẢI NGHIỆM
-                =========================================== -->
-                <section class="me-tab-panel" data-admin-panel="orders" hidden>
-                    <div class="admin-panel-box">
-                        <div class="admin-panel-header">
-                            <div>
-                                <h2>Đơn đặt hàng &amp; Lịch trải nghiệm</h2>
-                                <p>Tra cứu và cập nhật trạng thái đơn đặt sản phẩm, lịch trải nghiệm.</p>
-                            </div>
-                            <div class="admin-filter-inline">
-                                <input type="search" id="admin-tx-search" class="admin-input" placeholder="Tìm tên khách, SĐT, tên SP...">
-                                <select id="admin-tx-status" class="admin-select">
-                                    <option value="all">Tất cả trạng thái</option>
-                                    <option value="pending">Chờ xử lý / Chờ duyệt</option>
-                                    <option value="approved">Đã xác nhận / Đang chế tác</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- BẢNG 2.1: ĐƠN ĐẶT MUA SẢN PHẨM -->
-                        <div class="admin-sub-box">
-                            <div class="admin-sub-head">
-                                <h3>Danh sách đơn đặt sản phẩm thủ công</h3>
-                            </div>
-                            <div class="admin-table-wrap">
-                                <table class="admin-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Khách hàng &amp; Liên hệ</th>
-                                            <th>Sản phẩm đặt mua</th>
-                                            <th>Xưởng phụ trách</th>
-                                            <th>SL &amp; Giá tham khảo</th>
-                                            <th>Địa chỉ nhận &amp; Ghi chú</th>
-                                            <th>Trạng thái</th>
-                                            <th>Xử lý</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="admin-orders-list"></tbody>
-                                </table>
-                            </div>
-                            <div class="admin-empty-row" id="admin-orders-empty" hidden>
-                                Chưa có đơn đặt mua sản phẩm nào khớp bộ lọc hiện tại.
-                            </div>
-                        </div>
-
-                        <!-- BẢNG 2.2: LỊCH ĐĂNG KÝ TRẢI NGHIỆM -->
-                        <div class="admin-sub-box" style="margin-top: 20px;">
-                            <div class="admin-sub-head">
-                                <h3>Danh sách lịch đăng ký trải nghiệm làng nghề</h3>
-                            </div>
-                            <div class="admin-table-wrap">
-                                <table class="admin-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Người đăng ký &amp; Liên hệ</th>
-                                            <th>Hoạt động trải nghiệm</th>
-                                            <th>Nghệ nhân hướng dẫn</th>
-                                            <th>Ngày hẹn &amp; Số khách</th>
-                                            <th>Chi phí tham khảo &amp; Ghi chú</th>
-                                            <th>Trạng thái</th>
-                                            <th>Xử lý</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="admin-bookings-list"></tbody>
-                                </table>
-                            </div>
-                            <div class="admin-empty-row" id="admin-bookings-empty" hidden>
-                                Chưa có lịch đăng ký trải nghiệm nào khớp bộ lọc.
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==========================================
-                     MODULE 3: QUẢN LÝ NỘI DUNG / DỮ LIỆU CHÍNH (9 XƯỞNG, SẢN PHẨM, TRẢI NGHIỆM)
-                =========================================== -->
-                <section class="me-tab-panel" data-admin-panel="content" hidden>
-                    <div class="admin-panel-box">
-                        <div class="admin-panel-header">
-                            <div>
-                                <h2>Dữ liệu Xưởng nghề, Sản phẩm &amp; Trải nghiệm</h2>
-                                <p>Cập nhật giờ mở cửa, trạng thái đón khách và giá niêm yết của 9 xưởng.</p>
-                            </div>
-                        </div>
-
-                        <div class="admin-table-wrap">
-                            <table class="admin-table">
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Nghệ nhân &amp; Làng nghề</th>
-                                        <th>Sản phẩm &amp; Giá thành</th>
-                                        <th>Trải nghiệm &amp; Giá vé</th>
-                                        <th>Trạng thái đón khách</th>
-                                        <th>Khung giờ mở cửa</th>
-                                        <th>Lưu nhanh</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-content-table-body"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==========================================
-                     MODULE 4: QUẢN LÝ NGƯỜI DÙNG & PHÂN QUYỀN (RBAC)
-                =========================================== -->
-                <section class="me-tab-panel" data-admin-panel="users" hidden>
-                    <div class="admin-panel-box">
-                        <div class="admin-panel-header">
-                            <div>
-                                <h2>Tài khoản &amp; Phân quyền</h2>
-                                <p>Quản lý danh sách tài khoản Quản lý, Nghệ nhân và Du khách.</p>
-                            </div>
-                            <div class="admin-filter-inline">
-                                <select id="admin-user-role-filter" class="admin-select">
-                                    <option value="all">Tất cả vai trò</option>
-                                    <option value="admin">Quản lý (Admin)</option>
-                                    <option value="artisan">Nghệ nhân (9 xưởng)</option>
-                                    <option value="tourist">Du khách</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- FORM THÊM TÀI KHOẢN NHANH -->
-                        <form class="admin-inline-form" id="admin-add-user-form">
-                            <input type="text" name="name" class="admin-input" placeholder="Họ và tên tài khoản..." required>
-                            <input type="email" name="email" class="admin-input" placeholder="Email đăng nhập..." required>
-                            <input type="tel" name="phone" class="admin-input" placeholder="Số điện thoại...">
-                            <select name="role" class="admin-select">
-                                <option value="tourist">Vai trò: Du khách</option>
-                                <option value="artisan">Vai trò: Nghệ nhân</option>
-                                <option value="admin">Vai trò: Quản lý (Admin)</option>
-                            </select>
-                            <button type="submit" class="admin-btn admin-btn-primary">+ Thêm tài khoản</button>
-                        </form>
-
-                        <div class="admin-table-wrap">
-                            <table class="admin-table">
-                                <thead>
-                                    <tr>
-                                        <th>Họ và tên</th>
-                                        <th>Email &amp; Điện thoại</th>
-                                        <th>Nhóm quyền</th>
-                                        <th>Đơn vị / Hoạt động</th>
-                                        <th>Trạng thái</th>
-                                        <th>Thao tác</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-users-table-body"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==========================================
-                     MODULE 5: KIỂM DUYỆT ĐÁNH GIÁ & CÂU HỎI TỪ DU KHÁCH
-                =========================================== -->
-                <section class="me-tab-panel" data-admin-panel="reviews" hidden>
-                    <div class="admin-panel-box">
-                        <div class="admin-panel-header">
-                            <div>
-                                <h2>Kiểm duyệt Đánh giá &amp; Câu hỏi</h2>
-                                <p>Kiểm duyệt đánh giá du khách và theo dõi câu hỏi gửi về hệ thống.</p>
-                            </div>
-                            <div class="admin-filter-inline">
-                                <input type="search" id="admin-review-search" class="admin-input" placeholder="Tìm tên khách, nội dung...">
-                                <select id="admin-review-filter" class="admin-select">
-                                    <option value="all">Tất cả đánh giá</option>
-                                    <option value="unreplied">Chờ nghệ nhân phản hồi</option>
-                                    <option value="replied">Nghệ nhân đã phản hồi</option>
-                                    <option value="hidden">Đang tạm ẩn</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- 5.1. CÂU HỎI TỪ DU KHÁCH -->
-                        <div class="admin-sub-box">
-                            <div class="admin-sub-head">
-                                <h3>Danh sách câu hỏi gửi từ du khách</h3>
-                                <a href="./thong-tin-chi-tiet.html" class="admin-link-btn">Mở trang Gửi câu hỏi ↗</a>
-                            </div>
-                            <div id="admin-questions-list"></div>
-                        </div>
-
-                        <!-- 5.2. BẢNG ĐÁNH GIÁ SẢN PHẨM THỦ CÔNG (CÓ CUỘN DỌC GỌN GÀNG) -->
-                        <div class="admin-sub-box" style="margin-top: 18px;">
-                            <div class="admin-sub-head">
-                                <h3>Đánh giá sản phẩm thủ công</h3>
-                                <span id="admin-prod-reviews-count">0 đánh giá</span>
-                            </div>
-                            <div class="admin-table-wrap admin-table-scroll">
-                                <table class="admin-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Khách đánh giá</th>
-                                            <th>Sản phẩm &amp; Xưởng</th>
-                                            <th>Điểm</th>
-                                            <th>Nội dung nhận xét &amp; Phản hồi từ nghệ nhân</th>
-                                            <th>Trạng thái</th>
-                                            <th class="col-actions">Kiểm duyệt</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="admin-product-reviews-list"></tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <!-- 5.3. BẢNG ĐÁNH GIÁ HOẠT ĐỘNG TRẢI NGHIỆM (CÓ CUỘN DỌC GỌN GÀNG) -->
-                        <div class="admin-sub-box" style="margin-top: 18px;">
-                            <div class="admin-sub-head">
-                                <h3>Đánh giá hoạt động trải nghiệm làng nghề</h3>
-                                <span id="admin-exp-reviews-count">0 đánh giá</span>
-                            </div>
-                            <div class="admin-table-wrap admin-table-scroll">
-                                <table class="admin-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Khách đánh giá</th>
-                                            <th>Chuyến trải nghiệm &amp; Xưởng</th>
-                                            <th>Điểm</th>
-                                            <th>Nội dung nhận xét &amp; Phản hồi từ nghệ nhân</th>
-                                            <th>Trạng thái</th>
-                                            <th class="col-actions">Kiểm duyệt</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="admin-experience-reviews-list"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==========================================
-                     MODULE 6: XUẤT BÁO CÁO TỔNG HỢP HỆ THỐNG (ĐÃ BỎ BẢNG TRÙNG LẶP VỚI TỔNG QUAN)
-                =========================================== -->
-                <section class="me-tab-panel" data-admin-panel="report" hidden>
-                    <div class="admin-panel-box">
-                        <div class="admin-panel-header">
-                            <div>
-                                <h2>Báo cáo tổng hợp hệ thống</h2>
-                                <p id="admin-report-subtitle">Tổng hợp thời gian thực theo phạm vi xưởng đang chọn</p>
-                            </div>
-                            <span class="admin-status-tag is-online">● Đã đồng bộ số liệu mới nhất</span>
-                        </div>
-
-                        <!-- 4 THẺ THỐNG KÊ TỔNG HỢP ĐẦU BÁO CÁO -->
-                        <div class="admin-report-summary-grid" id="admin-report-summary-cards"></div>
-
-                        <!-- NỘI DUNG VĂN BẢN BÁO CÁO HIỂN THỊ SẴN -->
-                        <div class="admin-field" style="margin-top: 18px;">
-                            <div class="admin-report-label-row">
-                                <span>Nội dung văn bản báo cáo tổng hợp (có thể chỉnh sửa hoặc ghi chú thêm trước khi xuất):</span>
-                                <span class="admin-report-copy-status" id="admin-report-copy-status" aria-live="polite"></span>
-                            </div>
-                            <textarea id="admin-report-textarea" class="admin-textarea admin-report-textarea" rows="14"></textarea>
-                        </div>
-
-                        <!-- NÚT XUẤT BÁO CÁO Ở CUỐI TRANG -->
-                        <div class="admin-form-actions artisan-report-footer">
-                            <span class="admin-cell-sub">Hỗ trợ xuất báo cáo Word (<code>.doc</code>) chuẩn A4 theo phạm vi xưởng đang chọn hoặc văn bản thuần (<code>.txt</code>).</span>
-                            <div class="admin-report-action-btns">
-                                <button type="button" class="admin-btn admin-btn-outline" id="btn-copy-report-text">
-                                    Sao chép
-                                </button>
-                                <button type="button" class="admin-btn admin-btn-outline" id="btn-print-report">
-                                    In / Lưu PDF
-                                </button>
-                                <button type="button" class="admin-btn admin-btn-outline" id="btn-download-report-txt">
-                                    Xuất .txt
-                                </button>
-                                <button type="button" class="admin-btn admin-btn-primary" id="btn-download-report-word">
-                                    Xuất file Word (.doc)
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-            </div>
-
-        </div>
-    </section>
-
 </main>
 
 <!-- =====================================================
@@ -2017,7 +1541,7 @@
 
 
 <!-- =====================================================
-     POPUP ĐĂNG NHẬP / ĐĂNG KÝ (3 VAI TRÒ: DU KHÁCH / NGHỆ NHÂN / QUẢN LÝ)
+     POPUP ĐĂNG NHẬP / ĐĂNG KÝ (2 VAI TRÒ: DU KHÁCH / NGHỆ NHÂN)
 ===================================================== -->
 <div class="auth-modal" id="auth-modal" hidden aria-hidden="true">
 
@@ -2039,7 +1563,7 @@
 
             <div>
                 <strong>Nghệ nhân Việt</strong>
-                <small>Hệ thống Du khách · Nghệ nhân · Quản lý</small>
+                <small>Hệ thống Du khách · Nghệ nhân</small>
             </div>
         </div>
 
@@ -2049,10 +1573,10 @@
             <h2 id="auth-dialog-title">Đăng nhập</h2>
 
             <form class="auth-form" id="demo-login-form">
-                <!-- CHỌN 1 TRONG 3 VAI TRÒ ĐĂNG NHẬP -->
+                <!-- CHỌN 1 TRONG 2 VAI TRÒ ĐĂNG NHẬP -->
                 <div class="auth-role-field">
                     <span>Bạn đăng nhập với vai trò:</span>
-                    <div class="auth-role-tabs auth-role-tabs-3" role="radiogroup" aria-label="Chọn vai trò đăng nhập">
+                    <div class="auth-role-tabs" role="radiogroup" aria-label="Chọn vai trò đăng nhập">
                         <label class="auth-role-option is-selected">
                             <input type="radio" name="role" value="tourist" checked>
                             <span>🧳 Du khách</span>
@@ -2060,10 +1584,6 @@
                         <label class="auth-role-option">
                             <input type="radio" name="role" value="artisan">
                             <span>🏺 Nghệ nhân</span>
-                        </label>
-                        <label class="auth-role-option">
-                            <input type="radio" name="role" value="admin">
-                            <span>🛡️ Quản lý</span>
                         </label>
                     </div>
                 </div>
@@ -2106,7 +1626,7 @@
                 <!-- CHỌN VAI TRÒ ĐĂNG KÝ -->
                 <div class="auth-role-field">
                     <span>Loại tài khoản đăng ký:</span>
-                    <div class="auth-role-tabs auth-role-tabs-3" role="radiogroup" aria-label="Chọn vai trò đăng ký">
+                    <div class="auth-role-tabs" role="radiogroup" aria-label="Chọn vai trò đăng ký">
                         <label class="auth-role-option is-selected">
                             <input type="radio" name="role" value="tourist" checked>
                             <span>🧳 Du khách</span>
@@ -2114,10 +1634,6 @@
                         <label class="auth-role-option">
                             <input type="radio" name="role" value="artisan">
                             <span>🏺 Nghệ nhân</span>
-                        </label>
-                        <label class="auth-role-option">
-                            <input type="radio" name="role" value="admin">
-                            <span>🛡️ Quản lý</span>
                         </label>
                     </div>
                 </div>
