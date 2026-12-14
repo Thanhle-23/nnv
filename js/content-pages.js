@@ -107,7 +107,6 @@
           return;
         }
         img.dataset.fallbackStage = '2';
-        img.src = '../images/minh-hoa-chung.svg';
       };
 
       img.addEventListener('error', handleImgError);
