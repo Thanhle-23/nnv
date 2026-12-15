@@ -41,6 +41,26 @@
 
   const url = (type, id) => `./chi-tiet-${type}.html?id=${encodeURIComponent(id)}`;
 
+  const getStoryProduct = s => (
+    s && s.artistId && Array.isArray(data.products)
+      ? data.products.find(item => Number(item.artistId) === Number(s.artistId)) || null
+      : null
+  );
+
+  const renderStoryKicker = s => {
+    const raw = String((s && s.category) || '').trim();
+    if (!raw) return '';
+    const product = getStoryProduct(s);
+    if (!product) return esc(raw);
+    const sepIndex = raw.indexOf('·');
+    if (sepIndex !== -1) {
+      const craftPart = raw.slice(0, sepIndex).trim();
+      const placePart = raw.slice(sepIndex + 1).trim();
+      return `<a class="nnv-craft-trigger" href="${esc(url('san-pham', product.id))}" title="Xem chi tiết sản phẩm: ${esc(product.name)}">${esc(craftPart)}</a> · ${esc(placePart)}`;
+    }
+    return `<a class="nnv-craft-trigger" href="${esc(url('san-pham', product.id))}" title="Xem chi tiết sản phẩm: ${esc(product.name)}">${esc(raw)}</a>`;
+  };
+
   const normalize = value => String(value ?? '').normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
 
@@ -375,9 +395,10 @@
         const filterBtns = Array.from(document.querySelectorAll('.story-filter-tab[data-story-cat]'));
 
         const getStoryArtist = s => (s && s.artistId ? findById('artists', s.artistId) : null);
-        const getStoryArtistName = s => {
+        const renderStoryArtistLink = s => {
           const art = getStoryArtist(s);
-          return art ? `Nghệ nhân ${art.name}` : '';
+          if (!art) return '';
+          return `<a class="story-artist-link" href="${esc(url('nghe-nhan', art.id))}">Nghệ nhân ${esc(art.name)}</a>`;
         };
 
         const matchCategory = (s, cat) => {
@@ -407,7 +428,7 @@
 
           if (heroStory) {
             const heroLink = url('cau-chuyen', heroStory.id);
-            const heroArtist = getStoryArtistName(heroStory);
+            const heroArtistLink = renderStoryArtistLink(heroStory);
             featuredMain.innerHTML = `
               <article class="story-hero-card reveal is-visible">
                 <a class="story-hero-image" href="${esc(heroLink)}">
@@ -417,11 +438,11 @@
                     loading="eager"
                   >
                 </a>
-                <p class="story-kicker">${esc(heroStory.category)}</p>
+                <p class="story-kicker">${renderStoryKicker(heroStory)}</p>
                 <h3 class="story-hero-title">
                   <a href="${esc(heroLink)}">${esc(heroStory.title)}</a>
                 </h3>
-                ${heroArtist ? `<p class="story-author-line">${esc(heroArtist)}</p>` : ''}
+                ${heroArtistLink ? `<p class="story-author-line">${heroArtistLink}</p>` : ''}
                 <p class="story-hero-desc">${esc(heroStory.description)}</p>
               </article>
             `;
@@ -438,7 +459,7 @@
 
           moreList.innerHTML = moreStories.map(s => {
             const storyLink = url('cau-chuyen', s.id);
-            const artistLabel = getStoryArtistName(s);
+            const artistLink = renderStoryArtistLink(s);
             return `
               <article class="story-more-item reveal is-visible">
                 <a class="story-more-thumb" href="${esc(storyLink)}">
@@ -449,11 +470,11 @@
                   >
                 </a>
                 <div class="story-more-body">
-                  <p class="story-kicker">${esc(s.category)}</p>
+                  <p class="story-kicker">${renderStoryKicker(s)}</p>
                   <h3 class="story-more-title">
                     <a href="${esc(storyLink)}">${esc(s.title)}</a>
                   </h3>
-                  ${artistLabel ? `<p class="story-more-author">${esc(artistLabel)}</p>` : ''}
+                  ${artistLink ? `<p class="story-more-author">${artistLink}</p>` : ''}
                 </div>
               </article>
             `;
@@ -465,7 +486,7 @@
 
           featuredSub.innerHTML = subStories.map(s => {
             const storyLink = url('cau-chuyen', s.id);
-            const artistLabel = getStoryArtistName(s);
+            const artistLink = renderStoryArtistLink(s);
             return `
               <article class="story-sub-card reveal is-visible">
                 <a class="story-sub-image" href="${esc(storyLink)}">
@@ -475,17 +496,18 @@
                     loading="lazy"
                   >
                 </a>
-                <p class="story-kicker">${esc(s.category)}</p>
+                <p class="story-kicker">${renderStoryKicker(s)}</p>
                 <h3 class="story-sub-title">
                   <a href="${esc(storyLink)}">${esc(s.title)}</a>
                 </h3>
-                ${artistLabel ? `<p class="story-author-line">${esc(artistLabel)}</p>` : ''}
+                ${artistLink ? `<p class="story-author-line">${artistLink}</p>` : ''}
                 <p class="story-sub-desc">${esc(s.description)}</p>
               </article>
             `;
           }).join('');
 
           installImageFallback(grid);
+          initProvinceDiscovery();
         };
 
         filterBtns.forEach(btn => {
@@ -761,7 +783,7 @@
         </video>
         <div class="artist-hero-shade"></div>
         <div class="container artist-hero-content" id="artist-hero-content">
-          <p class="artist-hero-kicker">${esc(artist.craft)} · ${esc(artist.place)}</p>
+          <p class="artist-hero-kicker">${product ? `<a class="nnv-craft-trigger" href="${esc(url('san-pham', product.id))}" title="Xem chi tiết sản phẩm: ${esc(product.name)}">${esc(artist.craft)}</a>` : esc(artist.craft)} · ${esc(artist.place)}</p>
           <h1 class="artist-hero-title">${esc(artist.name)}</h1>
           <p class="artist-hero-desc">${esc(artist.subtitle)}</p>
         </div>
@@ -1202,7 +1224,7 @@
             </div>
             <div>
               <dt>Nghệ nhân</dt>
-              <dd>${esc(personText)}</dd>
+              <dd>${artist ? `<a class="product-fact-artist-link" href="${esc(url('nghe-nhan', artist.id))}" title="Xem hồ sơ nghệ nhân ${esc(artist.name)}">${esc(artist.name)}</a>` : esc(personText)}</dd>
             </div>
             <div>
               <dt>Nguồn gốc</dt>
@@ -1928,11 +1950,11 @@
     root.innerHTML = `
       <div class="article-hero-split">
         <header class="article-header">
-          <p class="card-kicker">${esc(story.category)}</p>
+          <p class="card-kicker">${renderStoryKicker(story)}</p>
           <h1 class="article-title">${esc(story.title)}</h1>
           <div class="article-meta">
             <span class="article-meta-dot" aria-hidden="true"></span>
-            <span>${artist ? `Nghệ nhân ${esc(artist.name)} · ${esc(artist.place)}` : esc(story.category)}</span>
+            <span>${artist ? `<a class="article-meta-artist" href="${url('nghe-nhan', artist.id)}">Nghệ nhân ${esc(artist.name)}</a> · ${esc(artist.place)}` : esc(story.category)}</span>
           </div>
           ${story.lead ? `<p class="article-lead">${esc(story.lead)}</p>` : ''}
         </header>
@@ -2001,7 +2023,7 @@
               >
             </a>
             <div class="story-more-body">
-              <p class="story-kicker">${esc(s.category)}</p>
+              <p class="story-kicker">${renderStoryKicker(s)}</p>
               <h3 class="story-more-title">
                 <a href="${esc(storyLink)}">${esc(s.title)}</a>
               </h3>
@@ -2935,7 +2957,8 @@
       const style = document.createElement('style');
       style.id = 'nnv-province-link-style';
       style.textContent = `
-        .nnv-prov-trigger {
+        .nnv-prov-trigger,
+        .nnv-craft-trigger {
           display: inline;
           padding: 0;
           margin: 0;
@@ -2951,7 +2974,9 @@
           transition: color 0.18s ease, border-color 0.18s ease;
         }
         .nnv-prov-trigger:hover,
-        .nnv-prov-trigger:focus-visible {
+        .nnv-prov-trigger:focus-visible,
+        .nnv-craft-trigger:hover,
+        .nnv-craft-trigger:focus-visible {
           color: #9b1c20;
           border-bottom-style: solid;
           border-bottom-color: #9b1c20;
@@ -2984,32 +3009,53 @@
       el.dataset.nnvProvBound = '1';
       const insideLink = Boolean(el.closest('a'));
 
-      el.innerHTML = esc(text).replace(regex, match => {
-        const canonical = PROVINCE_LIST.find(n => normalize(n) === normalize(match)) || match;
-        const targetHref = `../index.html?province=${encodeURIComponent(canonical)}#vt-explore-region`;
-        if (insideLink) {
-          return `<span role="link" tabindex="0" class="nnv-prov-trigger" data-nnv-href="${esc(targetHref)}" title="Khám phá ${esc(canonical)} trên trang chủ">${match}</span>`;
+      const textNodes = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && node.parentElement.closest('a')) continue;
+        if (regex.test(node.nodeValue || '')) {
+          textNodes.push(node);
         }
-        return `<a class="nnv-prov-trigger" href="${esc(targetHref)}" title="Khám phá ${esc(canonical)} trên trang chủ">${match}</a>`;
+        regex.lastIndex = 0;
+      }
+
+      textNodes.forEach(textNode => {
+        const rawText = textNode.nodeValue || '';
+        const spanWrap = document.createElement('span');
+        spanWrap.innerHTML = esc(rawText).replace(regex, match => {
+          const canonical = PROVINCE_LIST.find(n => normalize(n) === normalize(match)) || match;
+          const targetHref = `../index.html?province=${encodeURIComponent(canonical)}#vt-explore-region`;
+          if (insideLink) {
+            return `<span role="link" tabindex="0" class="nnv-prov-trigger" data-nnv-href="${esc(targetHref)}" title="Khám phá ${esc(canonical)} trên trang chủ">${match}</span>`;
+          }
+          return `<a class="nnv-prov-trigger" href="${esc(targetHref)}" title="Khám phá ${esc(canonical)} trên trang chủ">${match}</a>`;
+        });
+        const frag = document.createDocumentFragment();
+        while (spanWrap.firstChild) frag.appendChild(spanWrap.firstChild);
+        textNode.parentNode.replaceChild(frag, textNode);
       });
     });
 
-    document.addEventListener('click', event => {
-      const spanLink = event.target.closest('span[data-nnv-href]');
-      if (!spanLink) return;
-      event.preventDefault();
-      event.stopPropagation();
-      window.location.href = spanLink.dataset.nnvHref;
-    });
+    if (!window.__nnvProvListenersBound) {
+      window.__nnvProvListenersBound = true;
+      document.addEventListener('click', event => {
+        const spanLink = event.target.closest('span[data-nnv-href]');
+        if (!spanLink) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.location.href = spanLink.dataset.nnvHref;
+      });
 
-    document.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      const spanLink = event.target.closest('span[data-nnv-href]');
-      if (!spanLink) return;
-      event.preventDefault();
-      event.stopPropagation();
-      window.location.href = spanLink.dataset.nnvHref;
-    });
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const spanLink = event.target.closest('span[data-nnv-href]');
+        if (!spanLink) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.location.href = spanLink.dataset.nnvHref;
+      });
+    }
   }
 
   function start() {

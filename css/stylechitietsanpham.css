@@ -2308,6 +2308,20 @@ body {
     font-size: 14px;
 }
 
+.product-fact-artist-link {
+    display: inline-block;
+    color: #241e1a;
+    font-weight: 600;
+    border-bottom: 1px dashed rgba(154, 101, 40, 0.55);
+    padding-bottom: 1px;
+    transition: color .18s ease, border-color .18s ease;
+}
+
+.product-fact-artist-link:hover {
+    color: #9a6528;
+    border-bottom-color: #9a6528;
+}
+
 /* Hàng nút bo tròn hiện đại đồng bộ trang Nghệ nhân */
 .product-editorial-main .product-actions {
     display: flex;

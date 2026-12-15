@@ -316,6 +316,30 @@
                 <!-- CỘT TRÁI: TÊN TỈNH CỠ ĐẠI + KHUNG KÍNH MỜ 3 DÒNG CUỘN MƯỢT -->
                 <div class="vn-dest-left">
                     <div class="vn-dest-header">
+                        <div class="vn-dest-picker">
+                            <span class="vn-dest-picker-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"></path>
+                                    <circle cx="12" cy="10" r="2.3"></circle>
+                                </svg>
+                            </span>
+                            <label class="visually-hidden" for="vn-dest-select">Chọn tỉnh, thành phố muốn khám phá</label>
+                            <select class="vn-dest-select" id="vn-dest-select" aria-label="Chọn tỉnh, thành phố muốn khám phá">
+                                <option value="Hà Nội" selected>Hà Nội</option>
+                                <option value="Hà Giang">Hà Giang</option>
+                                <option value="Bắc Ninh">Bắc Ninh</option>
+                                <option value="Huế">Huế</option>
+                                <option value="Đà Nẵng">Đà Nẵng</option>
+                                <option value="Khánh Hòa">Khánh Hòa</option>
+                                <option value="An Giang">An Giang</option>
+                                <option value="Vĩnh Long">Vĩnh Long</option>
+                            </select>
+                            <span class="vn-dest-picker-caret" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m6 9 6 6 6-6"></path>
+                                </svg>
+                            </span>
+                        </div>
                         <h2 class="vn-dest-title" id="vn-dest-title">HÀ NỘI</h2>
                         <p class="vn-dest-fact" id="vn-dest-fact">Cái nôi của hơn 1.350 làng nghề truyền thống, nơi nghệ nhân Phùng Xá dệt nên những sợi tơ sen quý hiếm đầu tiên của Việt Nam và làng cổ Đường Lâm giữ trọn hồn sơn mài thuần Việt.</p>
                     </div>
@@ -597,6 +621,51 @@
 >
     ↑
 </button>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const select = document.getElementById('vn-dest-select');
+    const rail = document.getElementById('vn-dest-rail');
+    const titleEl = document.getElementById('vn-dest-title');
+    if (!select || !rail) return;
+
+    const norm = v => String(v || '').normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
+
+    const syncSelectFromActive = () => {
+        const activeCard = rail.querySelector('.vn-dest-card.is-active, .vn-dest-card[aria-selected="true"]');
+        const targetProv = (activeCard && activeCard.dataset.province) || (titleEl && titleEl.textContent) || '';
+        const normTarget = norm(targetProv);
+        if (!normTarget) return;
+        const matchOpt = Array.from(select.options).find(opt => norm(opt.value) === normTarget);
+        if (matchOpt && select.value !== matchOpt.value) {
+            select.value = matchOpt.value;
+        }
+    };
+
+    select.addEventListener('change', () => {
+        const target = norm(select.value);
+        const card = Array.from(rail.querySelectorAll('.vn-dest-card[data-province]'))
+            .find(btn => norm(btn.dataset.province) === target);
+        if (card) card.click();
+    });
+
+    rail.addEventListener('click', () => {
+        requestAnimationFrame(syncSelectFromActive);
+    });
+
+    if (titleEl && 'MutationObserver' in window) {
+        new MutationObserver(syncSelectFromActive).observe(titleEl, {
+            childList: true,
+            characterData: true,
+            subtree: true
+        });
+    }
+
+    syncSelectFromActive();
+});
+</script>
 
 </body>
 </html>

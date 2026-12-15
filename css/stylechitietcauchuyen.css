@@ -446,6 +446,19 @@ button { cursor: pointer; }
     flex: 0 0 6px;
 }
 
+.article-meta-artist {
+    color: #241e1a;
+    font-weight: 600;
+    border-bottom: 1px dashed rgba(154, 101, 40, 0.55);
+    padding-bottom: 1px;
+    transition: color .18s ease, border-color .18s ease;
+}
+
+.article-meta-artist:hover {
+    color: #9a6528;
+    border-bottom-color: #9a6528;
+}
+
 .article-lead {
     margin: 0 !important;
     color: #1f1915;

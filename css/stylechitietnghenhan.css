@@ -449,6 +449,14 @@ button { font: inherit; cursor: pointer; }
     text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
 }
 
+.artist-hero-kicker .nnv-craft-trigger:hover,
+.artist-hero-kicker .nnv-craft-trigger:focus-visible,
+.artist-hero-kicker .nnv-prov-trigger:hover,
+.artist-hero-kicker .nnv-prov-trigger:focus-visible {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
 .artist-hero-title {
     max-width: 860px;
     margin: 0;

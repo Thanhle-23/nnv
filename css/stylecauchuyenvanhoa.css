@@ -1021,6 +1021,19 @@ button { cursor: pointer; }
     font-weight: 500;
 }
 
+.story-artist-link {
+    display: inline-block;
+    color: inherit;
+    border-bottom: 1px dashed rgba(154, 101, 40, 0.5);
+    padding-bottom: 1px;
+    transition: color .18s ease, border-color .18s ease;
+}
+
+.story-artist-link:hover {
+    color: #9a6528;
+    border-bottom-color: #9a6528;
+}
+
 /* Hộp Trích dẫn tâm huyết từ nghệ nhân */
 .story-quote-widget {
     margin-top: 26px;

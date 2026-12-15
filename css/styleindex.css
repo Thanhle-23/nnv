@@ -1987,11 +1987,13 @@ input {
 
 /* CỘT TRÁI: TÊN TỈNH LÊN CAO + THÔNG TIN LÀNG NGHỀ + KHUNG KÍNH MỜ LIỀN MẠCH KHÔNG BỊ KHOẢNG TRỐNG THỪA */
 .vn-dest-left {
+  position: relative;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: clamp(10px, 2vh, 28px) 0;
+  padding: clamp(64px, 8vh, 88px) 0 clamp(10px, 2vh, 24px);
   gap: clamp(14px, 2.2vh, 24px);
   min-width: 0;
 }
@@ -1999,6 +2001,73 @@ input {
 .vn-dest-header {
   width: 100%;
   max-width: 620px;
+}
+
+.vn-dest-picker {
+  position: absolute;
+  top: clamp(10px, 2vh, 24px);
+  left: 0;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.46);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 10px 28px rgba(10, 8, 6, 0.16);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.vn-dest-picker:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.vn-dest-picker-icon {
+  position: absolute;
+  left: 15px;
+  display: inline-flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.92);
+  pointer-events: none;
+}
+
+.vn-dest-select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 42px;
+  min-width: 204px;
+  padding: 0 38px 0 39px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font: 600 13.5px/1 "DM Sans", Arial, sans-serif;
+  letter-spacing: 0.2px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  outline: none;
+}
+
+.vn-dest-select:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+.vn-dest-select option {
+  background: #221a14;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.vn-dest-picker-caret {
+  position: absolute;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.92);
+  pointer-events: none;
 }
 
 /* Cỡ chữ co giãn thông minh theo cả chiều rộng lẫn chiều cao cửa sổ để không bao giờ đẩy lố khung dưới */
@@ -2268,6 +2337,13 @@ input {
     height: auto;
     padding: 0;
     max-width: none;
+  }
+
+  .vn-dest-picker {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin-bottom: 18px;
   }
 
   .vn-dest-rail {
