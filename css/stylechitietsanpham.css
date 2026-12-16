@@ -2835,6 +2835,15 @@ body {
 }
 
 @media (max-width: 1020px) {
+    .product-editorial-main .product-middle-row {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .product-editorial-main .product-info-col {
+        position: static;
+    }
+
     .product-editorial-main .product-care-card + .product-care-card {
         padding-left: 0;
         padding-top: 28px;
@@ -2853,7 +2862,35 @@ body {
 
 @media (max-width: 760px) {
     .product-editorial-main {
-        padding: 34px 0 72px;
+        padding: 32px 0 72px;
+    }
+
+    .product-editorial-main .product-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .product-editorial-main .product-favorite-slot {
+        width: 100%;
+        display: flex;
+    }
+
+    .product-editorial-main .product-action-button,
+    .product-editorial-main .product-favorite-button,
+    .product-editorial-main .product-share-btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 12.5px;
+        line-height: 1.25;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .product-editorial-main .product-favorite-button .favorite-button-text {
+        font-size: 12.5px;
     }
 
     .product-collage {

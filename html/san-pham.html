@@ -27,7 +27,7 @@
 <header class="site-header" id="top">
 <div class="container header-inner">
 
-<a class="brand" href="./index.html" aria-label="Nghệ nhân Việt - Trang chủ">
+<a class="brand" href="../index.html" aria-label="Nghệ nhân Việt - Trang chủ">
 <img class="brand-mark-image" src="../images/logo-nghe-nhan.jpg" alt="" aria-hidden="true">
 <span class="brand-copy">
 <strong>Nghệ nhân Việt</strong>
@@ -74,7 +74,7 @@
 class="floating-back"
 type="button"
 aria-label="Quay lại trang trước"
-onclick="if (history.length > 1) { history.back(); } else { window.location.href='./index.html'; }"
+onclick="if (history.length > 1) { history.back(); } else { window.location.href='../index.html'; }"
 >
 <span aria-hidden="true">←</span>
 </button>
@@ -106,26 +106,26 @@ alt="Không gian sản phẩm và nghề truyền thống"
 </section>
 
 <!-- =====================================================
-     DẢI PHÂN CÁCH
-====================================================== -->
-<div class="collection-rule" aria-hidden="true">
-<div class="container collection-rule-inner">
-<span>01</span>
-<i></i>
-</div>
-</div>
-
-<!-- =====================================================
-     GALLERY SẢN PHẨM
+     GALLERY SẢN PHẨM + BỘ LỌC VÙNG MIỀN
 ====================================================== -->
 <section class="product-gallery" aria-labelledby="product-page-title">
 <div class="container">
 
-<div class="gallery-heading">
-</div>
+<!-- Dải tab lọc vùng miền đồng bộ với trang Nghệ nhân -->
+<nav
+class="product-craft-tabs"
+id="product-craft-tabs"
+aria-label="Lọc sản phẩm theo vùng miền"
+>
+<button type="button" class="product-craft-tab is-active" data-region-value="">Tất cả</button>
+</nav>
 
 <!-- content-pages.js render products tại đây -->
 <div class="content-grid product-editorial-grid" id="product-grid"></div>
+
+<p class="empty-state" id="product-empty" role="status" hidden>
+Không tìm thấy sản phẩm phù hợp.
+</p>
 </div>
 </section>
 
@@ -135,7 +135,7 @@ alt="Không gian sản phẩm và nghề truyền thống"
 <div class="container footer-main">
 
 <div class="footer-brand">
-<a class="brand brand-light" href="./index.html">
+<a class="brand brand-light" href="../index.html">
 <img class="brand-mark-image" src="../images/logo-nghe-nhan.jpg" alt="" aria-hidden="true">
 <span class="brand-copy">
 <strong>Nghệ nhân Việt</strong>
@@ -159,12 +159,12 @@ alt="Không gian sản phẩm và nghề truyền thống"
 <h3>Thông tin</h3>
 <a href="./trai-nghiem.html">Địa điểm trải nghiệm</a>
 <a href="./thong-tin-chi-tiet.html">Thông tin chi tiết</a>
-<a href="./index.html#about">Giới thiệu</a>
+<a href="../index.html#about">Giới thiệu</a>
 </div>
 
 <div class="footer-column footer-contact">
 <h3>Kết nối</h3>
-<a href="mailto:hello@nepviet.example">hello@nepviet.example</a>
+<a href="mailto:hello@nghenhanviet.example">hello@nghenhanviet.example</a>
 <span>Đại học Trà Vinh</span>
 <span>Trà Vinh, Việt Nam</span>
 </div>

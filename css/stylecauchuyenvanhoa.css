@@ -1634,6 +1634,18 @@ body,
 }
 
 @media (max-width: 1020px) {
+    .story-newspaper-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .story-col-more {
+        padding-left: 0;
+        padding-top: 28px;
+        border-left: 0;
+        border-top: 1px solid #ece7df;
+    }
+
     .story-sub-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1648,8 +1660,23 @@ body,
         gap: 6px 16px;
     }
 
+    .story-newspaper-layout {
+        gap: 28px;
+    }
+
+    .story-hero-image {
+        padding: 6px;
+        margin-bottom: 14px;
+    }
+
+    .story-sub-tier {
+        margin-top: 36px;
+        padding-top: 28px;
+    }
+
     .story-sub-grid {
         grid-template-columns: 1fr;
+        gap: 24px;
     }
 
     .story-quote-banner {
@@ -1658,5 +1685,17 @@ body,
 
     .quote-banner-inner {
         padding: 52px 0 48px;
+    }
+}
+
+@media (max-width: 540px) {
+    .story-more-item {
+        grid-template-columns: 104px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .story-more-thumb {
+        width: 104px;
+        height: 74px;
     }
 }

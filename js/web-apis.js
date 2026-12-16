@@ -23,53 +23,72 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 10px;
-        padding: 12px 16px;
-        margin: 16px 0 22px;
-        background: #fbf7f0;
-        border: 1px solid #e6dccb;
-        border-radius: 12px;
+        gap: 8px 10px;
+        padding: 0 0 14px;
+        margin: 0 0 24px;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid #ece7df;
+        border-radius: 0;
         font-family: inherit;
       }
       .nnv-api-btn {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 8px 14px;
+        padding: 6px 13px;
         border-radius: 999px;
-        border: 1px solid #d5c7b2;
+        border: 1px solid #ddd6cc;
         background: #ffffff;
-        color: #221a14;
-        font-size: 13.5px;
+        color: #1f1915;
+        font-size: 12.5px;
         font-weight: 600;
+        line-height: 1.3;
         cursor: pointer;
-        transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+        transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      }
+      .nnv-api-btn[hidden] {
+        display: none !important;
       }
       .nnv-api-btn:hover {
-        background: #f4ebde;
-        border-color: #9a6528;
+        background: #faf8f4;
+        border-color: #1f1915;
       }
       .nnv-api-btn.is-primary {
-        background: #221a14;
+        background: #1f1915;
         color: #ffffff;
-        border-color: #221a14;
+        border-color: #1f1915;
       }
       .nnv-api-btn.is-primary:hover {
-        background: #3a2d23;
+        background: #a12228;
+        border-color: #a12228;
       }
       .nnv-api-select {
-        padding: 7px 10px;
+        padding: 6px 10px;
         border-radius: 999px;
-        border: 1px solid #d5c7b2;
+        border: 1px solid #ddd6cc;
         background: #ffffff;
-        color: #221a14;
-        font-size: 13px;
+        color: #4f463f;
+        font-size: 12.5px;
+        line-height: 1.3;
         cursor: pointer;
       }
       .nnv-api-status {
-        font-size: 13px;
-        color: #6b5d4f;
+        font-size: 12px;
+        color: #8c8277;
         margin-left: auto;
+      }
+      @media (max-width: 540px) {
+        .nnv-api-bar {
+          gap: 8px;
+          padding-bottom: 12px;
+          margin-bottom: 18px;
+        }
+        .nnv-api-status {
+          margin-left: 0;
+          width: 100%;
+          font-size: 11.5px;
+        }
       }
       .exp-card-top-meta {
         flex-wrap: wrap;
@@ -205,10 +224,15 @@
       if (!paragraphs.length || document.getElementById('nnv-audio-guide')) return;
 
       const supportsSpeech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+      const hasNativeShareBtn = Boolean(
+        document.querySelector('#artist-share-btn, #product-share-btn, #experience-share-btn')
+      );
+      if (!supportsSpeech && hasNativeShareBtn) return;
+
       const bar = document.createElement('div');
       bar.id = 'nnv-audio-guide';
       bar.className = 'nnv-api-bar';
-      bar.setAttribute('aria-label', 'Công cụ thuyết minh và chia sẻ');
+      bar.setAttribute('aria-label', hasNativeShareBtn ? 'Công cụ thuyết minh' : 'Công cụ thuyết minh và chia sẻ');
 
       bar.innerHTML = `
         ${supportsSpeech ? `
@@ -220,7 +244,7 @@
             <option value="1.2">1.2x (Nhanh)</option>
           </select>
         ` : ''}
-        <button type="button" class="nnv-api-btn" id="nnv-page-share">Chia sẻ trang</button>
+        ${!hasNativeShareBtn ? '<button type="button" class="nnv-api-btn" id="nnv-page-share">Chia sẻ trang</button>' : ''}
         <span class="nnv-api-status" id="nnv-tts-status">${supportsSpeech ? `Audio Guide • ${paragraphs.length} đoạn` : 'Chia sẻ nhanh'}</span>
       `;
 

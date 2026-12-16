@@ -2331,6 +2331,14 @@ body {
 }
 
 @media (max-width: 1020px) {
+    .artist-editorial-main .detail-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "content"
+            "side";
+        gap: 28px;
+    }
+
     .editorial-collage {
         grid-template-columns: 1fr;
     }
@@ -2362,7 +2370,35 @@ body {
 
 @media (max-width: 760px) {
     .artist-editorial-main {
-        padding: 36px 0 72px;
+        padding: 32px 0 72px;
+    }
+
+    .artist-editorial-main .detail-content h2 {
+        font-size: clamp(26px, 7vw, 34px);
+        margin-bottom: 16px;
+    }
+
+    .artist-editorial-main .artist-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .artist-editorial-main .artist-actions .button,
+    .artist-editorial-main .artist-actions .artist-share-btn,
+    .artist-editorial-main .artist-actions .artist-favorite-button {
+        width: 100%;
+        min-height: 42px;
+        padding: 8px 12px;
+        font-size: 12.5px;
+        line-height: 1.25;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .artist-editorial-main .artist-favorite-button .favorite-button-text {
+        font-size: 12.5px;
     }
 
     .editorial-skills-grid {

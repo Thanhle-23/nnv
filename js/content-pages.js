@@ -136,41 +136,61 @@
     });
   }
 
+  const REGION_TABS = [
+    { value: '', label: 'Tất cả' },
+    { value: 'bac-bo', label: 'Bắc Bộ' },
+    { value: 'trung-bo', label: 'Trung Bộ' },
+    { value: 'nam-bo', label: 'Nam Bộ' }
+  ];
+
+  const REGION_PROVINCES = {
+    'bac-bo': [
+      'ha noi', 'ha giang', 'bac ninh', 'cao bang', 'bac kan', 'tuyen quang', 'lao cai',
+      'dien bien', 'lai chau', 'son la', 'yen bai', 'hoa binh', 'thai nguyen', 'lang son',
+      'quang ninh', 'bac giang', 'phu tho', 'vinh phuc', 'hai duong', 'hai phong',
+      'hung yen', 'thai binh', 'ha nam', 'nam dinh', 'ninh binh'
+    ],
+    'trung-bo': [
+      'thanh hoa', 'nghe an', 'ha tinh', 'quang binh', 'quang tri', 'hue', 'thua thien hue',
+      'da nang', 'quang nam', 'quang ngai', 'binh dinh', 'phu yen', 'khanh hoa', 'ninh thuan',
+      'binh thuan', 'kon tum', 'gia lai', 'dak lak', 'dak nong', 'lam dong'
+    ],
+    'nam-bo': [
+      'binh phuoc', 'tay ninh', 'binh duong', 'dong nai', 'ba ria', 'vung tau', 'ho chi minh',
+      'tp hcm', 'long an', 'tien giang', 'ben tre', 'tra vinh', 'vinh long', 'dong thap',
+      'an giang', 'kien giang', 'can tho', 'hau giang', 'soc trang', 'bac lieu', 'ca mau'
+    ]
+  };
+
+  function resolveVietnamRegion(province, place) {
+    const hay = normalize(`${province || ''} ${place || ''}`);
+    for (const [regionKey, list] of Object.entries(REGION_PROVINCES)) {
+      if (list.some(p => hay.includes(p))) return regionKey;
+    }
+    return '';
+  }
+
   function setupArtistFilters(grid) {
     const empty = document.getElementById('artist-empty');
     const tabsBar = document.getElementById('artist-craft-tabs');
 
-    // Chế độ mới: Dải tab ngang hiển thị đầy đủ các ngành nghề (giống trang Câu chuyện)
+    // Chế độ mới: Dải tab ngang lọc theo 3 vùng văn hóa (Bắc Bộ, Trung Bộ, Nam Bộ)
     if (tabsBar) {
-      const uniqueCrafts = [...new Set(data.artists.map(a => a.craft).filter(Boolean))];
-      let activeCraft = '';
+      let activeRegion = '';
+      tabsBar.setAttribute('aria-label', 'Lọc nghệ nhân theo vùng miền');
+      tabsBar.innerHTML = REGION_TABS
+        .map(tab => `<button type="button" class="artist-craft-tab${tab.value === '' ? ' is-active' : ''}" data-region-value="${tab.value}">${tab.label}</button>`)
+        .join('');
 
-      const shortCraftLabel = raw => {
-        const key = normalize(raw);
-        if (key.includes('to sen')) return 'Dệt tơ sen';
-        if (key.includes('son mai')) return 'Sơn mài';
-        if (key.includes('dong ho')) return 'Tranh Đông Hồ';
-        if (key.includes('moc') || key.includes('cham khac')) return 'Mộc chạm khắc';
-        if (key.includes('hoa giay')) return 'Hoa giấy';
-        if (key.includes('cham bac')) return 'Chạm bạc';
-        if (key.includes('tho cam')) return 'Thổ cẩm Chăm';
-        if (key.includes('mat na') || key.includes('mao')) return 'Mặt nạ Khmer';
-        if (key.includes('lanh')) return 'Dệt lanh';
-        return raw;
-      };
+      grid.querySelectorAll('.artist-list-card').forEach(el => {
+        el.dataset.region = resolveVietnamRegion(el.dataset.province, el.dataset.place);
+      });
 
-      tabsBar.innerHTML =
-        '<button type="button" class="artist-craft-tab is-active" data-craft-value="">Tất cả</button>' +
-        uniqueCrafts
-          .map(c => `<button type="button" class="artist-craft-tab" data-craft-value="${esc(c)}" title="${esc(c)}">${esc(shortCraftLabel(c))}</button>`)
-          .join('');
-
-      const applyCraftTab = () => {
-        const target = normalize(activeCraft);
+      const applyRegionTab = () => {
         let count = 0;
 
         grid.querySelectorAll('.artist-list-card').forEach(el => {
-          const matches = !target || normalize(el.dataset.craft) === target;
+          const matches = !activeRegion || el.dataset.region === activeRegion;
           el.hidden = !matches;
           el.style.display = matches ? '' : 'none';
           if (matches) count += 1;
@@ -184,14 +204,14 @@
       tabsBar.addEventListener('click', event => {
         const btn = event.target.closest('.artist-craft-tab');
         if (!btn) return;
-        activeCraft = btn.dataset.craftValue || '';
+        activeRegion = btn.dataset.regionValue || '';
         tabsBar.querySelectorAll('.artist-craft-tab').forEach(b => {
           b.classList.toggle('is-active', b === btn);
         });
-        applyCraftTab();
+        applyRegionTab();
       });
 
-      applyCraftTab();
+      applyRegionTab();
       return;
     }
 
@@ -287,78 +307,65 @@
       grid.querySelectorAll('.product-list-card').forEach((el, i) => {
         const p = data.products[i];
         if (!p) return;
+        const linkedArtist = p.artistId ? findById('artists', p.artistId) : null;
+        const province = p.province || (linkedArtist ? linkedArtist.province : '');
+        el.dataset.productId = String(p.id);
         el.dataset.name = p.name;
         el.dataset.craft = p.craft;
         el.dataset.place = p.place;
+        el.dataset.province = province;
+        el.dataset.region = resolveVietnamRegion(province, p.place);
       });
 
-      const tabsBar = document.getElementById('product-craft-tabs');
+      let tabsBar = document.getElementById('product-craft-tabs');
+      if (!tabsBar && grid.parentNode) {
+        tabsBar = document.createElement('nav');
+        tabsBar.className = 'product-craft-tabs';
+        tabsBar.id = 'product-craft-tabs';
+        grid.parentNode.insertBefore(tabsBar, grid);
+      }
+
       const empty = document.getElementById('product-empty');
       if (tabsBar) {
         const CRAFT_GROUP_MAP = {
-          'det-tho-cam': { label: 'Dệt lụa & Thổ cẩm', ids: [1, 7, 9] },
-          'moc-son-mai': { label: 'Mộc & Sơn mài', ids: [2, 4] },
-          'tranh-hoa-giay': { label: 'Tranh & Hoa giấy', ids: [3, 5] },
-          'cham-bac-mat-na': { label: 'Chạm bạc & Mặt nạ', ids: [6, 8] }
+          'det-tho-cam': { ids: [1, 7, 9] },
+          'moc-son-mai': { ids: [2, 4] },
+          'tranh-hoa-giay': { ids: [3, 5] },
+          'cham-bac-mat-na': { ids: [6, 8] }
         };
 
-        grid.querySelectorAll('.product-list-card').forEach((el, i) => {
-          const p = data.products[i];
-          if (p) el.dataset.productId = String(p.id);
-        });
-
-        const uniqueCrafts = [...new Set(data.products.map(p => p.craft).filter(Boolean))];
         const urlParams = new URLSearchParams(window.location.search);
+        const initialRegion = (urlParams.get('region') || '').trim();
+        const validRegions = new Set(REGION_TABS.map(t => t.value));
+        let activeRegion = validRegions.has(initialRegion) ? initialRegion : '';
         const initialGroup = (urlParams.get('group') || '').trim();
-        let activeGroup = CRAFT_GROUP_MAP[initialGroup] ? initialGroup : '';
-        let activeCraft = activeGroup ? '' : (urlParams.get('craft') || '').trim();
+        let activeGroup = !activeRegion && CRAFT_GROUP_MAP[initialGroup] ? initialGroup : '';
+        let activeCraft = !activeRegion && !activeGroup ? (urlParams.get('craft') || '').trim() : '';
 
-        const shortCraftLabel = raw => {
-          const key = normalize(raw);
-          if (key.includes('to sen')) return 'Dệt tơ sen';
-          if (key.includes('son mai')) return 'Sơn mài';
-          if (key.includes('dong ho') || key.includes('tranh dan gian')) return 'Tranh Đông Hồ';
-          if (key.includes('moc') || key.includes('cham khac')) return 'Mộc chạm khắc';
-          if (key.includes('hoa giay')) return 'Hoa giấy';
-          if (key.includes('cham bac')) return 'Chạm bạc';
-          if (key.includes('tho cam')) return 'Thổ cẩm Chăm';
-          if (key.includes('mat na') || key.includes('mao')) return 'Mặt nạ Khmer';
-          if (key.includes('lanh')) return 'Dệt lanh';
-          return raw;
-        };
-
-        const groupTabHtml = Object.entries(CRAFT_GROUP_MAP)
-          .map(([gid, g]) => `<button type="button" class="product-craft-tab" data-group-value="${esc(gid)}">${esc(g.label)}</button>`)
+        tabsBar.setAttribute('aria-label', 'Lọc sản phẩm theo vùng miền');
+        tabsBar.innerHTML = REGION_TABS
+          .map(tab => `<button type="button" class="product-craft-tab${tab.value === activeRegion && !activeGroup && !activeCraft ? ' is-active' : ''}" data-region-value="${tab.value}">${tab.label}</button>`)
           .join('');
-
-        tabsBar.innerHTML =
-          '<button type="button" class="product-craft-tab" data-craft-value="">Tất cả</button>' +
-          groupTabHtml +
-          uniqueCrafts
-            .map(c => `<button type="button" class="product-craft-tab" data-craft-value="${esc(c)}">${esc(shortCraftLabel(c))}</button>`)
-            .join('');
 
         const syncActiveTabVisual = () => {
           tabsBar.querySelectorAll('.product-craft-tab').forEach(tab => {
-            const isMatch = activeGroup
-              ? tab.dataset.groupValue === activeGroup
-              : activeCraft
-              ? normalize(tab.dataset.craftValue) === normalize(activeCraft)
-              : !tab.dataset.groupValue && !tab.dataset.craftValue;
+            const isMatch = !activeGroup && !activeCraft && (tab.dataset.regionValue || '') === activeRegion;
             tab.classList.toggle('is-active', isMatch);
           });
         };
 
         const applyProductTabFilter = () => {
-          const target = normalize(activeCraft);
+          const targetCraft = normalize(activeCraft);
           const groupCfg = activeGroup ? CRAFT_GROUP_MAP[activeGroup] : null;
           let count = 0;
-          grid.classList.toggle('is-filtered', Boolean(target || groupCfg));
+          grid.classList.toggle('is-filtered', Boolean(activeRegion || targetCraft || groupCfg));
           grid.querySelectorAll('.product-list-card').forEach(el => {
             const pid = Number(el.dataset.productId || 0);
             const matches = groupCfg
               ? groupCfg.ids.includes(pid)
-              : !target || normalize(el.dataset.craft) === target;
+              : targetCraft
+              ? normalize(el.dataset.craft) === targetCraft
+              : !activeRegion || el.dataset.region === activeRegion;
             el.hidden = !matches;
             el.style.display = matches ? '' : 'none';
             if (matches) count += 1;
@@ -370,13 +377,9 @@
         tabsBar.addEventListener('click', event => {
           const btn = event.target.closest('.product-craft-tab');
           if (!btn) return;
-          if (btn.dataset.groupValue) {
-            activeGroup = btn.dataset.groupValue;
-            activeCraft = '';
-          } else {
-            activeGroup = '';
-            activeCraft = btn.dataset.craftValue || '';
-          }
+          activeRegion = btn.dataset.regionValue || '';
+          activeGroup = '';
+          activeCraft = '';
           applyProductTabFilter();
         });
 
@@ -880,11 +883,27 @@
       </div>
     `;
 
-        // Nút Chia sẻ hồ sơ
+        // Nút Chia sẻ hồ sơ (dùng Web Share API giống thanh công cụ, dự phòng sao chép liên kết)
     const shareBtn = side.querySelector('#artist-share-btn');
     if (shareBtn) {
       shareBtn.addEventListener('click', async () => {
+        if (window.NNVWebAPIs && typeof window.NNVWebAPIs.shareCurrentPage === 'function') {
+          await window.NNVWebAPIs.shareCurrentPage();
+          return;
+        }
         const shareUrl = window.location.href;
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: document.title || 'Nghệ nhân Việt — Di sản & làng nghề',
+              text: `${artist.name} — ${artist.craft}`,
+              url: shareUrl
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
         try {
           await navigator.clipboard.writeText(shareUrl);
         } catch (err) {
