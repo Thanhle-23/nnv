@@ -361,7 +361,7 @@
                                     </div>
                                     <div class="profile-avatar-label">
                                         <strong>Ảnh hồ sơ</strong>
-                                        <span>Định dạng JPG, PNG. Tự động lưu trên trình duyệt của bạn.</span>
+                                        <span>Định dạng JPG, PNG.</span>
                                     </div>
                                 </div>
 
@@ -754,20 +754,6 @@
 
                         </div>
 
-                        <div class="settings-data-box">
-                            <div class="settings-data-info">
-                                <h3>Quản lý dữ liệu cá nhân</h3>
-                                <p>Hồ sơ, bộ sưu tập và lịch sử đăng ký được lưu trên trình duyệt này. Bạn có thể tải bản sao lưu hoặc xóa sạch dữ liệu du khách bất cứ lúc nào.</p>
-                            </div>
-                            <div class="settings-data-actions">
-                                <button type="button" class="profile-edit-btn" id="btn-export-tourist-data">
-                                    Sao lưu dữ liệu (.json)
-                                </button>
-                                <button type="button" class="remove-booking" id="btn-reset-tourist-data">
-                                    Xóa dữ liệu du khách
-                                </button>
-                            </div>
-                        </div>
                         <p class="profile-save-status" id="settings-save-status" aria-live="polite" style="margin-top: 12px;"></p>
                     </div>
                 </section>
@@ -1588,12 +1574,6 @@
                     </div>
                 </div>
 
-                <!-- CHỌN HỒ SƠ NGHỆ NHÂN (CHỈ HIỆN KHI CHỌN VAI TRÒ NGHỆ NHÂN) -->
-                <label id="login-artisan-picker-wrap" hidden>
-                    <span>Chọn hồ sơ Nghệ nhân của bạn:</span>
-                    <select name="artistId" id="login-artist-select" class="auth-select"></select>
-                </label>
-
                 <label>
                     <span>Email</span>
                     <input type="email" name="email" id="login-email-input" placeholder="vidu@email.com" required>
@@ -1623,26 +1603,6 @@
             <h2>Đăng ký</h2>
 
             <form class="auth-form" id="demo-register-form">
-                <!-- CHỌN VAI TRÒ ĐĂNG KÝ -->
-                <div class="auth-role-field">
-                    <span>Loại tài khoản đăng ký:</span>
-                    <div class="auth-role-tabs" role="radiogroup" aria-label="Chọn vai trò đăng ký">
-                        <label class="auth-role-option is-selected">
-                            <input type="radio" name="role" value="tourist" checked>
-                            <span>🧳 Du khách</span>
-                        </label>
-                        <label class="auth-role-option">
-                            <input type="radio" name="role" value="artisan">
-                            <span>🏺 Nghệ nhân</span>
-                        </label>
-                    </div>
-                </div>
-
-                <label id="register-artisan-picker-wrap" hidden>
-                    <span>Gắn với cơ sở Nghệ nhân:</span>
-                    <select name="artistId" id="register-artist-select" class="auth-select"></select>
-                </label>
-
                 <label>
                     <span>Họ và tên</span>
                     <input type="text" name="name" placeholder="Nhập họ và tên" required>

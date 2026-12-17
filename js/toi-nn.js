@@ -10,16 +10,6 @@
 
   ToiApp.registerArtisan(function initArtisan() {
     const {
-      KEYS: {
-        ORDER_KEY,
-        BOOKING_KEY,
-        WORKSHOP_KEY,
-        ARTISAN_PROFILE_KEY,
-        ARTISAN_PRODUCT_KEY,
-        ARTISAN_EXP_KEY,
-        REPLY_KEY,
-        MODERATION_KEY
-      },
       DEFAULT_PRODUCT_PRICES,
       DEFAULT_EXP_PRICES,
       artists,
@@ -34,18 +24,168 @@
       },
       escapeHtml,
       readSession,
-      readJson,
-      writeJson,
-      pushAdminLog,
       applyArtisanOverridesToData,
       getActiveArtisan,
-      isBookingOfArtist,
-      isOrderOfArtist,
-      resolveBookingArtist,
-      resolveOrderArtist,
-      refreshRoleSelectCounts,
-      refreshActiveRoleDashboard
+      refreshRoleSelectCounts
     } = ToiApp;
+
+
+
+    // Dữ liệu mẫu tĩnh cho không gian Nghệ nhân (không đọc/ghi localStorage)
+    function getSampleWorkshopSettings(artist) {
+      return {
+        openStatus: 'Đang mở cửa đón khách',
+        openHours: '08:00 – 17:00 (Thứ 2 – Chủ nhật)',
+        maxGuests: 'Tối đa 15 khách / lượt',
+        visitorNote:
+          artist.experience ||
+          `Xưởng của nghệ nhân ${artist.name} tại ${artist.place} đón du khách tham quan và tìm hiểu quy trình làm nghề.`
+      };
+    }
+
+    function getSampleOrders(artist, myProduct) {
+      const prodId = myProduct ? myProduct.id : artist.id;
+      const prodName = myProduct ? myProduct.name : `Sản phẩm thủ công ${artist.craft}`;
+      const prodShort = myProduct ? myProduct.shortName || myProduct.name : prodName;
+      return [
+        {
+          orderId: `DEMO-ORD-${artist.id}-01`,
+          productId: prodId,
+          name: prodName,
+          shortName: prodShort,
+          craft: artist.craft,
+          place: artist.place,
+          customerName: 'Trần Minh Anh',
+          phone: '0912 345 678',
+          email: 'minhanh.tran@example.com',
+          quantity: 2,
+          address: 'Quận 1, TP. Hồ Chí Minh',
+          requestType: 'Đặt làm quà tặng lưu niệm',
+          contactChannel: 'Zalo / Điện thoại',
+          note: 'Nhờ nghệ nhân tư vấn thêm về hộp đóng gói quà tặng văn hóa.',
+          status: 'pending',
+          statusLabel: 'Chờ xác nhận',
+          artisanNote: ''
+        },
+        {
+          orderId: `DEMO-ORD-${artist.id}-02`,
+          productId: prodId,
+          name: prodName,
+          shortName: prodShort,
+          craft: artist.craft,
+          place: artist.place,
+          customerName: 'Nguyễn Quốc Bảo',
+          phone: '0987 654 321',
+          email: 'quocbao.ng@example.com',
+          quantity: 1,
+          address: 'Quận Cầu Giấy, Hà Nội',
+          requestType: 'Sưu tầm trưng bày',
+          contactChannel: 'Điện thoại',
+          note: 'Muốn xem thêm ảnh hoàn thiện trước khi gửi hàng.',
+          status: 'confirmed',
+          statusLabel: 'Nghệ nhân đã xác nhận',
+          artisanNote: 'Xưởng đã xác nhận đơn, dự kiến hoàn thiện và gửi trong 5 ngày.'
+        },
+        {
+          orderId: `DEMO-ORD-${artist.id}-03`,
+          productId: prodId,
+          name: prodName,
+          shortName: prodShort,
+          craft: artist.craft,
+          place: artist.place,
+          customerName: 'Lê Thảo Vy',
+          phone: '0934 567 890',
+          email: 'thaovy.le@example.com',
+          quantity: 3,
+          address: 'Quận Hải Châu, Đà Nẵng',
+          requestType: 'Đặt theo yêu cầu riêng',
+          contactChannel: 'Email / Zalo',
+          note: 'Đặt cho chương trình giao lưu văn hóa cuối tháng.',
+          status: 'crafting',
+          statusLabel: 'Đang chế tác & đóng gói',
+          artisanNote: 'Đang hoàn thiện công đoạn thủ công cuối cùng tại xưởng.'
+        }
+      ];
+    }
+
+    function getSampleBookings(artist, myExp) {
+      const expId = myExp ? myExp.id : artist.id;
+      const expTitle = myExp ? myExp.title : `Trải nghiệm ${artist.craft}`;
+      const expShort = myExp ? myExp.shortTitle || myExp.title : expTitle;
+      return [
+        {
+          bookingId: `DEMO-BK-${artist.id}-01`,
+          experienceId: expId,
+          title: expTitle,
+          shortTitle: expShort,
+          place: artist.place,
+          name: 'Phạm Thu Hà',
+          customerName: 'Phạm Thu Hà',
+          phone: '0908 112 233',
+          email: 'thuha.pham@example.com',
+          date: '2026-05-18',
+          timeSlot: '09:00 – 11:00',
+          people: 6,
+          visitType: 'Đoàn gia đình',
+          contactChannel: 'Zalo / Điện thoại',
+          note: 'Gia đình có 2 bạn nhỏ muốn tự tay thực hành cùng nghệ nhân.',
+          status: 'pending',
+          statusLabel: 'Chờ duyệt',
+          artisanNote: ''
+        },
+        {
+          bookingId: `DEMO-BK-${artist.id}-02`,
+          experienceId: expId,
+          title: expTitle,
+          shortTitle: expShort,
+          place: artist.place,
+          name: 'Hoàng Gia Huy',
+          customerName: 'Hoàng Gia Huy',
+          phone: '0975 445 566',
+          email: 'giahuy.hoang@example.com',
+          date: '2026-05-22',
+          timeSlot: '14:00 – 16:30',
+          people: 12,
+          visitType: 'Nhóm sinh viên tìm hiểu di sản',
+          contactChannel: 'Điện thoại',
+          note: 'Nhóm cần tìm hiểu lịch sử làng nghề để làm tư liệu học tập.',
+          status: 'approved',
+          statusLabel: 'Đã duyệt lịch',
+          artisanNote: 'Xưởng đã sắp xếp nguyên liệu và khu vực đón đoàn lúc 14h00.'
+        },
+        {
+          bookingId: `DEMO-BK-${artist.id}-03`,
+          experienceId: expId,
+          title: expTitle,
+          shortTitle: expShort,
+          place: artist.place,
+          name: 'Võ Ngọc Mai',
+          customerName: 'Võ Ngọc Mai',
+          phone: '0943 778 899',
+          email: 'ngocmai.vo@example.com',
+          date: '2026-05-25',
+          timeSlot: '08:30 – 10:30',
+          people: 4,
+          visitType: 'Khách du lịch tự túc',
+          contactChannel: 'Email',
+          note: 'Muốn kết hợp tham quan không gian trưng bày tại xưởng.',
+          status: 'approved',
+          statusLabel: 'Đã duyệt lịch',
+          artisanNote: 'Hẹn đón anh chị tại cổng làng nghề đúng giờ nhé.'
+        }
+      ];
+    }
+
+    function getSampleReplies(artist, myProduct, myExp) {
+      const map = {};
+      if (myProduct) {
+        map[`dp-${myProduct.id}-0`] = `Cảm ơn quý khách đã yêu thích sản phẩm thủ công của xưởng nghệ nhân ${artist.name}!`;
+      }
+      if (myExp) {
+        map[`de-${myExp.id}-0`] = `Cảm ơn bạn đã ghé thăm xưởng tại ${artist.place}, hẹn gặp lại trong dịp tới!`;
+      }
+      return map;
+    }
 
     // Đóng / Mở Popup Chỉnh sửa trong Tab 2 (Hồ sơ), Tab 3 (Sản phẩm), Tab 4 (Trải nghiệm) của Nghệ nhân
     const ARTISAN_MODAL_MAP = {
@@ -123,66 +263,52 @@
       const myProduct = products.find(p => Number(p.artistId) === Number(artist.id)) || products[0];
       const myExp = experiences.find(e => Number(e.artistId) === Number(artist.id)) || experiences[0];
 
-      const allWorkshopSettings = readJson(WORKSHOP_KEY, {});
-      const mySettings = allWorkshopSettings[artist.id] || {
-        openStatus: 'Đang mở cửa đón khách',
-        openHours: '08:00 – 17:00 (Thứ 2 – Chủ nhật)',
-        maxGuests: 'Tối đa 15 khách / lượt',
-        visitorNote: artist.experience || `Xưởng của nghệ nhân ${artist.name} tại ${artist.place} đón du khách tham quan và tìm hiểu quy trình làm nghề.`
-      };
-
-      const allBookings = readJson(BOOKING_KEY, []);
-      const allOrders = readJson(ORDER_KEY, []);
-
-      const myBookings = allBookings.filter(b => isBookingOfArtist(b, artist));
-      const myOrders = allOrders.filter(o => isOrderOfArtist(o, artist));
-
-      const savedProdRevs = myProduct ? readJson(`ngheNhanViet.reviews.prod.${myProduct.id}`, []) : [];
-      const savedExpRevs = myExp ? readJson(`ngheNhanViet.reviews.exp.${myExp.id}`, []) : [];
-      const repliesMap = readJson(REPLY_KEY, {});
-
-      const moderationMap = readJson(MODERATION_KEY, {});
-      const combinedReviews = [
-        ...savedProdRevs.map((r, i) => ({
-          ...r,
-          category: 'product',
-          itemTitle: myProduct?.shortName || myProduct?.name || 'Sản phẩm',
-          sourceLabel: `Sản phẩm: ${myProduct.shortName}`,
-          key: `up-${myProduct.id}-${i}`,
-          isNewUser: true
-        })),
-        ...savedExpRevs.map((r, i) => ({
-          ...r,
-          category: 'experience',
-          itemTitle: myExp?.shortTitle || myExp?.title || 'Trải nghiệm',
-          sourceLabel: `Trải nghiệm: ${myExp.shortTitle}`,
-          key: `ue-${myExp.id}-${i}`,
-          isNewUser: true
-        })),
-        ...(myProduct?.reviews || []).map((r, i) => ({
-          ...r,
-          category: 'product',
-          itemTitle: myProduct?.shortName || myProduct?.name || 'Sản phẩm',
-          sourceLabel: `Sản phẩm: ${myProduct.shortName}`,
-          key: `dp-${myProduct.id}-${i}`,
-          isNewUser: false
-        })),
-        ...(expObjReviews(myExp)).map((r, i) => ({
-          ...r,
-          category: 'experience',
-          itemTitle: myExp?.shortTitle || myExp?.title || 'Trải nghiệm',
-          sourceLabel: `Trải nghiệm: ${myExp.shortTitle}`,
-          key: `de-${myExp.id}-${i}`,
-          isNewUser: false
-        }))
-      ].filter(r => !moderationMap[r.key]?.deleted);
+      const mySettings = getSampleWorkshopSettings(artist);
+      const myBookings = getSampleBookings(artist, myExp);
+      const myOrders = getSampleOrders(artist, myProduct);
+      const repliesMap = getSampleReplies(artist, myProduct, myExp);
+      const moderationMap = {};
 
       function expObjReviews(expItem) {
         return Array.isArray(expItem?.reviews) ? expItem.reviews : [];
       }
 
+      const defaultProdRevs =
+        Array.isArray(myProduct?.reviews) && myProduct.reviews.length
+          ? myProduct.reviews
+          : [
+              {
+                name: 'Ngọc Hân',
+                score: '9,8',
+                comment: `${myProduct?.shortName || 'Sản phẩm'} được chế tác rất tỉ mỉ và giàu giá trị truyền thống.`
+              },
+              {
+                name: 'Minh Quân',
+                score: '9,7',
+                comment: `Đường nét thủ công của nghệ nhân ${artist.name} rất có hồn và sắc sảo.`
+              }
+            ];
+
+      const combinedReviews = [
+        ...defaultProdRevs.map((r, i) => ({
+          ...r,
+          category: 'product',
+          itemTitle: myProduct?.shortName || myProduct?.name || 'Sản phẩm',
+          sourceLabel: `Sản phẩm: ${myProduct?.shortName || 'Thủ công'}`,
+          key: `dp-${myProduct ? myProduct.id : artist.id}-${i}`,
+          isNewUser: false
+        })),
+        ...expObjReviews(myExp).map((r, i) => ({
+          ...r,
+          category: 'experience',
+          itemTitle: myExp?.shortTitle || myExp?.title || 'Trải nghiệm',
+          sourceLabel: `Trải nghiệm: ${myExp?.shortTitle || 'Làng nghề'}`,
+          key: `de-${myExp ? myExp.id : artist.id}-${i}`,
+          isNewUser: false
+        }))
+      ];
+
       const unrepliedReviewsCount = combinedReviews.filter(r => !repliesMap[r.key]).length;
-      const newUserReviewsCount = savedProdRevs.length + savedExpRevs.length;
 
       // --- MỤC 1: TỔNG QUAN 3 TẦNG THẺ (NHẬN DIỆN & ĐỔI TRẠNG THÁI NHANH + 4 THẺ KHÁCH ĐĂNG KÝ + VIỆC CẦN LÀM & GIAN HÀNG) ---
       const totalProdQtyOverview = myOrders.reduce((s, o) => s + Math.max(1, Number(o.quantity || 1)), 0);
@@ -1115,8 +1241,8 @@
 
       const artRepBreakdownEl = document.getElementById('artisan-report-breakdown-body');
       if (artRepBreakdownEl) {
-        const prodReviewsTotal = (myProduct?.reviews?.length || 0) + savedProdRevs.length;
-        const expReviewsTotal = (myExp?.reviews?.length || 0) + savedExpRevs.length;
+        const prodReviewsTotal = defaultProdRevs.length;
+        const expReviewsTotal = expObjReviews(myExp).length;
         artRepBreakdownEl.innerHTML = `
           <tr>
             <td><span class="admin-badge is-role">Sản phẩm thủ công</span></td>
@@ -1245,142 +1371,30 @@
     document.getElementById('artisan-review-search')?.addEventListener('input', () => renderArtisanDashboard(readSession()));
     document.getElementById('artisan-review-filter')?.addEventListener('change', () => renderArtisanDashboard(readSession()));
 
-    // Lưu Mục 2 của Nghệ nhân: Quản lý hồ sơ nghệ nhân & đóng form về chế độ xem
+    // Chế độ minh họa giao diện cho 3 biểu mẫu chỉnh sửa (mở xem bình thường, không lưu localStorage)
+    function handleDemoFormSubmit(formId) {
+      toggleArtisanEditSection('', formId, '', false);
+    }
+
     const artisanProfileForm = document.getElementById('artisan-profile-form');
     const artProfMsg = document.getElementById('art-prof-save-msg');
     artisanProfileForm?.addEventListener('submit', event => {
       event.preventDefault();
-      const session = readSession();
-      const artist = getActiveArtisan(session);
-      if (!artist) return;
-
-      const fd = new FormData(artisanProfileForm);
-      const rawSkills = String(fd.get('skills') || '')
-        .split(/\r?\n/)
-        .map(line => line.trim())
-        .filter(Boolean);
-
-      const profOverrides = readJson(ARTISAN_PROFILE_KEY, {});
-      profOverrides[artist.id] = {
-        name: String(fd.get('name') || artist.name).trim(),
-        subtitle: String(fd.get('subtitle') || artist.subtitle).trim(),
-        craft: String(fd.get('craft') || artist.craft).trim(),
-        place: String(fd.get('place') || artist.place).trim(),
-        description: String(fd.get('description') || artist.description).trim(),
-        journey: String(fd.get('journey') || artist.journey).trim(),
-        skills: rawSkills.length ? rawSkills : artist.skills,
-        quote: String(fd.get('quote') || '').trim() || null
-      };
-      writeJson(ARTISAN_PROFILE_KEY, profOverrides);
-
-      const allSettings = readJson(WORKSHOP_KEY, {});
-      allSettings[artist.id] = {
-        openStatus: String(fd.get('openStatus') || 'Đang mở cửa đón khách'),
-        openHours: String(fd.get('openHours') || '08:00 – 17:00 (Thứ 2 – Chủ nhật)'),
-        maxGuests: String(fd.get('maxGuests') || 'Tối đa 15 khách / lượt'),
-        visitorNote: String(fd.get('visitorNote') || '')
-      };
-      writeJson(WORKSHOP_KEY, allSettings);
-
-      applyArtisanOverridesToData();
-      pushAdminLog(`Nghệ nhân ${artist.name} đã cập nhật hồ sơ & lịch mở cửa xưởng.`);
-      toggleArtisanEditSection('artisan-profile-ReadView', 'artisan-profile-form', 'btn-toggle-edit-profile', false);
-      renderArtisanDashboard(session);
-
-      if (artProfMsg) {
-        artProfMsg.hidden = false;
-        artProfMsg.textContent = '✓ Đã cập nhật hồ sơ nghệ nhân thành công!';
-        setTimeout(() => {
-          artProfMsg.hidden = true;
-          artProfMsg.textContent = '';
-        }, 3000);
-      }
+      handleDemoFormSubmit('artisan-profile-form');
     });
 
-    // Lưu Mục 3 của Nghệ nhân: Quản lý sản phẩm và nghề truyền thống & đóng form về chế độ xem
     const artisanProductForm = document.getElementById('artisan-product-form');
     const artProdMsg = document.getElementById('art-prod-save-msg');
     artisanProductForm?.addEventListener('submit', event => {
       event.preventDefault();
-      const session = readSession();
-      const artist = getActiveArtisan(session);
-      if (!artist) return;
-
-      const myProduct = products.find(p => Number(p.artistId) === Number(artist.id));
-      if (!myProduct) return;
-
-      const fd = new FormData(artisanProductForm);
-      const prodOverrides = readJson(ARTISAN_PRODUCT_KEY, {});
-      prodOverrides[myProduct.id] = {
-        name: String(fd.get('name') || myProduct.name).trim(),
-        craft: String(fd.get('craft') || myProduct.craft).trim(),
-        material: String(fd.get('material') || myProduct.material).trim(),
-        price: String(fd.get('price') || myProduct.price).trim(),
-        origin: String(fd.get('origin') || myProduct.origin).trim(),
-        stockStatus: String(fd.get('stockStatus') || 'Có sẵn tại xưởng & Nhận đặt chế tác').trim(),
-        detail: String(fd.get('detail') || myProduct.detail).trim(),
-        meaning: String(fd.get('meaning') || myProduct.meaning).trim()
-      };
-      writeJson(ARTISAN_PRODUCT_KEY, prodOverrides);
-
-      applyArtisanOverridesToData();
-      pushAdminLog(`Nghệ nhân ${artist.name} đã cập nhật sản phẩm "${prodOverrides[myProduct.id].name}".`);
-      toggleArtisanEditSection('artisan-product-ReadView', 'artisan-product-form', 'btn-toggle-edit-product', false);
-      renderArtisanDashboard(session);
-
-      if (artProdMsg) {
-        artProdMsg.hidden = false;
-        artProdMsg.textContent = '✓ Đã cập nhật thông tin sản phẩm & nghề truyền thống!';
-        setTimeout(() => {
-          artProdMsg.hidden = true;
-          artProdMsg.textContent = '';
-        }, 3000);
-      }
+      handleDemoFormSubmit('artisan-product-form');
     });
 
-    // Lưu Mục 4 của Nghệ nhân: Quản lý hoạt động trải nghiệm & đóng form về chế độ xem
     const artisanExpForm = document.getElementById('artisan-experience-form');
     const artExpMsg = document.getElementById('art-exp-save-msg');
     artisanExpForm?.addEventListener('submit', event => {
       event.preventDefault();
-      const session = readSession();
-      const artist = getActiveArtisan(session);
-      if (!artist) return;
-
-      const myExp = experiences.find(e => Number(e.artistId) === Number(artist.id));
-      if (!myExp) return;
-
-      const fd = new FormData(artisanExpForm);
-      const rawActivities = String(fd.get('activities') || '')
-        .split(/\r?\n/)
-        .map(line => line.trim())
-        .filter(Boolean);
-
-      const expOverrides = readJson(ARTISAN_EXP_KEY, {});
-      expOverrides[myExp.id] = {
-        title: String(fd.get('title') || myExp.title).trim(),
-        duration: String(fd.get('duration') || myExp.duration).trim(),
-        price: String(fd.get('price') || myExp.price).trim(),
-        place: String(fd.get('place') || myExp.place).trim(),
-        summary: String(fd.get('summary') || myExp.summary).trim(),
-        intro: String(fd.get('intro') || myExp.intro).trim(),
-        activities: rawActivities.length ? rawActivities : myExp.activities
-      };
-      writeJson(ARTISAN_EXP_KEY, expOverrides);
-
-      applyArtisanOverridesToData();
-      pushAdminLog(`Nghệ nhân ${artist.name} đã cập nhật hoạt động trải nghiệm "${expOverrides[myExp.id].title}".`);
-      toggleArtisanEditSection('artisan-experience-ReadView', 'artisan-experience-form', 'btn-toggle-edit-experience', false);
-      renderArtisanDashboard(session);
-
-      if (artExpMsg) {
-        artExpMsg.hidden = false;
-        artExpMsg.textContent = '✓ Đã cập nhật chương trình hoạt động trải nghiệm!';
-        setTimeout(() => {
-          artExpMsg.hidden = true;
-          artExpMsg.textContent = '';
-        }, 3000);
-      }
+      handleDemoFormSubmit('artisan-experience-form');
     });
 
 
@@ -1427,7 +1441,7 @@
       if (artisanReportStatus) {
         artisanReportStatus.textContent = '✓ Đã xuất tệp báo cáo văn bản (.txt) thành công!';
       }
-      pushAdminLog(`Nghệ nhân ${artist?.name || ''} đã xuất báo cáo hoạt động xưởng (.txt).`);
+
     });
 
     document.getElementById('btn-artisan-export-word')?.addEventListener('click', () => {
@@ -1437,13 +1451,9 @@
 
       const myProduct = products.find(p => Number(p.artistId) === Number(artist.id)) || products[0];
       const myExp = experiences.find(e => Number(e.artistId) === Number(artist.id)) || experiences[0];
-      const allWorkshopSettings = readJson(WORKSHOP_KEY, {});
-      const mySettings = allWorkshopSettings[artist.id] || {
-        openStatus: 'Đang mở cửa đón khách',
-        openHours: '08:00 – 17:00 (Thứ 2 – Chủ nhật)'
-      };
-      const myOrders = readJson(ORDER_KEY, []).filter(o => isOrderOfArtist(o, artist));
-      const myBookings = readJson(BOOKING_KEY, []).filter(b => isBookingOfArtist(b, artist));
+      const mySettings = getSampleWorkshopSettings(artist);
+      const myOrders = getSampleOrders(artist, myProduct);
+      const myBookings = getSampleBookings(artist, myExp);
       const totalProdQty = myOrders.reduce((s, o) => s + Math.max(1, Number(o.quantity || 1)), 0);
       const confirmedProd = myOrders.filter(o => o.status === 'confirmed' || o.status === 'crafting').length;
       const totalExpGuests = myBookings.reduce((s, b) => s + Math.max(1, Number(b.people || 1)), 0);
@@ -1597,7 +1607,7 @@
       if (artisanReportStatus) {
         artisanReportStatus.textContent = '✓ Đã xuất file Word (.doc) chuẩn A4 thành công!';
       }
-      pushAdminLog(`Nghệ nhân ${artist.name} đã xuất báo cáo hoạt động xưởng dạng Word (.doc).`);
+
     });
 
     document.getElementById('btn-artisan-print-report')?.addEventListener('click', () => {
@@ -1628,27 +1638,7 @@
     document.addEventListener('click', event => {
       const quickStatusSaveBtn = event.target.closest('#btn-artisan-quick-status-save');
       if (quickStatusSaveBtn) {
-        const session = readSession();
-        const artist = getActiveArtisan(session);
-        if (!artist) return;
-        const statusSel = document.getElementById('artisan-quick-open-status');
-        const hoursInp = document.getElementById('artisan-quick-open-hours');
-        const allSettings = readJson(WORKSHOP_KEY, {});
-        const prev = allSettings[artist.id] || {
-          maxGuests: 'Tối đa 15 khách / lượt',
-          visitorNote: artist.experience || ''
-        };
-        allSettings[artist.id] = {
-          ...prev,
-          openStatus: String(statusSel?.value || 'Đang mở cửa đón khách'),
-          openHours: String(hoursInp?.value || '08:00 – 17:00 (Thứ 2 – Chủ nhật)').trim()
-        };
-        writeJson(WORKSHOP_KEY, allSettings);
-        pushAdminLog(`Nghệ nhân ${artist.name} đã cập nhật trạng thái xưởng: ${allSettings[artist.id].openStatus}.`);
-        quickStatusSaveBtn.textContent = '✓ Đã cập nhật';
-        setTimeout(() => {
-          renderArtisanDashboard(session);
-        }, 450);
+        event.preventDefault();
         return;
       }
 
@@ -1667,14 +1657,7 @@
 
       const clearReplyBtn = event.target.closest('[data-artisan-clear-reply]');
       if (clearReplyBtn) {
-        const key = clearReplyBtn.dataset.artisanClearReply;
-        const replies = readJson(REPLY_KEY, {});
-        if (replies[key]) {
-          delete replies[key];
-          writeJson(REPLY_KEY, replies);
-          pushAdminLog('Nghệ nhân đã xóa phản hồi đánh giá để cập nhật lại.');
-          refreshActiveRoleDashboard();
-        }
+        event.preventDefault();
         return;
       }
 

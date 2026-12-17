@@ -644,12 +644,6 @@
     const bookings = getBookings();
     bookings.unshift(booking);
     saveStorage(BOOKING_KEY, bookings);
-    try {
-      const logs = JSON.parse(localStorage.getItem('ngheNhanViet.adminActivityLogs') || '[]');
-      const timeStr = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date());
-      logs.unshift({ time: timeStr, text: `Khách hàng ${booking.name} đã đăng ký lịch trải nghiệm "${booking.shortTitle || booking.title}" (${booking.people} người, ngày ${booking.date}).` });
-      localStorage.setItem('ngheNhanViet.adminActivityLogs', JSON.stringify(logs.slice(0, 40)));
-    } catch (e) {}
     document.dispatchEvent(new CustomEvent('ngheNhanViet:experienceBookingsChanged'));
     return booking;
   }
@@ -718,39 +712,13 @@
         priceMeta.textContent = `Chi phí tham khảo: ${priceText}`;
       }
       if (workshopMeta && artist) {
-        try {
-          const wsMap = JSON.parse(localStorage.getItem('ngheNhanViet.artisanWorkshopSettings') || '{}');
-          const ws = wsMap[artist.id];
-          const openStatus = ws?.openStatus || 'Đang mở cửa đón khách';
-          const openHours = ws?.openHours || '08:00 – 17:00 (Thứ 2 – Chủ nhật)';
-          workshopMeta.textContent = `Trạng thái xưởng: ${openStatus} · ${openHours}`;
-        } catch {
-          workshopMeta.textContent = '';
-        }
+        workshopMeta.textContent = 'Trạng thái xưởng: Đang mở cửa đón khách · 08:00 – 17:00 (Thứ 2 – Chủ nhật)';
       }
-    }
-
-    function autoFillBookingFromProfile() {
-      if (!form) return;
-      try {
-        const settings = JSON.parse(localStorage.getItem('ngheNhanViet.userSettings') || '{}');
-        if (settings && settings.autoFillProfile === false) return;
-        const profile = JSON.parse(localStorage.getItem('ngheNhanViet.userProfile') || '{}');
-        if (!profile || typeof profile !== 'object') return;
-        const setIfEmpty = (fieldName, val) => {
-          const inp = form.querySelector(`[name="${fieldName}"]`);
-          if (inp && !inp.value.trim() && val) inp.value = String(val).trim();
-        };
-        setIfEmpty('name', profile.name);
-        setIfEmpty('email', profile.email);
-        setIfEmpty('phone', profile.phone);
-      } catch {}
     }
 
     function openBookingModal() {
       if (!modal) return;
       populateBookingModalMeta();
-      autoFillBookingFromProfile();
       modal.hidden = false;
       document.body.classList.add('modal-open');
       requestAnimationFrame(() => {
@@ -804,7 +772,6 @@
       }
 
       closeBookingModal();
-      showNotice('Đã gửi yêu cầu đặt lịch trải nghiệm tới nghệ nhân. Theo dõi xác nhận tại mục Tôi → Lịch sử đăng ký.');
     });
 
     renderFavoriteButton();
@@ -1114,12 +1081,6 @@
     orders.unshift(order);
     saveOrders(orders);
 
-    try {
-      const logs = JSON.parse(localStorage.getItem('ngheNhanViet.adminActivityLogs') || '[]');
-      const timeStr = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date());
-      logs.unshift({ time: timeStr, text: `Khách hàng ${order.customerName} đã đặt mua ${order.quantity} sản phẩm "${order.shortName || order.name}".` });
-      localStorage.setItem('ngheNhanViet.adminActivityLogs', JSON.stringify(logs.slice(0, 40)));
-    } catch (e) {}
     document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
     return order;
   }
@@ -1169,31 +1130,12 @@
       }
     }
 
-    function autoFillFromProfile() {
-      if (!form) return;
-      try {
-        const settings = JSON.parse(localStorage.getItem('ngheNhanViet.userSettings') || '{}');
-        if (settings && settings.autoFillProfile === false) return;
-        const profile = JSON.parse(localStorage.getItem('ngheNhanViet.userProfile') || '{}');
-        if (!profile || typeof profile !== 'object') return;
-        const setIfEmpty = (fieldName, val) => {
-          const inp = form.querySelector(`[name="${fieldName}"]`);
-          if (inp && !inp.value.trim() && val) inp.value = String(val).trim();
-        };
-        setIfEmpty('name', profile.name);
-        setIfEmpty('email', profile.email);
-        setIfEmpty('phone', profile.phone);
-        setIfEmpty('address', profile.address);
-      } catch {}
-    }
-
     function openOrderModal() {
       if (!modal) return;
       if (modalName) {
         modalName.textContent = product.shortName || product.name;
       }
       populateOrderModalMeta();
-      autoFillFromProfile();
       modal.hidden = false;
       document.body.classList.add('modal-open');
       requestAnimationFrame(() => {
@@ -1238,7 +1180,6 @@
       saveProductOrder(product, form);
       form.reset();
       closeOrderModal();
-      showNotice('Đã gửi yêu cầu liên hệ đặt sản phẩm tới nghệ nhân. Theo dõi phản hồi tại mục Tôi → Lịch sử đăng ký.');
     });
   }
 
@@ -1391,10 +1332,6 @@
 (() => {
   'use strict';
 
-  const ARTISAN_PROFILE_KEY = 'ngheNhanViet.artisanProfileOverrides';
-  const ARTISAN_PRODUCT_KEY = 'ngheNhanViet.artisanProductOverrides';
-  const ARTISAN_EXP_KEY = 'ngheNhanViet.artisanExperienceOverrides';
-
   const DEFAULT_PRODUCT_PRICES = {
     1: '7.500.000 – 10.000.000 VNĐ / chiếc (tùy kích thước)',
     2: '3.500.000 – 15.000.000 VNĐ / tác phẩm độc bản',
@@ -1419,36 +1356,17 @@
     9: 'Miễn phí tham quan · 120.000 – 200.000 VNĐ / người (trải nghiệm vẽ sáp ong & nhuộm chàm)'
   };
 
-  function readJson(key, fallback) {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(key) || 'null');
-      return parsed ?? fallback;
-    } catch (error) {
-      return fallback;
-    }
-  }
-
+  // Gán mức giá tham khảo mặc định cho dữ liệu tĩnh (không đọc/ghi localStorage phía nghệ nhân)
   function applyArtisanOverridesToData() {
     const data = window.NgheNhanVietData || {};
-    const profMap = readJson(ARTISAN_PROFILE_KEY, {});
-    const prodMap = readJson(ARTISAN_PRODUCT_KEY, {});
-    const expMap = readJson(ARTISAN_EXP_KEY, {});
-
-    if (Array.isArray(data.artists)) {
-      data.artists.forEach(a => {
-        if (profMap[a.id]) Object.assign(a, profMap[a.id]);
-      });
-    }
     if (Array.isArray(data.products)) {
       data.products.forEach(p => {
         if (!p.price && DEFAULT_PRODUCT_PRICES[p.id]) p.price = DEFAULT_PRODUCT_PRICES[p.id];
-        if (prodMap[p.id]) Object.assign(p, prodMap[p.id]);
       });
     }
     if (Array.isArray(data.experiences)) {
       data.experiences.forEach(e => {
         if (!e.price && DEFAULT_EXP_PRICES[e.id]) e.price = DEFAULT_EXP_PRICES[e.id];
-        if (expMap[e.id]) Object.assign(e, expMap[e.id]);
       });
     }
   }

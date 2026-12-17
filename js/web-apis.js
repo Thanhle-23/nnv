@@ -551,28 +551,7 @@
         sentinel.style.height = '1px';
         detailContainer.appendChild(sentinel);
 
-        const readObserver = new IntersectionObserver(
-          entries => {
-            if (!entries[0].isIntersecting) return;
-            readObserver.disconnect();
-            try {
-              const key = 'ngheNhanViet.exploredHeritage';
-              const parsed = JSON.parse(localStorage.getItem(key) || 'null');
-              const state = parsed && typeof parsed === 'object' ? parsed : {};
-              const list = Array.isArray(state[bucket]) ? state[bucket].map(Number).filter(n => !Number.isNaN(n)) : [];
-              if (!list.includes(itemId)) {
-                list.push(itemId);
-                state[bucket] = list;
-                localStorage.setItem(key, JSON.stringify(state));
-                showToast('Đã ghi nhận vào Hành trình khám phá di sản của bạn!');
-              }
-            } catch {
-              // Bỏ qua nếu trình duyệt chặn localStorage
-            }
-          },
-          { threshold: 0.1 }
-        );
-        readObserver.observe(sentinel);
+        // Đã lược bỏ lưu tiến độ khám phá vào localStorage
       }
     }
   }

@@ -4,24 +4,7 @@
 
   const data = window.NgheNhanVietData || window.NepVietData;
 
-  function recordExploredHeritage(bucket, itemId) {
-    if ('IntersectionObserver' in window) return; // Được ghi nhận thực tế khi đọc bài qua IntersectionObserver trong web-apis.js
-    const idNum = Number(itemId);
-    if (!bucket || Number.isNaN(idNum)) return;
-    try {
-      const key = 'ngheNhanViet.exploredHeritage';
-      const parsed = JSON.parse(localStorage.getItem(key) || 'null');
-      const state = parsed && typeof parsed === 'object' ? parsed : {};
-      const list = Array.isArray(state[bucket]) ? state[bucket].map(Number).filter(n => !Number.isNaN(n)) : [];
-      if (!list.includes(idNum)) {
-        list.push(idNum);
-        state[bucket] = list;
-        localStorage.setItem(key, JSON.stringify(state));
-      }
-    } catch (err) {
-      // Bỏ qua nếu trình duyệt chặn lưu trữ cục bộ
-    }
-  }
+  function recordExploredHeritage() {}
 
 
   if (!data) {
@@ -686,15 +669,6 @@
      + SẢN PHẨM TIÊU BIỂU + VIDEO + TRẢI NGHIỆM + NGHỆ NHÂN KHÁC)
   ===================================================== */
   function renderArtistDetail() {
-    const readLocalJson = (key, fallback) => {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(key) || 'null');
-        return parsed ?? fallback;
-      } catch (err) {
-        return fallback;
-      }
-    };
-
     const artist = findById('artists', requestedId());
 
     if (!artist) {
@@ -702,12 +676,7 @@
     }
     recordExploredHeritage('artists', artist.id);
 
-    // Đồng bộ chỉnh sửa mới nhất từ bảng điều khiển Nghệ nhân (toi.html)
-    const profOverrides = readLocalJson('ngheNhanViet.artisanProfileOverrides', {});
-    const prodOverrides = readLocalJson('ngheNhanViet.artisanProductOverrides', {});
-    if (profOverrides[artist.id]) {
-      Object.assign(artist, profOverrides[artist.id]);
-    }
+
 
     setPageIdentity(artist.name, artist.name);
 
@@ -724,9 +693,7 @@
         ? data.products.find(item => Number(item.artistId) === Number(artist.id))
         : null);
 
-    if (product && prodOverrides[product.id]) {
-      Object.assign(product, prodOverrides[product.id]);
-    }
+
 
     const productHref = product
       ? url('san-pham', product.id)
@@ -1111,28 +1078,13 @@
      + QUY TRÌNH CHẾ TÁC + BẢO QUẢN + KẾT NỐI NGHỆ NHÂN + ĐỒNG BỘ ĐÁNH GIÁ)
   ===================================================== */
   function renderProductDetail() {
-    const readLocalJson = (key, fallback) => {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(key) || 'null');
-        return parsed ?? fallback;
-      } catch (err) {
-        return fallback;
-      }
-    };
-
     const product = findById('products', requestedId());
 
     if (!product) {
       return pageMissing('sản phẩm', './san-pham.html');
     }
 
-    // Đồng bộ chỉnh sửa mới nhất từ không gian Nghệ nhân (toi.html)
-    const prodOverrides = readLocalJson('ngheNhanViet.artisanProductOverrides', {});
-    const profOverrides = readLocalJson('ngheNhanViet.artisanProfileOverrides', {});
-    const workshopSettings = readLocalJson('ngheNhanViet.artisanWorkshopSettings', {});
-    if (prodOverrides[product.id]) {
-      Object.assign(product, prodOverrides[product.id]);
-    }
+
 
     setPageIdentity(product.shortName || product.name, product.shortName || product.name);
 
@@ -1143,9 +1095,7 @@
       ? findById('artists', product.artistId)
       : null;
 
-    if (artist && profOverrides[artist.id]) {
-      Object.assign(artist, profOverrides[artist.id]);
-    }
+
 
     const experience = Array.isArray(data.experiences)
       ? data.experiences.find(item => Number(item.artistId) === Number(product.artistId))
@@ -1568,20 +1518,6 @@
         // 6. PHẦN ĐÁNH GIÁ SẢN PHẨM + ĐỒNG BỘ PHẢN HỒI NGHỆ NHÂN & KIỂM DUYỆT ADMIN
     const reviewsSection = document.getElementById('product-reviews-section');
     if (reviewsSection) {
-      const REVIEW_STORAGE_KEY = `ngheNhanViet.reviews.prod.${product.id}`;
-
-      const getSavedUserReviews = () => {
-        const parsed = readLocalJson(REVIEW_STORAGE_KEY, []);
-        return Array.isArray(parsed) ? parsed : [];
-      };
-
-      const saveUserReviews = list => {
-        try {
-          localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(list));
-        } catch (err) {
-          console.warn('Không lưu được đánh giá sản phẩm:', err);
-        }
-      };
 
       const relatedExp =
         (Array.isArray(data.experiences)
@@ -1614,31 +1550,15 @@
             }
           ];
 
-      let userReviews = getSavedUserReviews();
       let startIdx = 0;
       let isExpandedAll = false;
 
-      const buildVisibleReviews = () => {
-        const moderationMap = readLocalJson('ngheNhanViet.reviewModeration', {});
-        const repliesMap = readLocalJson('ngheNhanViet.artisanReviewReplies', {});
-
-        const taggedUser = userReviews.map((r, i) => ({
-          ...r,
-          replyKey: `up-${product.id}-${i}`,
-          replyText: repliesMap[`up-${product.id}-${i}`] || ''
-        }));
-
-        const taggedDefault = defaultReviews.map((r, i) => ({
+      const buildVisibleReviews = () =>
+        defaultReviews.map((r, i) => ({
           ...r,
           replyKey: `dp-${product.id}-${i}`,
-          replyText: repliesMap[`dp-${product.id}-${i}`] || ''
+          replyText: ''
         }));
-
-        return [...taggedUser, ...taggedDefault].filter(rev => {
-          const mod = moderationMap[rev.replyKey];
-          return !(mod && (mod.deleted || mod.hidden));
-        });
-      };
 
       let reviewsList = buildVisibleReviews();
 
@@ -1703,7 +1623,7 @@
 
       const updateReviewsUI = () => {
         reviewsList = buildVisibleReviews();
-        const totalCount = baseCount + userReviews.length;
+        const totalCount = baseCount;
         reviewsSection.innerHTML = `
           <h2 class="reviews-section-title">Đánh giá sản phẩm</h2>
           <div class="reviews-summary-bar">
@@ -1808,25 +1728,9 @@
             reviewForm.reportValidity();
             return;
           }
-
-          const formData = new FormData(reviewForm);
-          const name = String(formData.get('reviewerName') || '').trim();
-          const scoreRaw = String(formData.get('reviewerScore') || '10').trim();
-          const comment = String(formData.get('reviewerComment') || '').trim();
-
-          if (!name || !comment) return;
-
-          userReviews.unshift({
-            name,
-            score: scoreRaw,
-            comment
-          });
-          saveUserReviews(userReviews);
-          startIdx = 0;
-
+          // Phiên bản minh họa: chỉ đóng biểu mẫu, không lưu vào localStorage
           reviewForm.reset();
           closeReviewModal();
-          updateReviewsUI();
         });
       }
 
@@ -2063,21 +1967,7 @@
     const grid = document.getElementById('experience-grid');
     if (!grid) return;
 
-    const readLocalJson = (key, fallback) => {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(key) || 'null');
-        return parsed ?? fallback;
-      } catch (err) {
-        return fallback;
-      }
-    };
-
-    const workshopSettings = readLocalJson('ngheNhanViet.artisanWorkshopSettings', {});
-    const expOverrides = readLocalJson('ngheNhanViet.artisanExperienceOverrides', {});
-
-    const experiences = (Array.isArray(data.experiences) ? data.experiences : []).map(item =>
-      expOverrides[item.id] ? { ...item, ...expOverrides[item.id] } : item
-    );
+    const experiences = Array.isArray(data.experiences) ? data.experiences : [];
 
     const REGION_MAP = {
       bac: ['ha giang', 'ha noi', 'bac ninh'],
@@ -2114,8 +2004,7 @@
         const guide = artist ? artist.name : 'Nghệ nhân làng nghề';
         const provinceName = experience.province || (artist && artist.province) || '';
         const regionKey = getRegionKey(provinceName);
-        const ws = artist ? workshopSettings[artist.id] : null;
-        const openStatus = (ws && ws.openStatus) || 'Đang mở cửa đón khách';
+        const openStatus = 'Đang mở cửa đón khách';
         const isPaused = String(openStatus).includes('Tạm ngưng');
         const priceText = experience.price || 'Liên hệ đặt lịch';
         const ratingText = experience.rating || '9,7';
@@ -2333,27 +2222,13 @@
      + PHẢN HỒI NGHỆ NHÂN + CHIA SẺ + TRẢI NGHIỆM KHÁC)
   ===================================================== */
   function renderExperienceDetail() {
-    const readLocalJson = (key, fallback) => {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(key) || 'null');
-        return parsed ?? fallback;
-      } catch (err) {
-        return fallback;
-      }
-    };
-
     const experience = findById('experiences', requestedId());
 
     if (!experience) {
       return pageMissing('trải nghiệm', './trai-nghiem.html');
     }
 
-    // Đồng bộ chỉnh sửa từ bảng điều khiển Nghệ nhân (toi.html)
-    const expOverrides = readLocalJson('ngheNhanViet.artisanExperienceOverrides', {});
-    const workshopSettings = readLocalJson('ngheNhanViet.artisanWorkshopSettings', {});
-    if (expOverrides[experience.id]) {
-      Object.assign(experience, expOverrides[experience.id]);
-    }
+
 
     setPageIdentity(experience.shortTitle, experience.title);
 
@@ -2379,13 +2254,11 @@
       : null;
 
     const guide = artist ? artist.name : 'Chưa cập nhật';
-    const ws = artist && workshopSettings[artist.id]
-      ? workshopSettings[artist.id]
-      : {
-          openStatus: 'Đang mở cửa đón khách',
-          openHours: '08:00 – 17:00 (Thứ 2 – Chủ nhật)',
-          maxGuests: 'Tối đa 15 – 20 khách / lượt'
-        };
+    const ws = {
+      openStatus: 'Đang mở cửa đón khách',
+      openHours: '08:00 – 17:00 (Thứ 2 – Chủ nhật)',
+      maxGuests: 'Tối đa 15 – 20 khách / lượt'
+    };
     const isPaused = String(ws.openStatus || '').includes('Tạm ngưng');
 
     // Gọn dòng mô tả tiêu đề để tránh lặp ý với đoạn intro bên dưới
@@ -2600,50 +2473,20 @@
 
     // 3. TẦNG 3: PHẦN ĐÁNH GIÁ CỦA DU KHÁCH (ĐỒNG BỘ PHẢN HỒI NGHỆ NHÂN & KIỂM DUYỆT ADMIN)
     if (reviewsSection) {
-      const REVIEW_STORAGE_KEY = `ngheNhanViet.reviews.exp.${experience.id}`;
-
-      const getSavedUserReviews = () => {
-        const parsed = readLocalJson(REVIEW_STORAGE_KEY, []);
-        return Array.isArray(parsed) ? parsed : [];
-      };
-
-      const saveUserReviews = list => {
-        try {
-          localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(list));
-        } catch (err) {
-          console.warn('Không lưu được đánh giá:', err);
-        }
-      };
 
       const defaultReviews = Array.isArray(experience.reviews) && experience.reviews.length
         ? experience.reviews
         : (baseExp && Array.isArray(baseExp.reviews) ? baseExp.reviews : []);
 
-      let userReviews = getSavedUserReviews();
       let startIdx = 0;
       let isExpandedAll = false;
 
-      const buildVisibleReviews = () => {
-        const moderationMap = readLocalJson('ngheNhanViet.reviewModeration', {});
-        const repliesMap = readLocalJson('ngheNhanViet.artisanReviewReplies', {});
-
-        const taggedUser = userReviews.map((r, i) => ({
-          ...r,
-          replyKey: `ue-${experience.id}-${i}`,
-          replyText: repliesMap[`ue-${experience.id}-${i}`] || ''
-        }));
-
-        const taggedDefault = defaultReviews.map((r, i) => ({
+      const buildVisibleReviews = () =>
+        defaultReviews.map((r, i) => ({
           ...r,
           replyKey: `de-${experience.id}-${i}`,
-          replyText: repliesMap[`de-${experience.id}-${i}`] || ''
+          replyText: ''
         }));
-
-        return [...taggedUser, ...taggedDefault].filter(rev => {
-          const mod = moderationMap[rev.replyKey];
-          return !(mod && (mod.deleted || mod.hidden));
-        });
-      };
 
       let reviewsList = buildVisibleReviews();
 
@@ -2707,7 +2550,7 @@
 
       const updateReviewsUI = () => {
         reviewsList = buildVisibleReviews();
-        const totalCount = baseCount + userReviews.length;
+        const totalCount = baseCount;
         reviewsSection.innerHTML = `
           <h2 class="reviews-section-title">Đánh giá của du khách</h2>
           <div class="reviews-summary-bar">
@@ -2812,25 +2655,9 @@
             reviewForm.reportValidity();
             return;
           }
-
-          const formData = new FormData(reviewForm);
-          const name = String(formData.get('reviewerName') || '').trim();
-          const scoreRaw = String(formData.get('reviewerScore') || '10').trim();
-          const comment = String(formData.get('reviewerComment') || '').trim();
-
-          if (!name || !comment) return;
-
-          userReviews.unshift({
-            name,
-            score: scoreRaw,
-            comment
-          });
-          saveUserReviews(userReviews);
-          startIdx = 0;
-
+          // Phiên bản minh họa: chỉ đóng biểu mẫu, không lưu vào localStorage
           reviewForm.reset();
           closeReviewModal();
-          updateReviewsUI();
         });
       }
 

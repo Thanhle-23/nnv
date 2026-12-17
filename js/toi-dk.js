@@ -64,67 +64,85 @@
     return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
+  const DEMO_TOURIST_PROFILE = {
+    name: '',
+    phone: '',
+    address: '',
+    email: '',
+    avatar: ''
+  };
+
   function readProfile() {
-    const parsed = readJson(PROFILE_KEY, {});
-    return parsed && typeof parsed === 'object' ? parsed : {};
+    return { ...DEMO_TOURIST_PROFILE };
   }
 
-  function saveProfile(profileData) {
-    writeJson(PROFILE_KEY, profileData);
-  }
+  function saveProfile() {}
 
+  // Dữ liệu mẫu tĩnh cho mục "Đánh giá của tôi" (không đọc từ localStorage)
   function collectUserReviews() {
     const data = window.NgheNhanVietData || {};
     const products = Array.isArray(data.products) ? data.products : [];
     const experiences = Array.isArray(data.experiences) ? data.experiences : [];
     const artists = Array.isArray(data.artists) ? data.artists : [];
-    const replies = readJson(REPLY_KEY, {});
-    const moderation = readJson(MODERATION_KEY, {});
-    const collected = [];
+    const profile = readProfile();
+    const reviewerName = String(profile.name || '').trim() || 'Du khách';
 
-    products.forEach(prod => {
-      const list = readJson(`ngheNhanViet.reviews.prod.${prod.id}`, []);
-      if (!Array.isArray(list)) return;
-      const artist = artists.find(a => Number(a.id) === Number(prod.artistId));
-      list.forEach((rev, idx) => {
-        const key = `up-${prod.id}-${idx}`;
-        if (moderation[key]?.deleted) return;
-        collected.push({
-          key,
-          kind: 'Sản phẩm thủ công',
-          title: prod.name,
-          url: `./chi-tiet-san-pham.html?id=${prod.id}#reviews`,
-          artistName: artist ? artist.name : '',
-          name: rev.name || 'Du khách',
-          score: Number(rev.score || 9).toFixed(1).replace('.', ','),
-          comment: rev.comment || '',
-          reply: replies[key] || ''
-        });
-      });
-    });
+    const prod1 = products.find(p => Number(p.id) === 1) || products[0];
+    const prod3 = products.find(p => Number(p.id) === 3) || products[2] || products[0];
+    const exp1 = experiences.find(e => Number(e.id) === 1) || experiences[0];
+    const exp5 = experiences.find(e => Number(e.id) === 5) || experiences[4] || experiences[0];
 
-    experiences.forEach(exp => {
-      const list = readJson(`ngheNhanViet.reviews.exp.${exp.id}`, []);
-      if (!Array.isArray(list)) return;
-      const artist = artists.find(a => Number(a.id) === Number(exp.artistId));
-      list.forEach((rev, idx) => {
-        const key = `ue-${exp.id}-${idx}`;
-        if (moderation[key]?.deleted) return;
-        collected.push({
-          key,
-          kind: 'Trải nghiệm làng nghề',
-          title: exp.shortTitle || exp.title,
-          url: `./chi-tiet-trai-nghiem.html?id=${exp.id}#reviews`,
-          artistName: artist ? artist.name : '',
-          name: rev.name || 'Du khách',
-          score: Number(rev.score || 9).toFixed(1).replace('.', ','),
-          comment: rev.comment || '',
-          reply: replies[key] || ''
-        });
-      });
-    });
+    const findArtistName = (artistId, fallback) => {
+      const a = artists.find(item => Number(item.id) === Number(artistId));
+      return a ? a.name : fallback;
+    };
 
-    return collected;
+    return [
+      {
+        key: 'sample-prod-1',
+        kind: 'Sản phẩm thủ công',
+        title: prod1 ? prod1.name : 'Khăn dệt từ tơ sen',
+        url: `./chi-tiet-san-pham.html?id=${prod1 ? prod1.id : 1}#reviews`,
+        artistName: findArtistName(prod1?.artistId, 'Phan Thị Thuận'),
+        name: reviewerName,
+        score: '9,8',
+        comment: 'Khăn tơ sen mềm nhẹ, có hương sen thoang thoảng rất tự nhiên. Tìm hiểu quy trình rút từng sợi tơ mới thấy hết công phu của nghệ nhân.',
+        reply: 'Cảm ơn bạn đã yêu thích và trân quý sản phẩm tơ sen của làng nghề Phùng Xá!'
+      },
+      {
+        key: 'sample-exp-1',
+        kind: 'Trải nghiệm làng nghề',
+        title: exp1 ? (exp1.shortTitle || exp1.title) : 'Trải nghiệm rút tơ sen Phùng Xá',
+        url: `./chi-tiet-trai-nghiem.html?id=${exp1 ? exp1.id : 1}#reviews`,
+        artistName: findArtistName(exp1?.artistId, 'Phan Thị Thuận'),
+        name: reviewerName,
+        score: '9,7',
+        comment: 'Không gian xưởng yên bình, được trực tiếp cầm cuống sen kéo tơ và nghe cô kể chuyện giữ nghề rất xúc động.',
+        reply: 'Xưởng rất vui khi đón bạn ghé thăm. Hẹn gặp lại bạn vào mùa sen năm sau nhé!'
+      },
+      {
+        key: 'sample-prod-3',
+        kind: 'Sản phẩm thủ công',
+        title: prod3 ? prod3.name : 'Tranh dân gian Đông Hồ',
+        url: `./chi-tiet-san-pham.html?id=${prod3 ? prod3.id : 3}#reviews`,
+        artistName: findArtistName(prod3?.artistId, 'Nguyễn Thị Oanh'),
+        name: reviewerName,
+        score: '9,6',
+        comment: 'Giấy điệp óng ánh và màu sắc tự nhiên rất có hồn, đóng khung treo trong nhà vừa trang nhã vừa mang đậm nét văn hóa Bắc Bộ.',
+        reply: ''
+      },
+      {
+        key: 'sample-exp-5',
+        kind: 'Trải nghiệm làng nghề',
+        title: exp5 ? (exp5.shortTitle || exp5.title) : 'Làm hoa giấy Thanh Tiên xứ Huế',
+        url: `./chi-tiet-trai-nghiem.html?id=${exp5 ? exp5.id : 5}#reviews`,
+        artistName: findArtistName(exp5?.artistId, 'Nguyễn Hóa'),
+        name: reviewerName,
+        score: '9,8',
+        comment: 'Trải nghiệm tỉ mỉ nhuộm giấy, gấp cánh sen và tự tay hoàn thành một cành hoa mang về làm kỷ niệm rất thú vị.',
+        reply: ''
+      }
+    ];
   }
 
   function setupMeDashboard() {
@@ -185,13 +203,8 @@
     let currentProfile = readProfile();
     let activeFieldKey = '';
 
-    function showSaveNotice(msg) {
-      if (!saveStatus) return;
-      saveStatus.textContent = msg;
-      clearTimeout(showSaveNotice._timer);
-      showSaveNotice._timer = setTimeout(() => {
-        saveStatus.textContent = '';
-      }, 3000);
+    function showSaveNotice() {
+      if (saveStatus) saveStatus.textContent = '';
     }
 
     function renderProfileUI() {
@@ -222,30 +235,17 @@
       }
     }
 
+    // Chế độ minh họa giao diện: các nút Ảnh hồ sơ vẫn bấm/mở được nhưng không lưu
     avatarChangeBtn?.addEventListener('click', () => {
       avatarInput?.click();
     });
 
     avatarInput?.addEventListener('change', () => {
-      const file = avatarInput.files && avatarInput.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        currentProfile.avatar = String(reader.result || '');
-        saveProfile(currentProfile);
-        renderProfileUI();
-        showSaveNotice('Đã cập nhật ảnh hồ sơ.');
-      };
-      reader.readAsDataURL(file);
       avatarInput.value = '';
     });
 
-    avatarRemoveBtn?.addEventListener('click', () => {
-      delete currentProfile.avatar;
-      saveProfile(currentProfile);
-      renderProfileUI();
-      showSaveNotice('Đã xóa ảnh hồ sơ.');
+    avatarRemoveBtn?.addEventListener('click', event => {
+      event.preventDefault();
     });
 
     function openProfileEditModal(button) {
@@ -297,18 +297,11 @@
 
     editForm?.addEventListener('submit', event => {
       event.preventDefault();
-      if (!activeFieldKey || !modalInput) return;
-
-      currentProfile[activeFieldKey] = modalInput.value.trim();
-      saveProfile(currentProfile);
-      renderProfileUI();
       closeProfileEditModal();
-      showSaveNotice('Đã lưu thay đổi thông tin.');
     });
 
-    saveAllBtn?.addEventListener('click', () => {
-      saveProfile(currentProfile);
-      showSaveNotice('Đã lưu hồ sơ của bạn.');
+    saveAllBtn?.addEventListener('click', event => {
+      event.preventDefault();
     });
 
     /* -------------------------------------------------------
@@ -395,10 +388,7 @@
 
       try {
         await navigator.clipboard.writeText(lines.join('\n'));
-        if (wishlistCopyMsg) wishlistCopyMsg.textContent = 'Đã sao chép danh sách!';
-      } catch {
-        if (wishlistCopyMsg) wishlistCopyMsg.textContent = 'Trình duyệt không hỗ trợ sao chép tự động.';
-      }
+      } catch {}
       setTimeout(() => { if (wishlistCopyMsg) wishlistCopyMsg.textContent = ''; }, 3000);
     });
 
@@ -455,39 +445,44 @@
     const historyModalBody = document.getElementById('history-detail-body');
     let activeHistoryModalState = null;
 
-    function cornerSvg(posClass) {
-      return `
-        <svg class="ticket-corner ${posClass}" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M2 22V4a2 2 0 0 1 2-2h18" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M6 18V7.5A1.5 1.5 0 0 1 7.5 6H18" fill="none" stroke="currentColor" stroke-width="1.1"/>
-          <circle cx="9.5" cy="9.5" r="1.4" fill="currentColor"/>
-        </svg>
-      `;
-    }
+    function buildTicketQrSvg(seed) {
+      const size = 21;
+      const text = String(seed || 'TN00001');
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
 
-    function heritageEmblemSvg() {
-      return `
-        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
-          <rect x="4" y="4" width="56" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
-          <rect x="9" y="9" width="46" height="46" rx="4" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
-          <path d="M32 14 48 32 32 50 16 32 32 14Z" fill="none" stroke="#a12228" stroke-width="1.6"/>
-          <circle cx="32" cy="32" r="7" fill="none" stroke="#b57c3a" stroke-width="1.5"/>
-          <circle cx="32" cy="32" r="2.5" fill="#a12228"/>
-          <path d="M32 18v5M32 41v5M18 32h5M41 32h5" stroke="#b57c3a" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
-      `;
-    }
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      const isSeparator = (r, c) =>
+        (r === 7 && c <= 7) || (c === 7 && r <= 7) ||
+        (r === 7 && c >= size - 8) || (c === size - 8 && r <= 7) ||
+        (r === size - 8 && c <= 7) || (c === 7 && r >= size - 8);
 
-    function buildBarcodeMarkup(seed) {
-      const str = String(seed || 'NNV00001');
-      const widths = [2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 2, 3, 1, 2, 1, 2, 1];
-      return widths
-        .map((w, i) => {
-          const code = str.charCodeAt(i % str.length) || 65;
-          const barW = ((code + w) % 3) + 1;
-          return `<i style="width:${barW}px"></i>`;
-        })
-        .join('');
+      const rects = [];
+      const drawFinder = (oy, ox) => {
+        rects.push(`<rect x="${ox}" y="${oy}" width="7" height="7" rx="1" fill="#1f1915"/>`);
+        rects.push(`<rect x="${ox + 1}" y="${oy + 1}" width="5" height="5" rx="0.5" fill="#ffffff"/>`);
+        rects.push(`<rect x="${ox + 2}" y="${oy + 2}" width="3" height="3" rx="0.4" fill="#1f1915"/>`);
+      };
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      let state = (hash >>> 0) || 13579;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isFinder(r, c) || isSeparator(r, c)) continue;
+          state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+          if ((state >>> 24) % 100 < 48) {
+            rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#1f1915"/>`);
+          }
+        }
+      }
+
+      return `<svg class="rt-qr-svg" viewBox="0 0 ${size} ${size}" width="92" height="92" shape-rendering="crispEdges" aria-hidden="true">${rects.join('')}</svg>`;
     }
 
     function formatDisplayDate(raw) {
@@ -518,54 +513,6 @@
       activeHistoryModalState = null;
     }
 
-    function renderExchangeSection(type, id, record) {
-      const hasArtisan = Boolean(record.artisanNote);
-      const replies = Array.isArray(record.customerReplies) ? record.customerReplies : [];
-      const placeholder = type === 'booking'
-        ? 'Nhắn thêm về giờ đến, số người, lưu ý đoàn...'
-        : 'Nhắn thêm về kích thước, mẫu mã, hẹn giờ gọi...';
-
-      return `
-        <div class="heritage-exchange-panel">
-          <div class="heritage-exchange-head">
-            <h3>Trao đổi trực tiếp với nghệ nhân</h3>
-            <span>${hasArtisan ? 'Nghệ nhân đã phản hồi' : 'Chưa thanh toán · Trao đổi hai chiều'}</span>
-          </div>
-
-          ${
-            !hasArtisan && replies.length === 0
-              ? '<p class="heritage-exchange-empty">Yêu cầu đã được gửi tới xưởng nghệ nhân. Bạn có thể nhắn thêm ghi chú hoặc chờ nghệ nhân xác nhận tại đây.</p>'
-              : ''
-          }
-
-          ${
-            hasArtisan
-              ? `<div class="heritage-reply-bubble is-artisan">
-                  <strong>Phản hồi từ nghệ nhân${record.artisanReplyAt ? ` · ${escapeHtml(record.artisanReplyAt)}` : ''}</strong>
-                  ${escapeHtml(record.artisanNote)}
-                </div>`
-              : ''
-          }
-
-          ${
-            replies.length
-              ? replies.map(r => `
-                  <div class="heritage-reply-bubble is-tourist">
-                    <strong>Bạn đã nhắn thêm${r.time ? ` · ${escapeHtml(r.time)}` : ''}</strong>
-                    ${escapeHtml(r.text)}
-                  </div>
-                `).join('')
-              : ''
-          }
-
-          <form class="heritage-modal-reply-form" data-modal-reply-type="${type}" data-modal-reply-id="${escapeHtml(id)}">
-            <input type="text" name="replyText" placeholder="${placeholder}" required>
-            <button type="submit" class="button button-dark">Gửi tin nhắn</button>
-          </form>
-        </div>
-      `;
-    }
-
     function renderHistoryDetailModal(type, id) {
       if (!historyModalBody) return false;
       const data = window.NgheNhanVietData || window.NepVietData || {};
@@ -577,101 +524,100 @@
           closeHistoryDetailModal();
           return false;
         }
-        const isApproved = booking.status === 'approved';
         const shortCode = `#TN-${String(booking.bookingId).slice(-5).toUpperCase()}`;
         const exp = (data.experiences || []).find(e => Number(e.id) === Number(booking.experienceId));
         const priceText = exp?.price || window.ToiApp?.DEFAULT_EXP_PRICES?.[booking.experienceId] || 'Trao đổi trực tiếp tại xưởng';
         const detailUrl = `./chi-tiet-trai-nghiem.html?id=${booking.experienceId}`;
 
         historyModalBody.innerHTML = `
-          <div class="heritage-ticket">
-            ${cornerSvg('tl')}${cornerSvg('tr')}${cornerSvg('bl')}${cornerSvg('br')}
+          <div class="rt-stage">
+            <article class="rt-ticket" aria-label="Vé trải nghiệm làng nghề">
+              <div class="rt-main">
+                <div class="rt-band">
+                  <span class="rt-brand">Nghệ nhân Việt · Vé trải nghiệm</span>
+                  <span class="rd-status is-pending">Chờ xác nhận</span>
+                </div>
 
-            <div class="ticket-main">
-              <div class="ticket-brand-row">
-                <span class="ticket-brand-eyebrow">Nghệ nhân Việt · Vé Trải Nghiệm Làng Nghề</span>
-                <span class="ticket-nonpay-tag">Đặt lịch trực tiếp · Không thanh toán online</span>
+                <div class="rt-body">
+                  <div class="rt-hero">
+                    <img class="rd-thumb" src="${escapeHtml(booking.image)}" alt="${escapeHtml(booking.shortTitle || booking.title)}">
+                    <div class="rd-summary-info">
+                      <h2 id="history-modal-title">${escapeHtml(booking.title || booking.shortTitle)}</h2>
+                      <p class="rd-subtitle">${escapeHtml(booking.place || 'Làng nghề truyền thống')}${booking.artistName ? ` · Nghệ nhân ${escapeHtml(booking.artistName)}` : ''}</p>
+                      <span class="rd-subnote">Đặt lịch trực tiếp · Không thanh toán online</span>
+                    </div>
+                  </div>
+
+                  <div class="rt-grid">
+                    <div class="rd-field">
+                      <span class="rd-label">Ngày tham gia</span>
+                      <strong class="rd-value">${escapeHtml(formatDisplayDate(booking.date))}</strong>
+                    </div>
+                    <div class="rd-field">
+                      <span class="rd-label">Khung giờ</span>
+                      <strong class="rd-value">${escapeHtml(booking.timeSlot || 'Trao đổi với nghệ nhân')}</strong>
+                    </div>
+                    <div class="rd-field">
+                      <span class="rd-label">Số lượng khách</span>
+                      <strong class="rd-value">${escapeHtml(booking.people)} khách</strong>
+                    </div>
+                    <div class="rd-field">
+                      <span class="rd-label">Hình thức</span>
+                      <strong class="rd-value">${escapeHtml(booking.visitType || 'Tham quan & trải nghiệm nghề')}</strong>
+                    </div>
+                    <div class="rd-field">
+                      <span class="rd-label">Người đăng ký</span>
+                      <strong class="rd-value">${escapeHtml(booking.customerName || 'Du khách')}</strong>
+                    </div>
+                    <div class="rd-field">
+                      <span class="rd-label">Liên hệ</span>
+                      <strong class="rd-value">${escapeHtml([booking.phone, booking.contactChannel].filter(Boolean).join(' · ') || 'Đang cập nhật')}</strong>
+                    </div>
+                    ${
+                      booking.email
+                        ? `<div class="rd-field">
+                            <span class="rd-label">Email</span>
+                            <strong class="rd-value">${escapeHtml(booking.email)}</strong>
+                          </div>`
+                        : ''
+                    }
+                    <div class="rd-field ${booking.email ? '' : 'is-full'}">
+                      <span class="rd-label">Chi phí tham khảo</span>
+                      <strong class="rd-value is-price">${escapeHtml(priceText)}</strong>
+                    </div>
+                  </div>
+
+                  ${
+                    booking.note
+                      ? `<div class="rd-note"><span>Ghi chú gửi nghệ nhân</span><p>${escapeHtml(booking.note)}</p></div>`
+                      : ''
+                  }
+                </div>
               </div>
 
-              <div class="ticket-hero-row">
-                <img class="ticket-thumb" src="${escapeHtml(booking.image)}" alt="${escapeHtml(booking.shortTitle || booking.title)}">
-                <div class="ticket-title-wrap">
-                  <h2 id="history-modal-title">${escapeHtml(booking.title || booking.shortTitle)}</h2>
-                  <p class="ticket-place-line">${escapeHtml(booking.place || 'Làng nghề truyền thống')}${booking.artistName ? ` · Nghệ nhân ${escapeHtml(booking.artistName)}` : ''}</p>
+              <aside class="rt-stub" aria-label="Cuống vé điện tử">
+                <div class="rt-stub-top">
+                  <span class="rt-stub-kicker">Mã vé vào xưởng</span>
+                  <strong class="rt-stub-code">${escapeHtml(shortCode)}</strong>
                 </div>
-              </div>
 
-              <div class="ticket-info-grid">
-                <div class="ticket-field">
-                  <span>Ngày hẹn tham gia</span>
-                  <strong>${escapeHtml(formatDisplayDate(booking.date))}</strong>
+                <div class="rt-qr-frame">
+                  ${buildTicketQrSvg(shortCode)}
                 </div>
-                <div class="ticket-field">
-                  <span>Khung giờ dự kiến</span>
-                  <strong>${escapeHtml(booking.timeSlot || 'Trao đổi với nghệ nhân')}</strong>
-                </div>
-                <div class="ticket-field">
-                  <span>Số lượng khách</span>
-                  <strong>${escapeHtml(booking.people)} khách</strong>
-                </div>
-                <div class="ticket-field">
-                  <span>Hình thức tham gia</span>
-                  <strong>${escapeHtml(booking.visitType || 'Tham quan & trải nghiệm nghề')}</strong>
-                </div>
-                <div class="ticket-field">
-                  <span>Người đăng ký</span>
-                  <strong>${escapeHtml(booking.customerName || 'Du khách')}</strong>
-                </div>
-                <div class="ticket-field">
-                  <span>Liên hệ &amp; Kênh ưu tiên</span>
-                  <strong>${escapeHtml([booking.phone, booking.contactChannel].filter(Boolean).join(' · ') || 'Đang cập nhật')}</strong>
-                </div>
-                ${
-                  booking.email
-                    ? `<div class="ticket-field">
-                        <span>Email nhận xác nhận</span>
-                        <strong>${escapeHtml(booking.email)}</strong>
-                      </div>`
-                    : ''
-                }
-                <div class="ticket-field ${booking.email ? '' : 'is-full'}">
-                  <span>Chi phí tham khảo tại xưởng</span>
-                  <strong class="is-price">${escapeHtml(priceText)}</strong>
-                </div>
-              </div>
 
-              ${
-                booking.note
-                  ? `<div class="ticket-note-box"><strong>Ghi chú gửi nghệ nhân:</strong> ${escapeHtml(booking.note)}</div>`
-                  : ''
-              }
+                <div class="rt-stub-meta">
+                  <div><span>Ngày</span><strong>${escapeHtml(formatDisplayDate(booking.date))}</strong></div>
+                  <div><span>Khách</span><strong>${escapeHtml(booking.people)} người</strong></div>
+                </div>
 
-              <div class="heritage-seal ${isApproved ? 'is-approved' : ''}" aria-label="Trạng thái vé">
-                <strong>${isApproved ? 'Đã xác nhận' : 'Chờ xác nhận'}</strong>
-                <span>${isApproved ? 'Lịch đón khách' : 'Xưởng nghệ nhân'}</span>
-              </div>
-            </div>
-
-            <aside class="ticket-stub" aria-label="Cuống vé trải nghiệm">
-              <span class="ticket-stub-kicker">Cuống vé làng nghề</span>
-              <span class="ticket-stub-code">${escapeHtml(shortCode)}</span>
-              <div class="ticket-stub-meta">
-                <strong>${escapeHtml(formatDisplayDate(booking.date))}</strong>
-                <span>${escapeHtml(booking.people)} khách · ${isApproved ? 'Đã duyệt' : 'Chờ duyệt'}</span>
-              </div>
-              <div class="ticket-stub-emblem">
-                ${heritageEmblemSvg()}
-              </div>
-              <div class="ticket-barcode" aria-hidden="true">${buildBarcodeMarkup(shortCode)}</div>
-              <p class="ticket-stub-foot">Xuất trình mã vé này khi đến xưởng trải nghiệm cùng nghệ nhân.</p>
-            </aside>
+                <p class="rt-stub-hint">Xuất trình mã vé này khi đến xưởng trải nghiệm.</p>
+              </aside>
+            </article>
           </div>
-
-          ${renderExchangeSection('booking', booking.bookingId, booking)}
 
           <div class="heritage-modal-footer">
             <div class="heritage-modal-footer-left">
-              <a class="button button-outline" href="${detailUrl}">Xem trang trải nghiệm ↗</a>
+              <a class="button button-outline" href="${detailUrl}">Xem trải nghiệm ↗</a>
               <a class="button button-outline" href="${detailUrl}#reviews">Viết đánh giá</a>
             </div>
             <div class="heritage-modal-footer-right">
@@ -690,73 +636,67 @@
           closeHistoryDetailModal();
           return false;
         }
-        const isApproved = order.status === 'confirmed' || order.status === 'crafting';
         const shortCode = `#SP-${String(order.orderId).slice(-5).toUpperCase()}`;
         const prod = (data.products || []).find(p => Number(p.id) === Number(order.productId));
         const priceText = prod?.price || window.ToiApp?.DEFAULT_PRODUCT_PRICES?.[order.productId] || 'Nghệ nhân báo giá theo yêu cầu';
         const detailUrl = `./chi-tiet-san-pham.html?id=${order.productId}`;
 
         historyModalBody.innerHTML = `
-          <div class="heritage-slip">
-            ${cornerSvg('tl')}${cornerSvg('tr')}${cornerSvg('bl')}${cornerSvg('br')}
-
-            <div class="ticket-brand-row">
-              <span class="ticket-brand-eyebrow">Nghệ nhân Việt · Phiếu Liên Hệ Đặt Chế Tác · ${escapeHtml(shortCode)}</span>
-              <span class="ticket-nonpay-tag">Chưa thanh toán · Trao đổi trực tiếp xưởng</span>
+          <div class="rd-sheet">
+            <div class="rd-header">
+              <div class="rd-header-meta">
+                <span class="rd-type-label">Phiếu liên hệ đặt chế tác</span>
+                <span class="rd-code">${escapeHtml(shortCode)}</span>
+              </div>
+              <span class="rd-status is-pending">Chờ phản hồi</span>
             </div>
 
-            <div class="ticket-hero-row">
-              <img class="ticket-thumb" src="${escapeHtml(order.image)}" alt="${escapeHtml(order.shortName || order.name)}">
-              <div class="ticket-title-wrap">
+            <div class="rd-summary">
+              <img class="rd-thumb" src="${escapeHtml(order.image)}" alt="${escapeHtml(order.shortName || order.name)}">
+              <div class="rd-summary-info">
                 <h2 id="history-modal-title">${escapeHtml(order.name || order.shortName)}</h2>
-                <p class="ticket-place-line">${escapeHtml([order.craft, order.place].filter(Boolean).join(' · ') || 'Sản phẩm thủ công truyền thống')}</p>
+                <p class="rd-subtitle">${escapeHtml([order.craft, order.place].filter(Boolean).join(' · ') || 'Sản phẩm thủ công truyền thống')}</p>
+                <span class="rd-subnote">Chưa thanh toán · Trao đổi trực tiếp với xưởng</span>
               </div>
             </div>
 
-            <div class="ticket-info-grid">
-              <div class="ticket-field">
-                <span>Người liên hệ</span>
-                <strong>${escapeHtml(order.customerName || 'Du khách')}</strong>
+            <div class="rd-grid">
+              <div class="rd-field">
+                <span class="rd-label">Người liên hệ</span>
+                <strong class="rd-value">${escapeHtml(order.customerName || 'Du khách')}</strong>
               </div>
-              <div class="ticket-field">
-                <span>Số điện thoại &amp; Email</span>
-                <strong>${escapeHtml([order.phone, order.email].filter(Boolean).join(' · ') || 'Đang cập nhật')}</strong>
+              <div class="rd-field">
+                <span class="rd-label">Số điện thoại &amp; Email</span>
+                <strong class="rd-value">${escapeHtml([order.phone, order.email].filter(Boolean).join(' · ') || 'Đang cập nhật')}</strong>
               </div>
-              <div class="ticket-field">
-                <span>Số lượng dự kiến</span>
-                <strong>${escapeHtml(order.quantity)} sản phẩm</strong>
+              <div class="rd-field">
+                <span class="rd-label">Số lượng dự kiến</span>
+                <strong class="rd-value">${escapeHtml(order.quantity)} sản phẩm</strong>
               </div>
-              <div class="ticket-field">
-                <span>Nhu cầu đặt hàng</span>
-                <strong>${escapeHtml(order.requestType || 'Liên hệ tư vấn & đặt chế tác')}</strong>
+              <div class="rd-field">
+                <span class="rd-label">Nhu cầu đặt hàng</span>
+                <strong class="rd-value">${escapeHtml(order.requestType || 'Liên hệ tư vấn & đặt chế tác')}</strong>
               </div>
-              <div class="ticket-field">
-                <span>Kênh liên hệ ưu tiên</span>
-                <strong>${escapeHtml(order.contactChannel || 'Gọi điện / Zalo qua SĐT')}</strong>
+              <div class="rd-field">
+                <span class="rd-label">Kênh liên hệ ưu tiên</span>
+                <strong class="rd-value">${escapeHtml(order.contactChannel || 'Gọi điện / Zalo qua SĐT')}</strong>
               </div>
-              <div class="ticket-field">
-                <span>Giá tham khảo</span>
-                <strong class="is-price">${escapeHtml(priceText)}</strong>
+              <div class="rd-field">
+                <span class="rd-label">Giá tham khảo</span>
+                <strong class="rd-value is-price">${escapeHtml(priceText)}</strong>
               </div>
-              <div class="ticket-field is-full">
-                <span>Khu vực / Địa chỉ nhận hàng</span>
-                <strong>${escapeHtml(order.address || 'Chưa cung cấp — sẽ trao đổi trực tiếp với nghệ nhân')}</strong>
+              <div class="rd-field is-full">
+                <span class="rd-label">Khu vực / Địa chỉ nhận hàng</span>
+                <strong class="rd-value">${escapeHtml(order.address || 'Chưa cung cấp — sẽ trao đổi trực tiếp với nghệ nhân')}</strong>
               </div>
             </div>
 
             ${
               order.note
-                ? `<div class="ticket-note-box"><strong>Ghi chú gửi nghệ nhân:</strong> ${escapeHtml(order.note)}</div>`
+                ? `<div class="rd-note"><span>Ghi chú gửi nghệ nhân</span><p>${escapeHtml(order.note)}</p></div>`
                 : ''
             }
-
-            <div class="heritage-seal ${isApproved ? 'is-approved' : ''}" aria-label="Trạng thái phiếu">
-              <strong>${isApproved ? 'Đã xác nhận' : 'Chờ phản hồi'}</strong>
-              <span>${escapeHtml(order.statusLabel || (isApproved ? 'Xưởng tiếp nhận' : 'Phiếu liên hệ'))}</span>
-            </div>
           </div>
-
-          ${renderExchangeSection('order', order.orderId, order)}
 
           <div class="heritage-modal-footer">
             <div class="heritage-modal-footer-left">
@@ -831,39 +771,6 @@
       }
     });
 
-    // Gửi tin nhắn trao đổi thêm ngay trong modal Vé / Phiếu
-    historyModal?.addEventListener('submit', event => {
-      const formEl = event.target.closest('.heritage-modal-reply-form');
-      if (!formEl) return;
-      event.preventDefault();
-      const type = formEl.dataset.modalReplyType;
-      const id = formEl.dataset.modalReplyId;
-      const inp = formEl.querySelector('input[name="replyText"]');
-      const text = String(inp?.value || '').trim();
-      if (!id || !text) return;
-
-      if (type === 'order') {
-        const list = readJson(ORDER_KEY, []).map(item => {
-          if (String(item.orderId) !== String(id)) return item;
-          const replies = Array.isArray(item.customerReplies) ? [...item.customerReplies] : [];
-          replies.push({ text, time: formatDateTime(new Date()) });
-          return { ...item, customerReplies: replies };
-        });
-        writeJson(ORDER_KEY, list);
-        document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
-      } else if (type === 'booking') {
-        const list = readJson(BOOKING_KEY, []).map(item => {
-          if (String(item.bookingId) !== String(id)) return item;
-          const replies = Array.isArray(item.customerReplies) ? [...item.customerReplies] : [];
-          replies.push({ text, time: formatDateTime(new Date()) });
-          return { ...item, customerReplies: replies };
-        });
-        writeJson(BOOKING_KEY, list);
-        document.dispatchEvent(new CustomEvent('ngheNhanViet:experienceBookingsChanged'));
-      }
-      renderHistoryDetailModal(type, id);
-    });
-
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && historyModal && !historyModal.hidden) {
         closeHistoryDetailModal();
@@ -908,110 +815,24 @@
     }
 
     /* -------------------------------------------------------
-       6. CÀI ĐẶT (LƯU TRẠNG THÁI + SAO LƯU / XÓA DỮ LIỆU)
+       6. CÀI ĐẶT (MINH HỌA GIAO DIỆN — KHÔNG LƯU LOCALSTORAGE)
     ------------------------------------------------------- */
     const settingsStatus = document.getElementById('settings-save-status');
-    const savedSettings = readJson(SETTINGS_KEY, {});
-    document.querySelectorAll('[data-setting-key]').forEach(input => {
-      const key = input.dataset.settingKey;
-      if (typeof savedSettings[key] === 'boolean') {
-        input.checked = savedSettings[key];
-      }
-      input.addEventListener('change', () => {
-        const latest = readJson(SETTINGS_KEY, {});
-        latest[key] = input.checked;
-        writeJson(SETTINGS_KEY, latest);
-        if (settingsStatus) {
-          settingsStatus.textContent = 'Đã lưu tùy chọn cài đặt.';
-          setTimeout(() => { settingsStatus.textContent = ''; }, 2500);
-        }
-      });
-    });
-
-    document.getElementById('btn-export-tourist-data')?.addEventListener('click', () => {
-      const payload = {
-        exportedAt: formatDateTime(new Date()),
-        profile: readProfile(),
-        settings: readJson(SETTINGS_KEY, {}),
-        favorites: {
-          artists: readJson(FAV_ARTISTS_KEY, []),
-          products: readJson(FAV_PRODUCTS_KEY, []),
-          experiences: readJson(FAV_EXPS_KEY, [])
-        },
-        orders: readJson(ORDER_KEY, []),
-        bookings: readJson(BOOKING_KEY, []),
-        reviews: collectUserReviews(),
-        exploredHeritage: readJson(EXPLORED_KEY, { artists: [], stories: [] }),
-        touristMemories: readJson(MEMORIES_KEY, [])
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'nghe-nhan-viet-du-lieu-ca-nhan.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      if (settingsStatus) {
-        settingsStatus.textContent = 'Đã tải xuống tệp sao lưu dữ liệu cá nhân (.json).';
-        setTimeout(() => { settingsStatus.textContent = ''; }, 3500);
-      }
-    });
-
-    document.getElementById('btn-reset-tourist-data')?.addEventListener('click', () => {
-      const confirmed = window.confirm('Bạn có chắc muốn xóa hồ sơ, bộ sưu tập và lịch sử đăng ký của du khách trên trình duyệt này không?');
-      if (!confirmed) return;
-      [PROFILE_KEY, SETTINGS_KEY, FAV_ARTISTS_KEY, FAV_PRODUCTS_KEY, FAV_EXPS_KEY, ORDER_KEY, BOOKING_KEY, EXPLORED_KEY, MEMORIES_KEY].forEach(k => {
-        try { localStorage.removeItem(k); } catch {}
-      });
-      window.location.reload();
-    });
+    if (settingsStatus) settingsStatus.textContent = '';
 
     /* -------------------------------------------------------
-       7. TAB HỖ TRỢ (ĐỒNG BỘ CÂU HỎI VỚI QUẢN LÝ + HIỆN LỊCH SỬ GỬI)
+       7. TAB HỖ TRỢ (MINH HỌA GIAO DIỆN — KHÔNG LƯU LOCALSTORAGE)
     ------------------------------------------------------- */
     const supportForm = document.getElementById('me-support-form');
     const supportMsg = document.getElementById('support-status-msg');
     const supportHistoryBox = document.getElementById('tourist-support-history');
     const supportHistoryList = document.getElementById('tourist-support-list');
-    const supportHistoryCount = document.getElementById('tourist-support-count');
 
     function renderSupportHistory() {
-      if (!supportHistoryBox || !supportHistoryList) return;
-      const list = readJson(QUESTIONS_KEY, []);
-      const valid = Array.isArray(list) ? list.filter(q => q && (q.question || q.text)) : [];
-      supportHistoryBox.hidden = valid.length === 0;
-      if (supportHistoryCount) supportHistoryCount.textContent = `${valid.length} mục`;
-
-      supportHistoryList.innerHTML = valid
-        .map((q, idx) => `
-          <li class="support-history-item">
-            <div>
-              <div class="support-history-meta">
-                <span class="support-history-topic">${escapeHtml(q.topic || 'Hỗ trợ')}</span>
-                <span class="support-history-status">Đã tiếp nhận</span>
-                <span class="support-history-time">${escapeHtml(q.createdAt || 'Mới gửi')}</span>
-              </div>
-              <p>${escapeHtml(q.question || q.text || '')}</p>
-            </div>
-            <button type="button" class="remove-booking" data-remove-support-idx="${idx}">Xóa</button>
-          </li>
-        `)
-        .join('');
+      if (supportHistoryBox) supportHistoryBox.hidden = true;
+      if (supportHistoryList) supportHistoryList.innerHTML = '';
+      if (supportMsg) supportMsg.textContent = '';
     }
-
-    supportHistoryList?.addEventListener('click', event => {
-      const btn = event.target.closest('[data-remove-support-idx]');
-      if (!btn) return;
-      const idx = Number(btn.dataset.removeSupportIdx);
-      const list = readJson(QUESTIONS_KEY, []);
-      if (!Array.isArray(list) || Number.isNaN(idx)) return;
-      list.splice(idx, 1);
-      writeJson(QUESTIONS_KEY, list);
-      renderSupportHistory();
-      renderHeritageJourney();
-    });
 
     supportForm?.addEventListener('submit', event => {
       event.preventDefault();
@@ -1019,31 +840,7 @@
         supportForm.reportValidity();
         return;
       }
-
-      const formData = new FormData(supportForm);
-      const subject = String(formData.get('supportSubject') || '').trim();
-      const message = String(formData.get('supportMessage') || '').trim();
-      const profile = readProfile();
-
-      const list = readJson(QUESTIONS_KEY, []);
-      const next = Array.isArray(list) ? list : [];
-      next.unshift({
-        id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-        topic: subject ? `Hỗ trợ · ${subject}` : 'Hỗ trợ',
-        sender: profile.name || 'Du khách',
-        question: message,
-        createdAt: formatDateTime(new Date())
-      });
-      writeJson(QUESTIONS_KEY, next.slice(0, 30));
-
       supportForm.reset();
-      renderSupportHistory();
-      if (supportMsg) {
-        supportMsg.textContent = 'Đã gửi yêu cầu hỗ trợ và đồng bộ tới Ban Quản Lý!';
-        setTimeout(() => {
-          supportMsg.textContent = '';
-        }, 4000);
-      }
     });
 
     /* -------------------------------------------------------
@@ -1059,13 +856,9 @@
       const totalArtists = allArtists.length || 9;
       const totalStories = allStories.length || 9;
 
-      const raw = readJson(EXPLORED_KEY, {});
-      const exploredArtistsIds = Array.isArray(raw?.artists)
-        ? [...new Set(raw.artists.map(Number).filter(n => !Number.isNaN(n)))]
-        : [];
-      const exploredStoriesIds = Array.isArray(raw?.stories)
-        ? [...new Set(raw.stories.map(Number).filter(n => !Number.isNaN(n)))]
-        : [];
+      // Dữ liệu minh họa tĩnh (không đọc/ghi localStorage)
+      const exploredArtistsIds = [1, 3, 5];
+      const exploredStoriesIds = [1, 2];
 
       const exploredArtists = exploredArtistsIds
         .map(id => allArtists.find(a => Number(a.id) === id))
@@ -2197,19 +1990,7 @@
     }
   }
 
-  function pushAdminLog(actionText) {
-    const logs = readJson(LOGS_KEY, []);
-    const now = new Date();
-    const timeStr = new Intl.DateTimeFormat('vi-VN', {
-      hour: '2-digit',
-      minute: '2-digit',
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric'
-    }).format(now);
-    logs.unshift({ time: timeStr, text: actionText });
-    writeJson(LOGS_KEY, logs.slice(0, 40));
-  }
+  function pushAdminLog() {}
 
   function getLocalStorageSizeText() {
     try {
@@ -2226,26 +2007,13 @@
     }
   }
 
+  // Chỉ gán mức giá tham khảo mặc định cho dữ liệu tĩnh (không đọc localStorage phía nghệ nhân)
   function applyArtisanOverridesToData() {
     const data = getData();
-    const profMap = readJson(ARTISAN_PROFILE_KEY, {});
-    const prodMap = readJson(ARTISAN_PRODUCT_KEY, {});
-    const expMap = readJson(ARTISAN_EXP_KEY, {});
-
-    if (Array.isArray(data.artists)) {
-      data.artists.forEach(a => {
-        if (profMap[a.id]) {
-          Object.assign(a, profMap[a.id]);
-        }
-      });
-    }
     if (Array.isArray(data.products)) {
       data.products.forEach(p => {
         if (!p.price && DEFAULT_PRODUCT_PRICES[p.id]) {
           p.price = DEFAULT_PRODUCT_PRICES[p.id];
-        }
-        if (prodMap[p.id]) {
-          Object.assign(p, prodMap[p.id]);
         }
       });
     }
@@ -2253,9 +2021,6 @@
       data.experiences.forEach(e => {
         if (!e.price && DEFAULT_EXP_PRICES[e.id]) {
           e.price = DEFAULT_EXP_PRICES[e.id];
-        }
-        if (expMap[e.id]) {
-          Object.assign(e, expMap[e.id]);
         }
       });
     }
@@ -2334,23 +2099,12 @@
     const touristDashboard = document.getElementById('tourist-dashboard');
     const artisanDashboard = document.getElementById('artisan-dashboard');
 
-    const loginPickerWrap = document.getElementById('login-artisan-picker-wrap');
-    const registerPickerWrap = document.getElementById('register-artisan-picker-wrap');
-    const loginArtistSelect = document.getElementById('login-artist-select');
-    const registerArtistSelect = document.getElementById('register-artist-select');
     const loginEmailInput = document.getElementById('login-email-input');
 
     const artisanOrderSearch = document.getElementById('artisan-order-search');
     const artisanOrderStatusFilter = document.getElementById('artisan-order-status-filter');
     const artisanBookingSearch = document.getElementById('artisan-booking-search');
     const artisanBookingStatusFilter = document.getElementById('artisan-booking-status-filter');
-
-    const artistOptionsHtml = artists
-      .map(a => `<option value="${a.id}">${escapeHtml(a.name)} — ${escapeHtml(a.craft)} (${escapeHtml(a.province)})</option>`)
-      .join('');
-
-    if (loginArtistSelect) loginArtistSelect.innerHTML = artistOptionsHtml;
-    if (registerArtistSelect) registerArtistSelect.innerHTML = artistOptionsHtml;
 
     function makeSlugEmail(nameStr) {
       const slug = String(nameStr || 'user')
@@ -2371,34 +2125,25 @@
       }
     }
 
-    function bindRoleRadios(formEl, pickerWrap) {
+    function bindRoleRadios(formEl) {
       if (!formEl) return;
       const radios = Array.from(formEl.querySelectorAll('input[name="role"]'));
       const labels = Array.from(formEl.querySelectorAll('.auth-role-option'));
 
       radios.forEach(radio => {
         radio.addEventListener('change', () => {
-          const isArtisan = radio.value === 'artisan' && radio.checked;
           labels.forEach(lbl => {
             const inp = lbl.querySelector('input[name="role"]');
             lbl.classList.toggle('is-selected', Boolean(inp && inp.checked));
           });
-          if (pickerWrap) {
-            pickerWrap.hidden = !isArtisan;
-          }
           if (formEl === loginForm && radio.checked) {
-            autoFillDemoEmailByRole(radio.value, loginArtistSelect?.value || 1);
+            autoFillDemoEmailByRole(radio.value, 1);
           }
         });
       });
     }
 
-    bindRoleRadios(loginForm, loginPickerWrap);
-    bindRoleRadios(registerForm, registerPickerWrap);
-
-    loginArtistSelect?.addEventListener('change', () => {
-      autoFillDemoEmailByRole('artisan', loginArtistSelect.value);
-    });
+    bindRoleRadios(loginForm);
 
     function clearMessages() {
       modal.querySelectorAll('.auth-message').forEach(msg => {
@@ -2481,28 +2226,7 @@
       );
     }
 
-    function refreshRoleSelectCounts() {
-      const allBookings = readJson(BOOKING_KEY, []);
-      const allOrders = readJson(ORDER_KEY, []);
-
-      const optionsWithCounts = artists
-        .map(a => {
-          const bCount = allBookings.filter(b => isBookingOfArtist(b, a)).length;
-          const oCount = allOrders.filter(o => isOrderOfArtist(o, a)).length;
-          const total = bCount + oCount;
-          const suffix = total > 0 ? ` (${oCount} đơn · ${bCount} lịch)` : '';
-          return `<option value="${a.id}">${escapeHtml(a.name)} — ${escapeHtml(a.craft)}${escapeHtml(suffix)}</option>`;
-        })
-        .join('');
-
-      [loginArtistSelect, registerArtistSelect].forEach(sel => {
-        if (!sel) return;
-        const prev = sel.value || '1';
-        sel.innerHTML = optionsWithCounts;
-        sel.value = String(prev);
-      });
-
-    }
+    function refreshRoleSelectCounts() {}
 
     function refreshActiveRoleDashboard() {
       const session = readSession();
@@ -2651,151 +2375,21 @@
         return;
       }
 
-      const approveBookingBtn = event.target.closest('[data-artisan-approve-booking]');
-      if (approveBookingBtn) {
-        const id = approveBookingBtn.dataset.artisanApproveBooking;
-        const list = readJson(BOOKING_KEY, []).map(item =>
-          String(item.bookingId) === String(id)
-            ? { ...item, status: 'approved', statusLabel: '✓ Nghệ nhân đã duyệt lịch' }
-            : item
-        );
-        writeJson(BOOKING_KEY, list);
-        pushAdminLog(`Đã duyệt lịch hẹn trải nghiệm mã #${id}.`);
-        document.dispatchEvent(new CustomEvent('ngheNhanViet:experienceBookingsChanged'));
-        refreshActiveRoleDashboard();
-        return;
-      }
-
-      const deleteBookingBtn = event.target.closest('[data-artisan-delete-booking]');
-      if (deleteBookingBtn) {
-        const id = deleteBookingBtn.dataset.artisanDeleteBooking;
-        const list = readJson(BOOKING_KEY, []).filter(item => String(item.bookingId) !== String(id));
-        writeJson(BOOKING_KEY, list);
-        pushAdminLog(`Đã xóa lịch hẹn trải nghiệm mã #${id}.`);
-        document.dispatchEvent(new CustomEvent('ngheNhanViet:experienceBookingsChanged'));
-        refreshActiveRoleDashboard();
-        return;
-      }
-
-      const confirmOrderBtn = event.target.closest('[data-artisan-confirm-order]');
-      if (confirmOrderBtn) {
-        const id = confirmOrderBtn.dataset.artisanConfirmOrder;
-        const list = readJson(ORDER_KEY, []).map(item =>
-          String(item.orderId) === String(id)
-            ? { ...item, status: 'confirmed', statusLabel: '✓ Nghệ nhân đã xác nhận' }
-            : item
-        );
-        writeJson(ORDER_KEY, list);
-        pushAdminLog(`Đã xác nhận đơn đặt hàng mã #${id}.`);
-        document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
-        refreshActiveRoleDashboard();
-        return;
-      }
-
-      const craftOrderBtn = event.target.closest('[data-artisan-craft-order]');
-      if (craftOrderBtn) {
-        const id = craftOrderBtn.dataset.artisanCraftOrder;
-        const list = readJson(ORDER_KEY, []).map(item =>
-          String(item.orderId) === String(id)
-            ? { ...item, status: 'crafting', statusLabel: '🏺 Đang chế tác & đóng gói' }
-            : item
-        );
-        writeJson(ORDER_KEY, list);
-        pushAdminLog(`Chuyển đơn hàng mã #${id} sang trạng thái Đang chế tác.`);
-        document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
-        refreshActiveRoleDashboard();
-        return;
-      }
-
-      const deleteOrderBtn = event.target.closest('[data-artisan-delete-order]');
-      if (deleteOrderBtn) {
-        const id = deleteOrderBtn.dataset.artisanDeleteOrder;
-        const list = readJson(ORDER_KEY, []).filter(item => String(item.orderId) !== String(id));
-        writeJson(ORDER_KEY, list);
-        pushAdminLog(`Đã xóa đơn đặt sản phẩm mã #${id}.`);
-        document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
-        refreshActiveRoleDashboard();
+      // Các nút thao tác phía nghệ nhân chỉ dùng để minh họa giao diện, không lưu vào localStorage
+      const artisanDemoActionBtn = event.target.closest(
+        '[data-artisan-approve-booking], [data-artisan-delete-booking], [data-artisan-confirm-order], [data-artisan-craft-order], [data-artisan-delete-order]'
+      );
+      if (artisanDemoActionBtn) {
+        event.preventDefault();
       }
     });
 
     document.addEventListener('submit', event => {
-      const bookingReplyForm = event.target.closest('.artisan-booking-reply-form');
-      if (bookingReplyForm) {
-        event.preventDefault();
-        const bid = bookingReplyForm.dataset.bookingReplyId;
-        const inp = bookingReplyForm.querySelector('input[name="artisanBookingNote"]');
-        const noteText = String(inp?.value || '').trim();
-        if (!bid || !noteText) return;
-        const nowStr = new Intl.DateTimeFormat('vi-VN', {
-          hour: '2-digit',
-          minute: '2-digit',
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric'
-        }).format(new Date());
-        const list = readJson(BOOKING_KEY, []).map(item =>
-          String(item.bookingId) === String(bid)
-            ? {
-                ...item,
-                artisanNote: noteText,
-                artisanReplyAt: nowStr,
-                status: 'approved',
-                statusLabel: '✓ Nghệ nhân đã duyệt lịch & phản hồi'
-              }
-            : item
-        );
-        writeJson(BOOKING_KEY, list);
-        pushAdminLog(`Nghệ nhân đã gửi phản hồi & xác nhận lịch trải nghiệm mã #${bid}.`);
-        document.dispatchEvent(new CustomEvent('ngheNhanViet:experienceBookingsChanged'));
-        refreshActiveRoleDashboard();
-        return;
-      }
-
-      const orderReplyForm = event.target.closest('.artisan-order-reply-form');
-      if (orderReplyForm) {
-        event.preventDefault();
-        const oid = orderReplyForm.dataset.orderReplyId;
-        const inp = orderReplyForm.querySelector('input[name="artisanOrderNote"]');
-        const noteText = String(inp?.value || '').trim();
-        if (!oid || !noteText) return;
-        const nowStr = new Intl.DateTimeFormat('vi-VN', {
-          hour: '2-digit',
-          minute: '2-digit',
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric'
-        }).format(new Date());
-        const list = readJson(ORDER_KEY, []).map(item =>
-          String(item.orderId) === String(oid)
-            ? {
-                ...item,
-                artisanNote: noteText,
-                artisanReplyAt: nowStr,
-                status: item.status === 'pending' ? 'confirmed' : item.status,
-                statusLabel: item.status === 'crafting' ? '🏺 Đang chế tác & đóng gói' : '✓ Nghệ nhân đã phản hồi & xác nhận'
-              }
-            : item
-        );
-        writeJson(ORDER_KEY, list);
-        pushAdminLog(`Nghệ nhân đã gửi báo giá / phản hồi cho yêu cầu đặt sản phẩm mã #${oid}.`);
-        document.dispatchEvent(new CustomEvent('ngheNhanViet:productOrdersChanged'));
-        refreshActiveRoleDashboard();
-        return;
-      }
-
-      const replyForm = event.target.closest('.artisan-reply-form');
-      if (!replyForm) return;
+      const artisanDemoForm = event.target.closest(
+        '.artisan-booking-reply-form, .artisan-order-reply-form, .artisan-reply-form'
+      );
+      if (!artisanDemoForm) return;
       event.preventDefault();
-      const key = replyForm.dataset.replyKey;
-      const input = replyForm.querySelector('input[name="replyText"]');
-      const text = String(input?.value || '').trim();
-      if (!key || !text) return;
-
-      const replies = readJson(REPLY_KEY, {});
-      replies[key] = text;
-      writeJson(REPLY_KEY, replies);
-      pushAdminLog('Đã cập nhật phản hồi cho bình luận đánh giá của du khách.');
-      refreshActiveRoleDashboard();
     });
 
     document.addEventListener('keydown', event => {
@@ -2851,8 +2445,7 @@
     registerForm?.addEventListener('submit', event => {
       event.preventDefault();
       const formData = new FormData(registerForm);
-      const role = String(formData.get('role') || 'tourist') === 'artisan' ? 'artisan' : 'tourist';
-      const artistId = Number(formData.get('artistId') || 1);
+      const role = 'tourist';
       const name = String(formData.get('name') || '').trim();
       const email = String(formData.get('email') || '').trim();
       const phone = String(formData.get('phone') || '').trim();
@@ -2876,32 +2469,12 @@
         return;
       }
 
-      const selectedArtist = artists.find(a => Number(a.id) === artistId) || artists[0];
-      const finalName =
-        role === 'artisan' && selectedArtist
-          ? selectedArtist.name
-          : name;
-
-      const customList = readJson(USERS_KEY, []);
-      customList.unshift({
-        name: finalName,
-        email,
-        phone,
-        role,
-        unit: 'Đăng ký qua biểu mẫu',
-        active: true
-      });
-      writeJson(USERS_KEY, customList);
-
       saveSession({
-        name: finalName,
+        name,
         email,
         role,
-        artistId: role === 'artisan' ? (selectedArtist ? selectedArtist.id : 1) : null
+        artistId: null
       });
-
-      const roleVi = role === 'artisan' ? 'Nghệ nhân' : 'Du khách';
-      pushAdminLog(`Đăng ký tài khoản mới: ${finalName} (${email}) — Vai trò: ${roleVi}.`);
 
       if (msg) {
         msg.classList.remove('error');
